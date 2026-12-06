@@ -89,7 +89,7 @@ EXTRA = [
     ("epiano", "std", "vcsl/Electrophones/TX81Z/FM Piano", r"FMPiano_([A-G]#?\d)_vl2"),
     ("piano", "std", "vcsl/Chordophones/Zithers/Grand Piano, Steinway B/Sus", r"Sus_Close_([A-G]#?\d)_vl3_rr1"),
     # 0.8.3 (CC0, VCSL): harmonica sustains (Special 20 C), mbira (Mavembe low G, vl2 rr1), dan tranh (normal, mf)
-    ("harmonica", "std", "vcsl/Aerophones/Free Aerophones/Harmonica-Hohner-Special20-C/Sustains/Normal", r"_Normal_([A-G]#?\d)\.wav"),
+    ("harmonica", "std", "vcsl/Aerophones/Free Aerophones/Harmonica-Hohner-Super64/Sustains/Normal", r"_Normal ?_([A-G]#?\d)\.wav"),
     ("mbira", "std", "vcsl/Idiophones/Plucked Idiophones/Mbira Mavembe (Gandanga), Zimbabwe, Low G", r"MainSpirit_([A-G]#?\d)_k\d+_vl2_rr1"),
     ("dantranh", "std", "vcsl/Chordophones/Zithers/Dan Tranh/Normal", r"^([A-Ga-g]#?\d)_mf_1\.wav"),
 ]
