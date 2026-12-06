@@ -339,8 +339,8 @@ static int I_master, I_velocity, I_breath, I_attack, I_release, I_air, I_dark, I
 static int I_cat[2], I_sel[2][NCATS], I_sound[2], I_oct[2], I_k1[2], I_k2[2], I_k3[2], I_level[2];
 static int I_dl_sync, I_mo_sync, I_ds_prev, I_ds_next, I_ds_name, I_ms_prev, I_ms_next, I_ms_name;
 static int I_theme, I_th_prev, I_th_next, I_th_name, I_look[2], I_lbl[2];
-#define NTHEME 5
-static const char *THEME_NAME[NTHEME] = {"ALUMINUM", "GREEN", "NAVY", "GRAPHITE", "NEBULA"};
+#define NTHEME 9
+static const char *THEME_NAME[NTHEME] = {"ALUMINUM", "GREEN", "NAVY", "GRAPHITE", "NEBULA", "GOLD", "VIOLET", "CRIMSON", "AMBER"};
 #define NBCAT 11                        /* the browser's categories, after ALL */
 static int I_br_cat, I_br_preset, I_br_none;   /* BROWSE Q-Links: a category, a preset, one click per step */
 static int I_preset, I_p_name, I_p_prev, I_p_next, I_b_head, I_b_page, I_pg_prev, I_pg_next, I_cat1, I_row1, I_cpick1, I_rpick1, I_catk[NBCAT + 1], I_cpk[NBCAT + 1];

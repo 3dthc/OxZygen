@@ -101,6 +101,55 @@ body { background: radial-gradient(1300px 420px at 50% -80px, rgba(255,170,100,.
 .bezel { background: radial-gradient(circle at 35% 28%, #6a6d74, #2a2c31 55%, #121316) !important; }
 """),
 ]
+
+def _dark_theme(key, name, acc, acc_hi, acc_lo, glow, ptr, txt, txt_dim, row_tx, orb_hue, fg, dim, hi,
+                body, well, bezel, lcd, ch):
+    """A dark theme: its panel, bezel and LCD glass each take their own colour (the BROWSE page's boxes follow lcd)."""
+    css = _DARK % {"fg": fg, "dim": dim, "hi": hi} + """
+body { background: radial-gradient(1300px 420px at 50%% -80px, rgba(%(hi)s,.14), transparent 70%%),
+  linear-gradient(180deg, %(b1)s, %(b2)s 55%%, %(b3)s) !important; }
+.well { background: linear-gradient(180deg, %(w1)s, %(w2)s 60%%, %(w3)s) !important;
+  box-shadow: inset 0 1px 0 rgba(%(hi)s,.14), 0 0 0 1px rgba(0,0,0,.6), 0 6px 14px rgba(0,0,0,.4) !important; }
+.bezel { background: radial-gradient(circle at 35%% 28%%, %(z1)s, %(z2)s 55%%, %(z3)s) !important; }
+.lcd, .vbox { background: %(lcd)s !important; }
+""" % {"b1": body[0], "b2": body[1], "b3": body[2], "w1": well[0], "w2": well[1], "w3": well[2],
+       "z1": bezel[0], "z2": bezel[1], "z3": bezel[2], "lcd": lcd, "hi": hi}
+    return dict(key=key, name=name, dir=key, acc=acc, acc_hi=acc_hi, acc_lo=acc_lo, glow=glow, ptr=ptr, txt=txt,
+                txt_dim=txt_dim, row_tx=row_tx, fg=fg, fg_shadow="rgba(0,0,0,.7)", orb_hue=orb_hue, ch=ch, css=css)
+
+# the LCD glass of the themes already here (Aluminum keeps the navy)
+LCD_GLASS = {"green": "#0b1d15", "graphite": "#15171a", "nebula": "#1b1a1e"}
+for _t in THEMES:
+    if _t["key"] in LCD_GLASS and _t["css"]:
+        _t["css"] += ".lcd, .vbox { background: %s !important; }\n" % LCD_GLASS[_t["key"]]
+
+THEMES += [
+    _dark_theme("gold", "GOLD", "#f5c033", "#ffd45e", "#c99512", "245,192,51", "#ffd966", "#ffe08a", "#a68d4c", "#f7e6b8",
+                188, "#f4f0e6", "#d9c98a", "240,220,160", body=("#4a3d18", "#362c10", "#251e0a"),
+                well=("#4a3f1c", "#3a3015", "#2c240f"), bezel=("#efe0a8", "#8a7538", "#2d2510"), lcd="#1f1a0c",
+                ch=dict(bg1="#7a6a3a", bg2="#4a4020", back="#f0dc90", c1="#b8a870", c2="#7d6f45", w1="#a09060", w2="#6a5e3a",
+                        fl="#5e5232", pn1="#d8c98a", pn2="#98884f", lb="#3d3620", val="#15120a", hi="#efe3b0", edge="#f3e7bb",
+                        vent="255,210,90")),
+    _dark_theme("violet", "VIOLET", "#a46bff", "#bf8cff", "#7a44d6", "164,107,255", "#c39aff", "#d8bcff", "#7f66a8", "#e2d2f7",
+                55, "#efeaf7", "#b8a6d8", "205,185,245", body=("#33234f", "#261a3c", "#1a1229"),
+                well=("#362854", "#2a1e42", "#21183a"), bezel=("#cdb5ee", "#6a4e97", "#241a36"), lcd="#170f26",
+                ch=dict(bg1="#6b5a8a", bg2="#3f3352", back="#d4bcf5", c1="#a895c4", c2="#6e5f8a", w1="#9a88b8", w2="#5f5278",
+                        fl="#4f4366", pn1="#c9b6e6", pn2="#8e7db0", lb="#352b47", val="#120c1c", hi="#e4d6f7", edge="#eee5fb",
+                        vent="190,140,255")),
+    _dark_theme("crimson", "CRIMSON", "#ff3b4e", "#ff6470", "#c41f30", "255,59,78", "#ff6a78", "#ff9aa3", "#a25a62", "#f7c6cb",
+                135, "#f5ecec", "#d9a0a6", "255,190,195", body=("#4a1620", "#361019", "#240a10"),
+                well=("#4a1923", "#38121a", "#2c0d13"), bezel=("#e8aab0", "#8a3a44", "#2e1014"), lcd="#1c0a0d",
+                ch=dict(bg1="#7a4a50", bg2="#4a2a30", back="#f2b5bb", c1="#b87a82", c2="#7a4850", w1="#a2646c", w2="#6a3e45",
+                        fl="#5a343b", pn1="#d99ba2", pn2="#9a5d65", lb="#3f2528", val="#140708", hi="#f6d0d4", edge="#f8dcdf",
+                        vent="255,80,100")),
+    _dark_theme("amber", "AMBER", "#ff8c1a", "#ffaa45", "#d06a00", "255,140,26", "#ffb050", "#ffc27a", "#a87a48", "#f8dcbc",
+                170, "#f3ede6", "#d9b48a", "248,210,170", body=("#4a2e14", "#36210e", "#24160a"),
+                well=("#4a3018", "#382410", "#2b1c0c"), bezel=("#e9c79a", "#8d5f2c", "#2f1d0c"), lcd="#1e1208",
+                ch=dict(bg1="#7d5a36", bg2="#4a331f", back="#f0c48a", c1="#b8895a", c2="#7a5b38", w1="#a17650", w2="#684c2f",
+                        fl="#5a4129", pn1="#d9a870", pn2="#9a6e42", lb="#40301f", val="#150d05", hi="#f5d5ae", edge="#f8dfbc",
+                        vent="255,150,50")),
+]
+
 TH = THEMES[0]   # the theme being drawn
 
 
