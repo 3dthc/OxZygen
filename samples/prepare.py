@@ -39,14 +39,14 @@ SRC = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "build")
 OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, "..", "vst", "data")
 SRC2 = sys.argv[3] if len(sys.argv) > 3 else os.path.join(HERE, "sources")
 SR = 44100
-MAX_LEN = {"flute": 3.2, "ocarina": 3.2, "sax": 3.2, "choir": 3.0,   # seconds kept up to the loop end
+MAX_LEN = {"harmonica": 4.0, "flute": 3.2, "ocarina": 3.2, "sax": 3.2, "choir": 3.0,   # seconds kept up to the loop end
            "horn": 3.0, "mtrumpet": 3.0, "trombone": 3.0, "clarinet": 3.0, "oboe": 3.0,
            "strings": 3.4, "trem": 3.0, "bowedvibes": 4.0, "glass": 4.0}
-ONESHOT = {"tubular": 6.0, "vibes": 4.5,                             # struck: seconds kept, no loop
+ONESHOT = {"mbira": 4.0, "dantranh": 4.0, "tubular": 6.0, "vibes": 4.5,                             # struck: seconds kept, no loop
            "glock": 3.0, "chimes": 4.0, "kalimba": 3.0, "marimba": 2.5, "harp": 4.5, "epiano": 3.5, "piano": 4.5}
 NEW_076 = {"glock", "chimes", "kalimba", "marimba", "harp", "epiano", "piano"}   # added in 0.7.6 (keys and mallets)
 THIN = {"piano": 2, "chimes": 2}   # keep every nth note (the source is sampled closer than the plugin needs)
-TARGET_RMS = {"flute": 0.16, "ocarina": 0.14, "sax": 0.16, "choir": 0.15,
+TARGET_RMS = {"harmonica": 0.16, "mbira": 0.15, "dantranh": 0.15, "flute": 0.16, "ocarina": 0.14, "sax": 0.16, "choir": 0.15,
               "horn": 0.16, "mtrumpet": 0.15, "trombone": 0.16, "clarinet": 0.16, "oboe": 0.15,
               "strings": 0.15, "trem": 0.15, "bowedvibes": 0.14, "glass": 0.13, "tubular": 0.14, "vibes": 0.15,
               "glock": 0.15, "chimes": 0.15, "kalimba": 0.15, "marimba": 0.15, "harp": 0.15, "epiano": 0.15, "piano": 0.15}
@@ -88,6 +88,10 @@ EXTRA = [
     ("harp", "std", "vcsl/Chordophones/Composite Chordophones/Concert Harp", r"KSHarp_([A-G]#?\d)_(?:f|p|mp)\d"),   # where no mf take
     ("epiano", "std", "vcsl/Electrophones/TX81Z/FM Piano", r"FMPiano_([A-G]#?\d)_vl2"),
     ("piano", "std", "vcsl/Chordophones/Zithers/Grand Piano, Steinway B/Sus", r"Sus_Close_([A-G]#?\d)_vl3_rr1"),
+    # 0.8.3 (CC0, VCSL): harmonica sustains (Special 20 C), mbira (Mavembe low G, vl2 rr1), dan tranh (normal, mf)
+    ("harmonica", "std", "vcsl/Aerophones/Free Aerophones/Harmonica-Hohner-Special20-C/Sustains/Normal", r"_Normal_([A-G]#?\d)\.wav"),
+    ("mbira", "std", "vcsl/Idiophones/Plucked Idiophones/Mbira Mavembe (Gandanga), Zimbabwe, Low G", r"MainSpirit_([A-G]#?\d)_k\d+_vl2_rr1"),
+    ("dantranh", "std", "vcsl/Chordophones/Zithers/Dan Tranh/Normal", r"^([A-G]#?\d)_mf_1\.wav"),
 ]
 NOTE = {"c": 0, "d": 2, "e": 4, "f": 5, "g": 7, "a": 9, "b": 11}
 
