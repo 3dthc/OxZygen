@@ -91,7 +91,7 @@ EXTRA = [
     # 0.8.3 (CC0, VCSL): harmonica sustains (Special 20 C), mbira (Mavembe low G, vl2 rr1), dan tranh (normal, mf)
     ("harmonica", "std", "vcsl/Aerophones/Free Aerophones/Harmonica-Hohner-Special20-C/Sustains/Normal", r"_Normal_([A-G]#?\d)\.wav"),
     ("mbira", "std", "vcsl/Idiophones/Plucked Idiophones/Mbira Mavembe (Gandanga), Zimbabwe, Low G", r"MainSpirit_([A-G]#?\d)_k\d+_vl2_rr1"),
-    ("dantranh", "std", "vcsl/Chordophones/Zithers/Dan Tranh/Normal", r"^([A-G]#?\d)_mf_1\.wav"),
+    ("dantranh", "std", "vcsl/Chordophones/Zithers/Dan Tranh/Normal", r"^([A-Ga-g]#?\d)_mf_1\.wav"),
 ]
 NOTE = {"c": 0, "d": 2, "e": 4, "f": 5, "g": 7, "a": 9, "b": 11}
 
