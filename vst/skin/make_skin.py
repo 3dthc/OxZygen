@@ -189,7 +189,7 @@ CAT_BOX = (40, 182, 300, 682)          # the LCD panels (screen)
 ROW_BOX = (320, 182, 1240, 682)
 LIST_Y, LIST_TH, LIST_GAP = 228, 46, 8 # the first row's top, row height, gap (8 rows end at 228 + 8*46 + 7*8 = 652)
 CAT_LIST = (52, 201, 236)                # the category grid, centred in its panel below the CATEGORY caption (0.8.4)           # x, y, width: 1 column
-NCAT, CAT_COLS, NCAT_ROWS, CAT_TH, CAT_GAP = 12, 2, 7, 42, 8   # ALL + 11 categories: two columns of 7 (the last two cells are empty, room for banks later)
+NCAT, CAT_COLS, NCAT_ROWS, CAT_TH, CAT_GAP = 14, 2, 7, 42, 8   # ALL + 13 categories (PADS and WORLD: 0.8.3): two columns of 7
 CAT_CW = (236 - (CAT_COLS - 1) * CAT_GAP) // CAT_COLS   # a category tile: 2 columns of 6, so the names stay big  # ALL + 11 categories (NOIR, ASTRO, GEMS, KEYS in 0.7.6): two columns of 6 rows, ending at 228 + 6*56 + 5*10 = 614
 ROW_LIST = (332, LIST_Y, 896, 3)       # x, y, width, columns
 ROW_COL_GAP = LIST_GAP              # the list widget uses one gap both ways
@@ -205,18 +205,20 @@ THEME_PAD = 44   # 58: 126 px x 128 frames = 16128 px; 59 hits the 16384 limit a
 
 # SOUND page: slots A and B side by side, each a 610 x 600 panel
 # categories and their sounds (must match params.json); SOUNDS is the derived a_sound/b_sound list, in order
-CATS = ["Off", "Voices", "Winds", "Brass", "Strings", "Bells", "Synth", "Air", "Keys", "Mallets", "Pads"]
+CATS = ["Off", "Voices", "Winds", "Brass", "Strings", "Bells", "Synth", "Air", "Keys", "Mallets", "Pads", "World"]
 PER = {"Voices": ["Choir", "Vowels"], "Winds": ["Flute", "Ocarina", "Sax", "Clarinet", "Oboe"],
-       "Brass": ["Horn", "Mute Trumpet", "Trombone"], "Strings": ["Sustain", "Tremolo"],
+       "Brass": ["Horn", "Mute Trumpet", "Trombone"], "Strings": ["Sustain", "Tremolo", "Guitar"],
        "Bells": ["Church", "Tubular", "Vibes", "Bowed Vibes", "Glass"], "Synth": ["Pad", "Lead", "Brass", "Dark Pad"],
        "Air": ["Wind", "Texture", "Harmonica"], "Keys": ["Piano", "E-Piano", "Harp"],
        "Mallets": ["Glock", "Chimes", "Kalimba", "Marimba", "Mbira", "Dan Tranh"],
-       "Pads": ["Pad Synth", "Pad Dark", "Pad Breath", "Pad Glass", "Pad Sustain"]}   # short names on the segments (Glockenspiel, Hand Chimes)
+       "Pads": ["Pad Synth", "Pad Dark", "Pad Breath", "Pad Glass", "Pad Sustain"],
+       "World": ["Sitar", "Shehnai", "Balafon", "Frame Drum", "Gong"]}   # short names on the segments (Glockenspiel, Hand Chimes)
 SOUNDS = ["Off", "Choir", "Vowels", "Flute", "Ocarina", "Sax", "Clarinet", "Oboe", "Horn", "Mute Trumpet", "Trombone",
           "Strings", "Tremolo", "Church Bells", "Tubular", "Vibes", "Bowed Vibes", "Glass", "Synth Pad", "Synth Lead",
           "Synth Brass", "Dark Pad", "Wind", "Texture", "Harmonica", "Piano", "E-Piano", "Harp", "Glockenspiel", "Hand Chimes", "Kalimba", "Marimba",
           "Mbira", "Dan Tranh",
-          "Pad Synth", "Pad Dark", "Pad Breath", "Pad Glass", "Pad Sustain"]
+          "Pad Synth", "Pad Dark", "Pad Breath", "Pad Glass", "Pad Sustain",
+          "Guitar", "Sitar", "Shehnai", "Balafon", "Frame Drum", "Gong"]
 WIND3 = ["Vibrato", "Breath", "Tone"]
 KNOB_LABELS = {"Off": ["", "", ""], "Choir": ["Vowel", "Spread", "Attack"], "Vowels": ["Morph", "Formant", "Attack"],
                "Flute": WIND3, "Ocarina": WIND3, "Sax": WIND3, "Clarinet": WIND3, "Oboe": WIND3,
@@ -229,7 +231,9 @@ KNOB_LABELS = {"Off": ["", "", ""], "Choir": ["Vowel", "Spread", "Attack"], "Vow
                "Synth Lead": ["Cutoff", "Glide", "Chorus"], "Synth Brass": ["Cutoff", "Bloom", "Chorus"],
                "Wind": ["Density", "Drift", "Width"], "Texture": ["Grain", "Pitch", "Smear"],
                "Harmonica": ["Shape", "Breath", "Tone"],   # Shape and Breath are not wired to the harmonica yet (flagged)
-               **{x: ["Decay", "Shimmer", "Tone"] for x in ("Piano", "E-Piano", "Harp", "Glockenspiel", "Hand Chimes", "Kalimba", "Marimba", "Mbira", "Dan Tranh")}}   # must match engine.c
+               **{x: ["Decay", "Shimmer", "Tone"] for x in ("Piano", "E-Piano", "Harp", "Glockenspiel", "Hand Chimes", "Kalimba", "Marimba", "Mbira", "Dan Tranh",
+                                                            "Guitar", "Sitar", "Balafon", "Frame Drum", "Gong")},
+               "Shehnai": WIND3}   # must match engine.c
 SLOTS = [("a", "Sound A", 20, 100), ("b", "Sound B", 650, 100)]
 CAT_SW, CAT_SH = 92, 40                # 6 x 2 grid of categories (11 of them: 6 in the top row, 5 below), 552 px wide
 SND_ROW, SND_H = 560, 42               # a category's sounds share one row this wide
@@ -466,7 +470,7 @@ def strip(frames, size):
 
 def seg_name(x):
     """A sound's name on its SOUND-page button: short enough for the plate at 21 px (the category is already shown)."""
-    x = x.upper().replace("BOWED VIBES", "BOWED").replace("DAN TRANH", "ZITHER")
+    x = x.upper().replace("BOWED VIBES", "BOWED").replace("DAN TRANH", "ZITHER").replace("FRAME DRUM", "DRUM")
     return x[4:] if x.startswith("PAD ") else x
 
 
