@@ -2401,19 +2401,6 @@
    "default": 0.5
   },
   {
-   "key": "a_pads",
-   "name": "A Pads",
-   "options": [
-    "Pad Synth",
-    "Pad Dark",
-    "Pad Breath",
-    "Pad Glass",
-    "Pad Sustain"
-   ],
-   "default": "Pad Synth",
-   "refresh_display": true
-  },
-  {
    "key": "a_keys",
    "name": "A Keys",
    "options": [
@@ -2436,19 +2423,6 @@
     "Dan Tranh"
    ],
    "default": "Glockenspiel",
-   "refresh_display": true
-  },
-  {
-   "key": "b_pads",
-   "name": "B Pads",
-   "options": [
-    "Pad Synth",
-    "Pad Dark",
-    "Pad Breath",
-    "Pad Glass",
-    "Pad Sustain"
-   ],
-   "default": "Pad Synth",
    "refresh_display": true
   },
   {
@@ -2485,23 +2459,8 @@
    "display": "string"
   },
   {
-   "key": "cat_13",
-   "name": "Category 13",
-   "min": 0,
-   "max": 1,
-   "default": 0,
-   "display": "string"
-  },
-  {
    "key": "cpick_12",
    "name": "Category Pad 12",
-   "min": 0.0,
-   "max": 1.0,
-   "default": 0.5
-  },
-  {
-   "key": "cpick_13",
-   "name": "Category Pad 13",
    "min": 0.0,
    "max": 1.0,
    "default": 0.5
@@ -2530,6 +2489,47 @@
    "min": 0,
    "max": 1,
    "default": 0
+  },
+  {
+   "key": "a_pads",
+   "name": "A Pads",
+   "options": [
+    "Pad Synth",
+    "Pad Dark",
+    "Pad Breath",
+    "Pad Glass",
+    "Pad Sustain"
+   ],
+   "default": "Pad Synth",
+   "refresh_display": true
+  },
+  {
+   "key": "b_pads",
+   "name": "B Pads",
+   "options": [
+    "Pad Synth",
+    "Pad Dark",
+    "Pad Breath",
+    "Pad Glass",
+    "Pad Sustain"
+   ],
+   "default": "Pad Synth",
+   "refresh_display": true
+  },
+  {
+   "key": "cat_13",
+   "name": "Category 13",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "cpick_13",
+   "name": "Category Pad 13",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5
   },
   {
    "key": "br_star",
