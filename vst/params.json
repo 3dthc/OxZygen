@@ -2485,8 +2485,23 @@
    "display": "string"
   },
   {
+   "key": "cat_13",
+   "name": "Category 13",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "display": "string"
+  },
+  {
    "key": "cpick_12",
    "name": "Category Pad 12",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5
+  },
+  {
+   "key": "cpick_13",
+   "name": "Category Pad 13",
    "min": 0.0,
    "max": 1.0,
    "default": 0.5
@@ -2495,7 +2510,7 @@
    "key": "br_cat",
    "name": "BANK",
    "min": 0,
-   "max": 11,
+   "max": 12,
    "display": "int",
    "qlink_ticks": 5,
    "dynamic_display": true
@@ -2515,6 +2530,97 @@
    "min": 0,
    "max": 1,
    "default": 0
+  },
+  {
+   "key": "br_star",
+   "name": "Star",
+   "min": 0,
+   "max": 1,
+   "default": 0
+  },
+  {
+   "key": "fav_0",
+   "name": "Starred 0",
+   "min": 0.0,
+   "max": 524287.0,
+   "default": 0.0
+  },
+  {
+   "key": "fav_1",
+   "name": "Starred 1",
+   "min": 0.0,
+   "max": 524287.0,
+   "default": 0.0
+  },
+  {
+   "key": "fav_2",
+   "name": "Starred 2",
+   "min": 0.0,
+   "max": 524287.0,
+   "default": 0.0
+  },
+  {
+   "key": "fav_3",
+   "name": "Starred 3",
+   "min": 0.0,
+   "max": 524287.0,
+   "default": 0.0
+  },
+  {
+   "key": "fav_4",
+   "name": "Starred 4",
+   "min": 0.0,
+   "max": 524287.0,
+   "default": 0.0
+  },
+  {
+   "key": "fav_5",
+   "name": "Starred 5",
+   "min": 0.0,
+   "max": 524287.0,
+   "default": 0.0
+  },
+  {
+   "key": "fav_6",
+   "name": "Starred 6",
+   "min": 0.0,
+   "max": 524287.0,
+   "default": 0.0
+  },
+  {
+   "key": "fav_7",
+   "name": "Starred 7",
+   "min": 0.0,
+   "max": 524287.0,
+   "default": 0.0
+  },
+  {
+   "key": "fav_8",
+   "name": "Starred 8",
+   "min": 0.0,
+   "max": 524287.0,
+   "default": 0.0
+  },
+  {
+   "key": "fav_9",
+   "name": "Starred 9",
+   "min": 0.0,
+   "max": 524287.0,
+   "default": 0.0
+  },
+  {
+   "key": "fav_10",
+   "name": "Starred 10",
+   "min": 0.0,
+   "max": 524287.0,
+   "default": 0.0
+  },
+  {
+   "key": "fav_11",
+   "name": "Starred 11",
+   "min": 0.0,
+   "max": 524287.0,
+   "default": 0.0
   }
  ],
  "sections": [
