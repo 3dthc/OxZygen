@@ -2621,6 +2621,14 @@
    "min": 0.0,
    "max": 524287.0,
    "default": 0.0
+  },
+  {
+   "key": "cat_14",
+   "name": "Category 14",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "display": "string"
   }
  ],
  "sections": [
