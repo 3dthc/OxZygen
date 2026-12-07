@@ -184,7 +184,7 @@ STRIP_PAD = 64                         # the arrow pads' width
 CAT_BOX = (40, 182, 300, 682)          # the LCD panels (screen)
 ROW_BOX = (320, 182, 1240, 682)
 LIST_Y, LIST_TH, LIST_GAP = 228, 46, 8 # the first row's top, row height, gap (8 rows end at 228 + 8*46 + 7*8 = 652)
-CAT_LIST = (52, LIST_Y, 236)           # x, y, width: 1 column
+CAT_LIST = (52, 201, 236)                # the category grid, centred in its panel below the CATEGORY caption (0.8.4)           # x, y, width: 1 column
 NCAT, CAT_COLS, NCAT_ROWS, CAT_TH, CAT_GAP = 13, 2, 7, 42, 8   # ALL + 11 categories + STARRED: two columns of 7, ending inside the panel
 CAT_CW = (236 - (CAT_COLS - 1) * CAT_GAP) // CAT_COLS   # a category tile: 2 columns of 6, so the names stay big  # ALL + 11 categories (NOIR, ASTRO, GEMS, KEYS in 0.7.6): two columns of 6 rows, ending at 228 + 6*56 + 5*10 = 614
 ROW_LIST = (332, LIST_Y, 896, 3)       # x, y, width, columns
