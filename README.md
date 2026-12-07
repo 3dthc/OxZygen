@@ -15,12 +15,14 @@ atmospheric strings, bells, Juno-style synths, soundscapes and textures, inside 
 
 ![The five themes: Aluminum, Green, Navy, Graphite, Nebula](docs/img/themes.png)
 
-- Two sound slots: pick a category (Voices, Winds, Brass, Strings, Bells, Synth, Air, Keys, Mallets), then one of 29 sounds
+- Two sound slots: pick a category (Voices, Winds, Brass, Strings, Bells, Synth, Air, Keys, Mallets, Pads, World), then one of its sounds
 - Player page: Velocity, Breath, Attack, Release, Air, Filter (resonant), Lo-Fi, Motion; the mod wheel works on every sound
 - FX: reverb, ping-pong delay, drive, and a gliding sub
-- 220 presets tagged by category (VOX, WND, BRS, STR, BEL, SYN, AIR, NOIR, ASTRO, GEMS, KEY): beds and textures, up-front leads, keys,
+- 254 presets tagged by category (VOX, WND, BRS, STR, BEL, SYN, AIR, NOIR, ASTRO, GEMS, KEY, PAD, WLD): beds and textures, up-front leads, keys,
   plucks, basses and stabs that carry a track alone, NOIR (sad keys, crying leads, muffled pads), ASTRO (dark flutes,
-  far-off bells, spacey leads) and GEMS (soft warm bells, sparkling keys, high reed-and-synth leads)
+  far-off bells, spacey leads), GEMS (soft warm bells, sparkling keys, high reed-and-synth leads), PADS (the five pad
+  sounds as the main voice) and WORLD (sitar, shehnai, balafon, frame drum, gong, mbira, dan tranh)
+- Favourites: the ★ beside BROWSE stars the loaded preset; the filter beside it lists only starred presets
 - Browse page Q-Links: Q-Link 1 steps through the categories, Q-Link 2 through that category's presets (one click per step)
 - Tempo sync: the delay in note values and Motion locked to the bar (FX page)
 - Gen1 (MPC OS 3.x and 2.x) and Gen2; all samples CC0 ([CREDITS.md](CREDITS.md)), code MIT ([LICENSE](LICENSE))
@@ -47,7 +49,7 @@ Needs about 169 MB free on the internal drive; OxZygen uses about 169 MB of RAM 
   Velocity, Breath, Attack, Release on the left wall; Air, Filter, Lo-Fi, Motion on the right; the chamber's vents
   in the middle glow with the sound.
   The mod wheel adds movement on every sound (vibrato, drift, filter, shimmer).
-- **Browse**: the categories on the left (All, Voices, Winds, Brass, Strings, Bells, Synth, Air, Noir, Astro, Gems, Keys), that category's
+- **Browse**: the categories on the left (All, Voices, Winds, Brass, Strings, Bells, Synth, Air, Noir, Astro, Gems, Keys, Pads, World), that category's
   presets on the right; tap one to load it. ▲ ▼ turn the pages of a long list.
 - **Sound**: two slots. Pick a category, then a sound, an octave, and its three knobs (their names follow the sound) and Level.
 - **FX**: reverb, ping-pong delay, drive, A4 Tune (415–466 Hz reference pitch), and a sub that follows the lowest note
