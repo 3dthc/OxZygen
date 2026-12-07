@@ -325,6 +325,7 @@ typedef struct {
     int view;                 /* the category listed: 0 = ALL, 1..NBCAT = PRESET_CAT + 1 */
     int page;                 /* the page of that list shown */
     int pre_view, pre_page;   /* where the list was when the filter went on: the filter's off returns there */
+
     double tap_t[NPARAMS];    /* when each pad was last tapped (MPC echoes a tap; one within TAP_S is that echo) */
     double quiet_until;       /* after opening or a restore: pads ignore the values a project puts back */
     double bpm, ppq, mph;          /* the host's tempo and song position (song_pos), the synced Motion phase (cycles) */
@@ -1035,28 +1036,33 @@ static void set_param(void *inst, const char *key, const char *val) {
     if (is_pad(i)) { pad(s, i, x); return; }
     if (i == I_br_cat || i == I_br_preset) { browse_set(s, i, x); return; }
     if (i == I_br_none) { s->val[i] = 0; return; }
-    /* The star and the filter are MPC toggle switches: a tap flips the button's own value and sends it (1, then 0 on the
-     * next tap), and the wrapper's push of a value the engine changed comes back as the same value. So the value sent is
-     * the state wanted, never a "press": the button lights as it is tapped, and an echo changes nothing. */
-    if (i == I_br_filter) {                  /* on: only the starred presets, where they are; off: back where the list was */
-        int on = x > 0.5f, was = s->val[I_br_filter] > 0.5f;
-        if (on == was) return;
-        if (on) { s->pre_view = s->view; s->pre_page = s->page; }
-        s->val[I_br_filter] = (float)on;
-        if (on) set_view(s, s->view);
-        else {
+    /* The star and the filter are MPC toggle switches, and one tap on a drawn button reaches us as two flips 30 to 140 ms apart
+     * (1 then 0, or 0 then 1; mpc-vst-plugins docs/NOTES.md, Live III). So a tap toggles once: the first value that differs from
+     * the current state acts, the rest of the tap (300 ms) is ignored, and a value equal to the state (the host's echo of what we
+     * reported) changes nothing. display_rev then reports the state, so the button shows it whatever the host's switch ended on. */
+    if (i == I_br_filter || i == I_br_star) {
+        int is_f = i == I_br_filter, cp = cur_preset(s);
+        int state = is_f ? s->val[I_br_filter] > 0.5f : starred(s, cp);
+        double now = wall_s();
+        if ((x > 0.5f) == state || now - s->tap_t[i] < 0.3) return;
+        s->tap_t[i] = now;
+        if (!is_f) {                         /* the loaded preset in or out of the starred set */
+            set_starred(s, cp, !state);
+            s->val[I_br_star] = (float)!state;
+        } else if (!state) {                 /* filter on: only the starred presets, where they are */
+            s->pre_view = s->view; s->pre_page = s->page;
+            s->val[I_br_filter] = 1.0f;
+            int m[NPRESET];
+            set_view(s, s->view != 0 && !members(s, m) ? 0 : s->view);   /* no stars in this bank: ALL, so the starred ones show */
+            sync_browse(s);
+        } else {                             /* filter off: back to the bank and page the list was on */
             int m[NPRESET], np;
+            s->val[I_br_filter] = 0.0f;
             s->view = s->pre_view < 0 ? 0 : s->pre_view > NBCAT ? NBCAT : s->pre_view;
             np = pages(members(s, m));
             s->page = s->pre_page < 0 ? 0 : s->pre_page >= np ? np - 1 : s->pre_page;
+            sync_browse(s);
         }
-        sync_browse(s); s->rev++;
-        return;
-    }
-    if (i == I_br_star) {                    /* the loaded preset is starred while the star is on */
-        int cp = cur_preset(s), on = x > 0.5f;
-        if (on != starred(s, cp)) set_starred(s, cp, on);
-        s->val[I_br_star] = (float)on;
         s->rev++;
         return;
     }   /* BROWSE's empty Q-Link slots: a turn there does nothing */
