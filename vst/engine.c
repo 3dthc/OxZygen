@@ -284,13 +284,13 @@ typedef struct { float l[CH_MAX], r[CH_MAX]; int w; float ph; } chorus_t;
 /* one slot's settings, read once per block */
 /* every sound, in the order of the a_sound/b_sound options */
 enum { S_OFF, S_CHOIR, S_VOWELS, S_FLUTE, S_OCARINA, S_SAX, S_CLARINET, S_OBOE, S_HORN, S_MTRUMPET, S_TROMBONE,
-       S_STRINGS, S_TREMOLO, S_CHURCH, S_TUBULAR, S_VIBES, S_BOWEDVIBES, S_GLASS, S_SYNPAD, S_SYNLEAD, S_SYNBRASS,
+       S_STRINGS, S_TREMOLO, S_CHURCH, S_TUBULAR, S_VIBES, S_BOWEDVIBES, S_GLASS, S_SYNPAD, S_SYNLEAD, S_SYNBRASS, S_DARKPAD,
        S_WIND, S_TEXTURE, S_HARMONICA, S_PIANO, S_EPIANO, S_HARP, S_GLOCK, S_CHIMES, S_KALIMBA, S_MARIMBA,
        S_MBIRA, S_DANTRANH, NSOUNDS };   /* 0.8.3: harmonica sits in Air, mbira and dan tranh end Mallets */
 #define NCATS 10
 /* category -> its first sound; a category's selector picks an offset from there */
 static const int CAT_FIRST[NCATS] = {S_OFF, S_CHOIR, S_FLUTE, S_HORN, S_STRINGS, S_CHURCH, S_SYNPAD, S_WIND, S_PIANO, S_GLOCK};
-static const int CAT_COUNT[NCATS] = {1, 2, 5, 3, 2, 5, 3, 3, 3, 6};
+static const int CAT_COUNT[NCATS] = {1, 2, 5, 3, 2, 5, 4, 3, 3, 6};
 typedef struct { int type, layer, inst, oct; float k1, k2, k3, gain; } slot_t;   /* type: the sound (S_*) */
 
 typedef struct {
@@ -389,16 +389,16 @@ static void init_idx(void) {
  * knob come out about equally loud */
 static const int SOUND_LAYER[NSOUNDS] = {-1, L_CHOIR, L_VOWELS, L_WINDS, L_WINDS, L_WINDS, L_WINDS, L_WINDS,
     L_WINDS, L_WINDS, L_WINDS, L_STRINGS, L_STRINGS, L_BELLS, L_SAMPLED, L_SAMPLED, L_SAMPLED, L_SAMPLED,
-    L_SYNTH, L_SYNTH, L_SYNTH, L_SCAPE, L_TEXTURE, L_WINDS,
+    L_SYNTH, L_SYNTH, L_SYNTH, L_SYNTH, L_SCAPE, L_TEXTURE, L_WINDS,
     L_SAMPLED, L_SAMPLED, L_SAMPLED, L_SAMPLED, L_SAMPLED, L_SAMPLED, L_SAMPLED, L_SAMPLED, L_SAMPLED};
 /* winds: 0 flute 1 ocarina 2 sax 3 clarinet 4 oboe 5 horn 6 mute trumpet 7 trombone; strings: 0 sustain 1 tremolo;
  * sampled: 0 tubular 1 vibes 2 bowed vibes 3 glass 4 piano 5 e-piano 6 harp 7 glockenspiel 8 hand chimes 9 kalimba
  * 10 marimba (all struck but 2 and 3); synth: 0 pad 1 lead 2 brass */
 #define STRUCK(i) ((i) < 2 || (i) >= 4)
-static const int SOUND_INST[NSOUNDS] = {0, 0, 0, 0, 1, 2, 3, 4, 5, 6, 7, 0, 1, 0, 0, 1, 2, 3, 0, 1, 2, 0, 0, 8,
+static const int SOUND_INST[NSOUNDS] = {0, 0, 0, 0, 1, 2, 3, 4, 5, 6, 7, 0, 1, 0, 0, 1, 2, 3, 0, 1, 2, 3, 0, 0, 8,
     4, 5, 6, 7, 8, 9, 10, 11, 12};   /* winds 8 = harmonica; sampled 11 mbira, 12 dan tranh */
 static const float SOUND_GAIN[NSOUNDS] = {0, 0.98f, 1.79f, 1.40f, 1.25f, 0.92f, 0.61f, 0.97f, 0.56f, 0.92f, 0.34f,
-    1.53f, 1.46f, 2.57f, 1.15f, 0.73f, 2.48f, 1.09f, 1.19f, 1.17f, 0.94f, 2.09f, 2.54f, 0.7f,
+    1.53f, 1.46f, 2.57f, 1.15f, 0.73f, 2.48f, 1.09f, 1.19f, 1.17f, 0.94f, 1.0f, 2.09f, 2.54f, 0.7f,
     1.64f, 1.38f, 0.86f, 0.64f, 1.03f, 2.02f, 0.64f, 0.4f, 0.4f};   /* measured: 4-note chords level; 0.8.3 harmonica 0.7, mbira and dan tranh 0.4: matched to the flute's single-note peak (about -21 dBFS), to re-check by ear */
 
 static void read_slots(oxz_t *s) {
@@ -903,7 +903,7 @@ static void note_on(oxz_t *s, int key, float vel) {
                        break;
         case L_STRINGS: secs = 0.03f + 2.2f * sl->k2 * sl->k2; strings_sources(s, b, v); break;   /* Swell */
         case L_SAMPLED: secs = STRUCK(v->inst) ? 0.0f : 0.05f + 2.5f * sl->k1 * sl->k1; sampled_sources(s, b, v); break;
-        case L_SYNTH:   secs = v->inst == 0 ? 0.25f + 1.2f * br : v->inst == 1 ? 0.004f : 0.05f + 0.1f * br;
+        case L_SYNTH:   secs = v->inst == 0 ? 0.25f + 1.2f * br : v->inst == 3 ? 0.6f + 2.0f * br : v->inst == 1 ? 0.004f : 0.05f + 0.1f * br;
                         v->glide = (float)note; v->sph[0] = frand(&v->seed); v->sph[1] = frand(&v->seed);
                         v->pwm_ph = frand(&v->seed); v->fenv = 1.0f;
                         break;
@@ -1379,21 +1379,22 @@ static void render_synth(oxz_t *s, voice_t *v, float *bl, float *br, int frames,
     float tau = inst == 1 ? 0.002f + 0.45f * sl->k2 * sl->k2 : 0.0f;
     v->glide = tau > 0.0025f ? v->note + (v->glide - v->note) * expf(-dt / tau) : (float)v->note;
     float f0 = note_hz(v->glide) * pmul;
-    float d0 = f0 / SR, d1 = f0 * (inst == 1 ? 1.0015f : 1.0048f) / SR, dsub = f0 * 0.5f / SR;
+    float d0 = f0 / SR, d1 = f0 * (inst == 1 ? 1.0015f : inst == 3 ? 1.006f : 1.0048f) / SR, dsub = f0 * 0.5f / SR;
     /* filter: Cutoff knob, key tracking, velocity, and the filter envelope */
+    int padlike = inst == 0 || inst == 3;   /* the synth pad and the dark drift pad share the pad envelopes */
     float bloom = inst == 2 ? sl->k2 : 0.0f;
-    float env_oct = inst == 0 ? 1.0f : inst == 1 ? 2.2f : 1.5f + 4.0f * bloom;
-    float fatk = inst == 2 ? 0.01f + 0.5f * bloom : inst == 0 ? 0.6f : 0.005f;
-    float fdec = inst == 2 ? 0.4f + 1.2f * bloom : inst == 0 ? 2.0f : 0.35f;
+    float env_oct = padlike ? 1.0f : inst == 1 ? 2.2f : 1.5f + 4.0f * bloom;
+    float fatk = inst == 2 ? 0.01f + 0.5f * bloom : padlike ? (inst == 3 ? 0.8f + 3.0f * sl->k2 : 0.6f) : 0.005f;
+    float fdec = inst == 2 ? 0.4f + 1.2f * bloom : padlike ? (inst == 3 ? 2.2f : 2.0f) : 0.35f;
     float fsus = inst == 1 ? 0.35f : 0.25f;
     if (v->fstage == 0) { v->fenv += dt / fatk; if (v->fenv >= 1.0f) { v->fenv = 1.0f; v->fstage = 1; } }
     else v->fenv = fsus + (v->fenv - fsus) * expf(-dt / fdec);
     float base = 55.0f * exp2f(fminf(1.0f, sl->k1 + (v->inst != 1 ? s->modwheel * 0.5f : 0.0f)) * 8.5f)   /* wheel opens pad/brass */ * exp2f((v->glide - 60.0f) / 24.0f) * exp2f(v->vel * 1.2f - 0.6f);
     float fc = base * exp2f(env_oct * v->fenv);
-    svfc_t c = svf_coef(fc, inst == 1 ? 1.6f : inst == 0 ? 0.62f : 0.8f);
+    svfc_t c = svf_coef(fc, inst == 1 ? 1.6f : padlike ? 0.62f : 0.8f);
     /* oscillator mix */
     float shape = inst == 0 ? sl->k2 : inst == 1 ? 0.45f : 0.0f;
-    float sub = inst == 0 ? 0.3f : inst == 1 ? 0.4f : 0.25f;
+    float sub = inst == 3 ? 0.35f : inst == 0 ? 0.3f : inst == 1 ? 0.4f : 0.25f;
     v->pwm_ph += dt * 6.2831853f * 0.55f;
     float pw = 0.5f + 0.38f * sinf(v->pwm_ph) * (inst == 0 ? 1.0f : 0.0f);
     float amp = v->vg * lg * 0.22f;

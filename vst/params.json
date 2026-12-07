@@ -154,7 +154,8 @@
    "options": [
     "Pad",
     "Lead",
-    "Brass"
+    "Brass",
+    "Dark Pad"
    ],
    "default": "Pad",
    "refresh_display": true
@@ -195,6 +196,7 @@
     "Synth Pad",
     "Synth Lead",
     "Synth Brass",
+    "Dark Pad",
     "Wind",
     "Texture",
     "Harmonica",
@@ -339,7 +341,8 @@
    "options": [
     "Pad",
     "Lead",
-    "Brass"
+    "Brass",
+    "Dark Pad"
    ],
    "default": "Pad",
    "refresh_display": true
@@ -380,6 +383,7 @@
     "Synth Pad",
     "Synth Lead",
     "Synth Brass",
+    "Dark Pad",
     "Wind",
     "Texture",
     "Harmonica",
@@ -1838,7 +1842,16 @@
     "K293",
     "K294",
     "K295",
-    "K296"
+    "K296",
+    "K297",
+    "K298",
+    "K299",
+    "K300",
+    "K301",
+    "K302",
+    "K303",
+    "K304",
+    "K305"
    ],
    "default": "K0",
    "live": true
@@ -2143,7 +2156,16 @@
     "K293",
     "K294",
     "K295",
-    "K296"
+    "K296",
+    "K297",
+    "K298",
+    "K299",
+    "K300",
+    "K301",
+    "K302",
+    "K303",
+    "K304",
+    "K305"
    ],
    "default": "K0",
    "live": true
