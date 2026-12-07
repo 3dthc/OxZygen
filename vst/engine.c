@@ -47,7 +47,8 @@ enum { G_CLA_AH, G_CLA_OH, G_CLA_IH, G_MIR_AH, G_MIR_OH, G_MIR_IH, G_SVE_AH, G_S
        G_CL_P, G_CL_F, G_OB_P, G_OB_F, G_OB_VIB, G_HORN_P, G_HORN_F, G_MTR_P, G_MTR_F, G_TBN_P, G_TBN_F,
        G_STR_VLN, G_STR_VLA, G_STR_VC, G_TRM_VLN, G_TRM_VLA, G_TRM_VC,
        G_TUB_P, G_TUB_F, G_VIB_P, G_VIB_F, G_BVIB, G_GLASS,
-       G_PNO, G_EP, G_HARP, G_GLK_P, G_GLK_F, G_CHIME, G_KAL, G_MAR_P, G_MAR_F, NGROUPS };   /* keys and mallets: 0.7.6 */
+       G_PNO, G_EP, G_HARP, G_GLK_P, G_GLK_F, G_CHIME, G_KAL, G_MAR_P, G_MAR_F,
+       G_HARM, G_MBIRA, G_DANT, NGROUPS };   /* 0.8.3: harmonica (Super 64), mbira, dan tranh (CC0) */   /* keys and mallets: 0.7.6 */
 static const char *GROUP_NAMES[NGROUPS] = {
     "choir/claudia_ah", "choir/claudia_oh", "choir/claudia_ih", "choir/mirko_ah", "choir/mirko_oh", "choir/mirko_ih",
     "choir/sven_ah", "choir/sven_oh", "choir/sven_ih", "flute/nv_p", "flute/nv_f", "flute/vib",
@@ -55,7 +56,8 @@ static const char *GROUP_NAMES[NGROUPS] = {
     "clarinet/p", "clarinet/f", "oboe/nv_p", "oboe/nv_f", "oboe/vib", "horn/p", "horn/f", "mtrumpet/p", "mtrumpet/f",
     "trombone/p", "trombone/f", "strings/vln", "strings/vla", "strings/vc", "trem/vln", "trem/vla", "trem/vc",
     "tubular/p", "tubular/f", "vibes/p", "vibes/f", "bowedvibes/std", "glass/std",
-    "piano/std", "epiano/std", "harp/std", "glock/p", "glock/f", "chimes/std", "kalimba/std", "marimba/p", "marimba/f"};
+    "piano/std", "epiano/std", "harp/std", "glock/p", "glock/f", "chimes/std", "kalimba/std", "marimba/p", "marimba/f",
+    "harmonica/std", "mbira/std", "dantranh/std"};
 
 /* pitch = root + cents/100; a one-shot (struck) zone plays to its end and stops instead of looping */
 #define LF_MAX 1024           /* Lo-Fi wobble line: up to ~23 ms */
@@ -283,11 +285,12 @@ typedef struct { float l[CH_MAX], r[CH_MAX]; int w; float ph; } chorus_t;
 /* every sound, in the order of the a_sound/b_sound options */
 enum { S_OFF, S_CHOIR, S_VOWELS, S_FLUTE, S_OCARINA, S_SAX, S_CLARINET, S_OBOE, S_HORN, S_MTRUMPET, S_TROMBONE,
        S_STRINGS, S_TREMOLO, S_CHURCH, S_TUBULAR, S_VIBES, S_BOWEDVIBES, S_GLASS, S_SYNPAD, S_SYNLEAD, S_SYNBRASS,
-       S_WIND, S_TEXTURE, S_PIANO, S_EPIANO, S_HARP, S_GLOCK, S_CHIMES, S_KALIMBA, S_MARIMBA, NSOUNDS };
+       S_WIND, S_TEXTURE, S_HARMONICA, S_PIANO, S_EPIANO, S_HARP, S_GLOCK, S_CHIMES, S_KALIMBA, S_MARIMBA,
+       S_MBIRA, S_DANTRANH, NSOUNDS };   /* 0.8.3: harmonica sits in Air, mbira and dan tranh end Mallets */
 #define NCATS 10
 /* category -> its first sound; a category's selector picks an offset from there */
 static const int CAT_FIRST[NCATS] = {S_OFF, S_CHOIR, S_FLUTE, S_HORN, S_STRINGS, S_CHURCH, S_SYNPAD, S_WIND, S_PIANO, S_GLOCK};
-static const int CAT_COUNT[NCATS] = {1, 2, 5, 3, 2, 5, 3, 2, 3, 4};
+static const int CAT_COUNT[NCATS] = {1, 2, 5, 3, 2, 5, 3, 3, 3, 6};
 typedef struct { int type, layer, inst, oct; float k1, k2, k3, gain; } slot_t;   /* type: the sound (S_*) */
 
 typedef struct {
@@ -386,17 +389,17 @@ static void init_idx(void) {
  * knob come out about equally loud */
 static const int SOUND_LAYER[NSOUNDS] = {-1, L_CHOIR, L_VOWELS, L_WINDS, L_WINDS, L_WINDS, L_WINDS, L_WINDS,
     L_WINDS, L_WINDS, L_WINDS, L_STRINGS, L_STRINGS, L_BELLS, L_SAMPLED, L_SAMPLED, L_SAMPLED, L_SAMPLED,
-    L_SYNTH, L_SYNTH, L_SYNTH, L_SCAPE, L_TEXTURE,
-    L_SAMPLED, L_SAMPLED, L_SAMPLED, L_SAMPLED, L_SAMPLED, L_SAMPLED, L_SAMPLED};
+    L_SYNTH, L_SYNTH, L_SYNTH, L_SCAPE, L_TEXTURE, L_WINDS,
+    L_SAMPLED, L_SAMPLED, L_SAMPLED, L_SAMPLED, L_SAMPLED, L_SAMPLED, L_SAMPLED, L_SAMPLED, L_SAMPLED};
 /* winds: 0 flute 1 ocarina 2 sax 3 clarinet 4 oboe 5 horn 6 mute trumpet 7 trombone; strings: 0 sustain 1 tremolo;
  * sampled: 0 tubular 1 vibes 2 bowed vibes 3 glass 4 piano 5 e-piano 6 harp 7 glockenspiel 8 hand chimes 9 kalimba
  * 10 marimba (all struck but 2 and 3); synth: 0 pad 1 lead 2 brass */
 #define STRUCK(i) ((i) < 2 || (i) >= 4)
-static const int SOUND_INST[NSOUNDS] = {0, 0, 0, 0, 1, 2, 3, 4, 5, 6, 7, 0, 1, 0, 0, 1, 2, 3, 0, 1, 2, 0, 0,
-    4, 5, 6, 7, 8, 9, 10};
+static const int SOUND_INST[NSOUNDS] = {0, 0, 0, 0, 1, 2, 3, 4, 5, 6, 7, 0, 1, 0, 0, 1, 2, 3, 0, 1, 2, 0, 0, 8,
+    4, 5, 6, 7, 8, 9, 10, 11, 12};   /* winds 8 = harmonica; sampled 11 mbira, 12 dan tranh */
 static const float SOUND_GAIN[NSOUNDS] = {0, 0.98f, 1.79f, 1.40f, 1.25f, 0.92f, 0.61f, 0.97f, 0.56f, 0.92f, 0.34f,
-    1.53f, 1.46f, 2.57f, 1.15f, 0.73f, 2.48f, 1.09f, 1.19f, 1.17f, 0.94f, 2.09f, 2.54f,
-    1.64f, 1.38f, 0.86f, 0.64f, 1.03f, 2.02f, 0.64f};   /* measured: 4-note chords level */
+    1.53f, 1.46f, 2.57f, 1.15f, 0.73f, 2.48f, 1.09f, 1.19f, 1.17f, 0.94f, 2.09f, 2.54f, 0.5f,
+    1.64f, 1.38f, 0.86f, 0.64f, 1.03f, 2.02f, 0.64f, 0.6f, 0.6f};   /* measured: 4-note chords level; 0.8.3 harmonica 0.5, mbira and dan tranh 0.6: set by a single-note level check, to re-check */
 
 static void read_slots(oxz_t *s) {
     for (int i = 0; i < 2; i++) {
@@ -509,11 +512,15 @@ static void follow(oxz_t *s) {
     for (int k = 0; k < n; k++) if (m[k] == cur) s->page = k / ROWS;
     sync_browse(s);
 }
+/* 0.8.3: settings that belong to the instance, not the sound: a preset load leaves them where they are */
 static void apply_preset(oxz_t *s, int pr) {
     if (pr < 0) pr = 0;
     if (pr >= NPRESET) pr = NPRESET - 1;
+    float keep_master = s->val[I_master], keep_a4 = s->val[I_a4];
     for (int k = 0; k < NPRESET_KEYS; k++)
         if (PRESET_IDX[k] >= 0 && PRESET_VAL[pr][k] == PRESET_VAL[pr][k]) s->val[PRESET_IDX[k]] = PRESET_VAL[pr][k];
+    s->val[I_master] = keep_master;   /* master level and A4 Tune are global */
+    s->val[I_a4] = keep_a4;
     s->val[I_preset] = (float)pr;
     follow(s);
     s->rev++;
@@ -776,6 +783,8 @@ static void winds_sources(oxz_t *s, const bank_t *b, voice_t *v) {
         add_src(v, nearest(b, G_OB_P, v->note), v->note, plain * cosf(loud * (float)M_PI / 2), 0, 0);
         add_src(v, nearest(b, G_OB_F, v->note), v->note, plain * sinf(loud * (float)M_PI / 2), 0, 0);
         add_src(v, nearest(b, G_OB_VIB, v->note), v->note, sinf(rec_vib * (float)M_PI / 2), 0, 0);
+    } else if (inst == 8) {                        /* harmonica: one sustained take per note (breath and velocity shape it) */
+        add_src(v, nearest(b, G_HARM, v->note), v->note, 1.0f, 0, 0);
     } else {
         static const int GP[8] = {0, 0, G_SAX_P, G_CL_P, 0, G_HORN_P, G_MTR_P, G_TBN_P};
         pair_sources(b, v, GP[inst], GP[inst] + 1, loud);
@@ -814,6 +823,9 @@ static void sampled_sources(oxz_t *s, const bank_t *b, voice_t *v) {
     case 7: pair_sources(b, v, G_GLK_P, G_GLK_F, loud); break;
     case 8: add_src(v, nearest(b, G_CHIME, v->note), v->note, 1.0f, 0, 0); break;
     case 9: add_src(v, nearest(b, G_KAL, v->note), v->note, 1.0f, 0, 0); break;
+    case 10: pair_sources(b, v, G_MAR_P, G_MAR_F, loud); break;
+    case 11: add_src(v, nearest(b, G_MBIRA, v->note), v->note, 1.0f, 0, 0); break;   /* struck: one take per note */
+    case 12: add_src(v, nearest(b, G_DANT, v->note), v->note, 1.0f, 0, 0); break;
     default: pair_sources(b, v, G_MAR_P, G_MAR_F, loud); break;
     }
 }

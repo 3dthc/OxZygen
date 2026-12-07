@@ -200,11 +200,12 @@ CATS = ["Off", "Voices", "Winds", "Brass", "Strings", "Bells", "Synth", "Air", "
 PER = {"Voices": ["Choir", "Vowels"], "Winds": ["Flute", "Ocarina", "Sax", "Clarinet", "Oboe"],
        "Brass": ["Horn", "Mute Trumpet", "Trombone"], "Strings": ["Sustain", "Tremolo"],
        "Bells": ["Church", "Tubular", "Vibes", "Bowed Vibes", "Glass"], "Synth": ["Pad", "Lead", "Brass"],
-       "Air": ["Wind", "Texture"], "Keys": ["Piano", "E-Piano", "Harp"],
-       "Mallets": ["Glock", "Chimes", "Kalimba", "Marimba"]}   # short names on the segments (Glockenspiel, Hand Chimes)
+       "Air": ["Wind", "Texture", "Harmonica"], "Keys": ["Piano", "E-Piano", "Harp"],
+       "Mallets": ["Glock", "Chimes", "Kalimba", "Marimba", "Mbira", "Dan Tranh"]}   # short names on the segments (Glockenspiel, Hand Chimes)
 SOUNDS = ["Off", "Choir", "Vowels", "Flute", "Ocarina", "Sax", "Clarinet", "Oboe", "Horn", "Mute Trumpet", "Trombone",
           "Strings", "Tremolo", "Church Bells", "Tubular", "Vibes", "Bowed Vibes", "Glass", "Synth Pad", "Synth Lead",
-          "Synth Brass", "Wind", "Texture", "Piano", "E-Piano", "Harp", "Glockenspiel", "Hand Chimes", "Kalimba", "Marimba"]
+          "Synth Brass", "Wind", "Texture", "Harmonica", "Piano", "E-Piano", "Harp", "Glockenspiel", "Hand Chimes", "Kalimba", "Marimba",
+          "Mbira", "Dan Tranh"]
 WIND3 = ["Vibrato", "Breath", "Tone"]
 KNOB_LABELS = {"Off": ["", "", ""], "Choir": ["Vowel", "Spread", "Attack"], "Vowels": ["Morph", "Formant", "Attack"],
                "Flute": WIND3, "Ocarina": WIND3, "Sax": WIND3, "Clarinet": WIND3, "Oboe": WIND3,
@@ -215,7 +216,8 @@ KNOB_LABELS = {"Off": ["", "", ""], "Choir": ["Vowel", "Spread", "Attack"], "Vow
                "Glass": ["Swell", "Shimmer", "Tone"], "Synth Pad": ["Cutoff", "Shape", "Chorus"],
                "Synth Lead": ["Cutoff", "Glide", "Chorus"], "Synth Brass": ["Cutoff", "Bloom", "Chorus"],
                "Wind": ["Density", "Drift", "Width"], "Texture": ["Grain", "Pitch", "Smear"],
-               **{x: ["Decay", "Shimmer", "Tone"] for x in ("Piano", "E-Piano", "Harp", "Glockenspiel", "Hand Chimes", "Kalimba", "Marimba")}}   # must match engine.c
+               "Harmonica": ["Shape", "Breath", "Tone"],   # Shape and Breath are not wired to the harmonica yet (flagged)
+               **{x: ["Decay", "Shimmer", "Tone"] for x in ("Piano", "E-Piano", "Harp", "Glockenspiel", "Hand Chimes", "Kalimba", "Marimba", "Mbira", "Dan Tranh")}}   # must match engine.c
 SLOTS = [("a", "Sound A", 20, 100), ("b", "Sound B", 650, 100)]
 CAT_SW, CAT_SH = 112, 40               # 5 x 2 grid of categories
 SND_ROW, SND_H = 560, 42               # a category's sounds share one row this wide
