@@ -408,7 +408,7 @@ static const int SOUND_INST[NSOUNDS] = {0, 0, 0, 0, 1, 2, 3, 4, 5, 6, 7, 0, 1, 0
 static const float SOUND_GAIN[NSOUNDS] = {0, 0.98f, 1.79f, 1.40f, 1.25f, 0.92f, 0.61f, 0.97f, 0.56f, 0.92f, 0.34f,
     1.53f, 1.46f, 2.57f, 1.15f, 0.73f, 2.48f, 1.09f, 1.19f, 1.17f, 0.94f, 1.0f, 2.09f, 2.54f, 0.7f,
     1.64f, 1.38f, 0.86f, 0.64f, 1.03f, 2.02f, 0.64f, 0.4f, 0.4f,
-    1.19f, 1.0f, 1.0f, 1.09f, 1.53f};   /* measured: 4-note chords level; 0.8.3 harmonica 0.7, mbira and dan tranh 0.4: matched to the flute's single-note peak (about -21 dBFS), to re-check by ear */
+    1.19f, 1.0f, 1.0f, 1.75f, 1.53f};   /* pad glass raised: it measured 4 dB under the other pads */   /* measured: 4-note chords level; 0.8.3 harmonica 0.7, mbira and dan tranh 0.4: matched to the flute's single-note peak (about -21 dBFS), to re-check by ear */
 
 static void read_slots(oxz_t *s) {
     for (int i = 0; i < 2; i++) {
