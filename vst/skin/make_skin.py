@@ -193,6 +193,7 @@ CAT_CW = (236 - (CAT_COLS - 1) * CAT_GAP) // CAT_COLS   # a category tile: 2 col
 ROW_LIST = (332, LIST_Y, 896, 3)       # x, y, width, columns
 ROW_COL_GAP = LIST_GAP              # the list widget uses one gap both ways
 STAR_X = 715                          # the star: centred above the middle preset column (BLOOM BRASS)
+BTN_W, BTN_H = 60, 42                 # the star and filter buttons: rounded boxes
 PG_W, PG_H = 52, 30                    # page up / down pads, top right of the presets panel
 BR_R = 14                              # BROWSE's two small knobs (BANK under the categories, PRESET in the list header)
 HEAD_W = 260                           # the list heading ("STRINGS  12 PRESETS" fits); the PRESET knob takes the room after it
@@ -227,7 +228,7 @@ KNOB_LABELS = {"Off": ["", "", ""], "Choir": ["Vowel", "Spread", "Attack"], "Vow
                "Harmonica": ["Shape", "Breath", "Tone"],   # Shape and Breath are not wired to the harmonica yet (flagged)
                **{x: ["Decay", "Shimmer", "Tone"] for x in ("Piano", "E-Piano", "Harp", "Glockenspiel", "Hand Chimes", "Kalimba", "Marimba", "Mbira", "Dan Tranh")}}   # must match engine.c
 SLOTS = [("a", "Sound A", 20, 100), ("b", "Sound B", 650, 100)]
-CAT_SW, CAT_SH = 112, 40               # 5 x 2 grid of categories
+CAT_SW, CAT_SH = 92, 40                # 6 x 2 grid of categories (11 of them: 6 in the top row, 5 below), 552 px wide
 SND_ROW, SND_H = 560, 42               # a category's sounds share one row this wide
 OCT_SW, OCT_SH = 80, 38                # five octave segments
 SLOT_KNOB_DX, SLOT_KNOB_DY = 132, 448  # four knobs 132 px apart, centred in the panel, at y0 + 425
@@ -816,24 +817,40 @@ def render_art():
             Image.new("RGBA", (w, h), (0, 0, 0, 0)).save(os.path.join(ART, "pad_%dx%d.png" % (w, h)))
         # the BROWSE star: off in the text colour, lit in the accent (the star button's two pictures)
         from PIL import ImageDraw
-        def _star(col, name, folder):
-            S = 4; w, h = PG_W * S, PG_H * S; cx, cy, R = w / 2, h / 2, h / 2 - 3 * S
+        def _box(folder, name, icon, lit, edge):
+            """A BROWSE button: a rounded box, its icon inside; lit = box filled with the accent, icon dark."""
+            S = 4; w, h = BTN_W * S, BTN_H * S
+            im = Image.new("RGBA", (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+            d.rounded_rectangle((2 * S, 2 * S, w - 2 * S, h - 2 * S), radius=10 * S,
+                                fill=(lit if lit else (0, 0, 0, 0)), outline=edge, width=2 * S)
+            icon(d, w, h, (14, 20, 26, 255) if lit else edge)
+            im.resize((BTN_W, BTN_H), Image.LANCZOS).save(os.path.join(folder, name))
+        def _star_icon(d, w, h, col):
+            cx, cy, R = w / 2, h / 2, h * 0.30
             pts = [(cx + (R if k % 2 == 0 else R * 0.45) * math.sin(k * math.pi / 5),
                     cy - (R if k % 2 == 0 else R * 0.45) * math.cos(k * math.pi / 5)) for k in range(10)]
-            im = Image.new("RGBA", (w, h), (0, 0, 0, 0)); ImageDraw.Draw(im).polygon(pts, fill=col)
-            im.resize((PG_W, PG_H), Image.LANCZOS).save(os.path.join(folder, name))
+            d.polygon(pts, fill=col)
+        def _funnel_icon(d, w, h, col):
+            S = 4; m = h * 0.26
+            pts = [(w / 2 - 9 * S, m), (w / 2 + 9 * S, m), (w / 2 + 3 * S, h / 2), (w / 2 + 3 * S, h - m), (w / 2 - 3 * S, h - m - 2 * S), (w / 2 - 3 * S, h / 2)]
+            d.polygon(pts, fill=col)
         def _funnel(col, name, folder):   # the filter icon: a funnel
             S = 4; w, h = PG_W * S, PG_H * S; m = 4 * S
             pts = [(m, m), (w - m, m), (w / 2 + 3 * S, h / 2), (w / 2 + 3 * S, h - m), (w / 2 - 3 * S, h - 2 * S), (w / 2 - 3 * S, h / 2)]
             im = Image.new("RGBA", (w, h), (0, 0, 0, 0)); ImageDraw.Draw(im).polygon(pts, fill=col)
             im.resize((PG_W, PG_H), Image.LANCZOS).save(os.path.join(folder, name))
+        # Aluminum and Navy: the off tiles of the list have no box (their lit tiles keep the accent), like the newer themes
+        for folder in (ART, os.path.join(ART, "navy")):
+            os.makedirs(folder, exist_ok=True)
+            Image.new("RGBA", (CAT_CW, CAT_TH), (0, 0, 0, 0)).save(os.path.join(folder, "cat_off.png"))
+            Image.new("RGBA", (row_col_w(), LIST_TH), (0, 0, 0, 0)).save(os.path.join(folder, "row_off.png"))
         for th_ in THEMES:
             folder = os.path.join(ART, th_["dir"]) if th_["dir"] else ART
             os.makedirs(folder, exist_ok=True)
-            _star(_hex_rgb(th_["txt"]), "star_off.png", folder)
-            _star(_hex_rgb(th_["acc"]), "star_on.png", folder)
-            _funnel(_hex_rgb(th_["txt"]), "filter_off.png", folder)
-            _funnel(_hex_rgb(th_["acc"]), "filter_on.png", folder)
+            _box(folder, "star_off.png", _star_icon, None, _hex_rgb(th_["txt_dim"]))
+            _box(folder, "star_on.png", _star_icon, _hex_rgb(th_["acc"]), _hex_rgb(th_["acc"]))
+            _box(folder, "filter_off.png", _funnel_icon, None, _hex_rgb(th_["txt_dim"]))
+            _box(folder, "filter_on.png", _funnel_icon, _hex_rgb(th_["acc"]), _hex_rgb(th_["acc"]))
         b.close()
     os.remove(tmp)
 
@@ -910,16 +927,16 @@ def write_layout():
         'knob cx=%d cy=%d r=%d label="BANK" key=br_cat strip=art/clear%d.png ns=0 vs=0 bw=%d%s'
         % (cx_ + cw_ // 2, (cy_ + NCAT_ROWS * CAT_TH + (NCAT_ROWS - 1) * CAT_GAP + CAT_BOX[3]) // 2, BR_R, BR_R, cw_, wh),
         'knob cx=%d cy=%d r=%d label="PRESET" key=br_preset strip=art/clear%d.png ns=0 vs=0 bw=%d%s'
-        % ((ROW_BOX[0] + 18 + HEAD_W + 16 + STAR_X - 30) // 2, hy, BR_R, BR_R, (STAR_X - 30) - (ROW_BOX[0] + 18 + HEAD_W + 16), wh),
+        % ((ROW_BOX[0] + 18 + HEAD_W + 16 + STAR_X - 36) // 2, hy, BR_R, BR_R, (STAR_X - 36) - (ROW_BOX[0] + 18 + HEAD_W + 16), wh),
         # and the do-nothing control that fills BROWSE's other Q-Link slots (over the heading's text, which takes no taps)
         'knob cx=%d cy=%d r=%d label="-" key=br_none strip=art/clear%d.png ns=0 vs=0 bw=%d%s'
         % (ROW_BOX[0] + 18 + 40, hy, BR_R, BR_R, 2 * BR_R + 10, wh),
         # the star: a tap toggles the loaded preset in or out of STARRED; lit when it is starred
         'button cx=%d cy=%d w=%d h=%d label="" key=br_star img=%s img_on=%s%s'
-        % (STAR_X, hy, PG_W, PG_H, art("star_off.png", th), art("star_on.png", th), wh),
+        % (STAR_X, hy, BTN_W, BTN_H, art("star_off.png", th), art("star_on.png", th), wh),
         # the filter, beside the star: lit when on, and the list shows only the starred presets
         'button cx=%d cy=%d w=%d h=%d label="" key=br_filter img=%s img_on=%s%s'
-        % (STAR_X + 60, hy, PG_W, PG_H, art("filter_off.png", th), art("filter_on.png", th), wh),
+        % (STAR_X + 66, hy, BTN_W, BTN_H, art("filter_off.png", th), art("filter_on.png", th), wh),
         'readout cx=%d cy=%d w=150 h=%d label="" key=b_page box=0 tsize=24 tcolor=%s tweight=bold talign=right%s'
         % (px - 8 - 75, hy, PG_H, th["txt_dim"].lstrip("#"), wh),
         'readout cx=%d cy=%d w=%d h=%d label="" key=th_name box=0 tsize=24 tcolor=%s tweight=bold%s'
