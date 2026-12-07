@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<pluginstate>
+  <version file="1" date="2026-01-01-00-00"/>
+  <PLUGIN name="OxZygen" descriptiveName="OxZygen" format="VST" category="Synth" manufacturer="oxzygen"
+          version="1.0" file="%payload-path%/oxzygen - VST - OxZygen/oxzygen.so" uid="4f785a79" isInstrument="1" fileTime="0"
+          infoUpdateTime="0" numInputs="0" numOutputs="2" isShell="0"/>
+  <preset>STR Choir Guitar</preset>
+  <state>886.CMlaKA....fQBMDZ....A7DdZkG..LfO....A.............................................................................................................................................................................f.V2VXyQWYx0CNvrickw1aikFc40SMvriXxUVXzgVO0.yNgQGcgM1Z8.yNxUFakE1bk0SM0rSXoIWO1.yNjElbq0iL0rCauYVZ8.yNs8Fco8la8HCL6D1WiEFc8PyNg8kcuk1XkMWOvrSXecWZtQ1b8.yNg8kXxE1by0CL6D1WyQmbo41Yy0iL6D1WhUFarMWOvrSXeMWdtQGZ8.yNg8UXoIWOvrSXeM2a04FY8LSN6D1WuMFc8HyNg80ZwzSNvrSXeslL8HSM6D1WqMSO1.yNg8EakYWYr0SN0riXeMVXz0SL6H1W18VZiU1b8.yNh80co4FYy0CL6H1WhIWXyMWOvriXeMGcxklamMWOvriXeIVYrw1b8.yNh80b44Fcn0CL6H1Wgklb8.yNh80buUmaj0SL6H1WuMFc8HyNh80ZwzCM0riXeslL8TSM6H1WqMSOzTyNh8EakYWYr0iM0rib180booWY8XiL6HmceQVYiEVd8TCL6Hmce0VZ30SMyrCYr8Eco0VY8TCL6PFaeYVYkQlXgM1Z8LSM6PFae0VZ30CL6PlbeEVauUmaz0yLvrCYx8Ecu4VY8XCL6Plbe0VZ30CL6LmXewVY1UFa8.yNyI1WzUmak0SMvrybh8EYx8Fb8LCL6DFM8PCMvrCbxU1bkQWOxHCL6PGZk0VY8.yNjw1Wykmai0CL6z1aeMWdtMVOvrSXesVY4MWOvrSXe0VXrwVYzMWOvriXesVY4MWOvriXe0VXrwVYzMWOvrSXeAWXjMWOvriXeAWXjMWOvriYgY2WvzCL6XVX18UL8.yNlElceISOvriYgY2WyzCL6XVX18EM8.yNlElceUSOvriYgY2W1zCL6XVX180M8.yNlElcegSOvriYgY2W4zCL6XVX18ULvzCL6XVX18ULwzCL6D1W28lbrQVOvriXec2axwFY8.yNlElceEiL8.yNlElceEyL8.yN..</state>
+</pluginstate>

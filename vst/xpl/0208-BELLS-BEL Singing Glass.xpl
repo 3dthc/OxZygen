@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<pluginstate>
+  <version file="1" date="2026-01-01-00-00"/>
+  <PLUGIN name="OxZygen" descriptiveName="OxZygen" format="VST" category="Synth" manufacturer="oxzygen"
+          version="1.0" file="%payload-path%/oxzygen - VST - OxZygen/oxzygen.so" uid="4f785a79" isInstrument="1" fileTime="0"
+          infoUpdateTime="0" numInputs="0" numOutputs="2" isShell="0"/>
+  <preset>BEL Singing Glass</preset>
+  <state>887.CMlaKA....fQBMDZ....A7DdZkG..LfO....A.............................................................................................................................................................................f.W2VXyQWYx0CNvrickw1aikFc40SMvriXxUVXzgVO0.yNgQGcgM1Z8.yNxUFakE1bk0CM0rSXoIWO1.yNjElbq0iLvrCauYVZ8.yNs8Fco8la8DSM6D1WiEFc8TyNg8kcuk1XkMWOvrSXecWZtQ1b8.yNg8kXxE1by0CL6D1WyQmbo41Yy0CL6D1WhUFarMWOzrSXeMWdtQGZ8.yNg8UXoIWOvrSXeM2a04FY8DyM6D1WuMFc8HyNg80ZwzSLvrSXeslL8LCL6D1WqMSO1TyNg8EakYWYr0CN0riXeMVXz0SN6H1W18VZiU1b8.yNh80co4FYy0CL6H1WhIWXyMWOvriXeMGcxklamMWOvriXeIVYrw1b8.yNh80b44Fcn0CL6H1Wgklb8.yNh80buUmaj0iL3riXe81Xz0iL6H1WqESO0.yNh80ZxziLvriXes1L8XCL6H1WrUlckwVOyTyNxY2Wykldk0SM2rib18EYkMVX40CM3rib18UaogWOzHyNjw1WzkVak0SMvrCYr8kYkUFYhE1Xq0yL0rCYr8UaogWOvrCYx8UXs8VctQWOy.yNjI2Wz8lak0iMvrCYx8UaogWOvrybh8EakYWYr0CL6LmXeQWctUVO0.yNyI1WjI2av0yLvrSXzzCMz.yNvIWYyUFc8HCL3rCcnUVak0CL6PFaeMWdtMVOvrSau80b441X8.yNg80Zkk2b8.yNg8UagwFakQ2b8.yNh80Zkk2b8.yNh8UagwFakQ2b8.yNg8EbgQ1b8.yNh8EbgQ1b8.yNlElceASOvriYgY2WwzCL6XVX18kL8.yNlElceMSOvriYgY2WzzCL6XVX18UM8.yNlElceYSOvriYgY2W2zCL6XVX18EN8.yNlElcekSOvriYgY2Ww.SOvriYgY2WwDSOvrSXec2axwFY8.yNh80cuIGaj0CL6XVX18ULxzCL6XVX18ULyzCL6..</state>
+</pluginstate>

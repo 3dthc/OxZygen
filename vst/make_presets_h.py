@@ -10,7 +10,7 @@ import os
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-CATS = ["VOX", "WND", "BRS", "STR", "BEL", "SYN", "AIR", "NOIR", "ASTRO", "GEMS", "KEY"]   # the browser's order: Voices ... Air, Noir, Astro
+CATS = ["VOX", "WND", "BRS", "STR", "BEL", "SYN", "AIR", "NOIR", "ASTRO", "GEMS", "KEY", "PAD", "WLD"]   # the browser's order: Voices ... Air, Noir, Astro, Gems, Keys, Pads, World
 
 
 def value(p, v, where):

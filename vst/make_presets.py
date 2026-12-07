@@ -18,7 +18,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PARAMS = json.load(open(os.path.join(HERE, "params.json")))["params"]
 SKIP = {"orb", "a_sound", "b_sound"}   # engine-driven
 import re
-UI = re.compile(r"^(br_|cat_|row_|cpick_|rpick_|p_|th_|ds_|ms_|b_head$|b_page$|theme$|preset$|[ab]_look$|[ab]_lbl$)")   # the browser and
+UI = re.compile(r"^(br_|cat_|row_|cpick_|rpick_|p_|th_|ds_|ms_|fav_|b_head$|b_page$|theme$|preset$|[ab]_look$|[ab]_lbl$)")   # the browser and
 # the theme: never in a preset (loading one must not change the theme or the browser's rows)
 
 
@@ -37,7 +37,9 @@ SOUND = {"Choir": ("Voices", "Choir"), "Vowels": ("Voices", "Vowels"),
          "Kalimba": ("Mallets", "Kalimba"), "Marimba": ("Mallets", "Marimba"),
          "Mbira": ("Mallets", "Mbira"), "Dan Tranh": ("Mallets", "Dan Tranh"),
         "Pad Synth": ("Pads", "Pad Synth"), "Pad Dark": ("Pads", "Pad Dark"), "Pad Breath": ("Pads", "Pad Breath"),
-        "Pad Glass": ("Pads", "Pad Glass"), "Pad Sustain": ("Pads", "Pad Sustain")}
+        "Pad Glass": ("Pads", "Pad Glass"), "Pad Sustain": ("Pads", "Pad Sustain"),
+        "Guitar": ("Strings", "Guitar"), "Sitar": ("World", "Sitar"), "Shehnai": ("World", "Shehnai"),
+        "Balafon": ("World", "Balafon"), "Frame Drum": ("World", "Frame Drum"), "Gong": ("World", "Gong")}
 
 
 def slot(x, sound, oct="Mid", k1=50, k2=50, k3=50, level=75):
@@ -622,6 +624,83 @@ REPLACE_081 = {
         attack=0, release=45, dark=45, air=40, motion=10, lofi=12, space=60, rv_mix=30, dl_mix=22, dl_feedback=40, dl_sync="1/4")),
 }
 
+# 0.8.3: the PADS and WORLD banks, and the steel-string guitar (in STRINGS). OxZygen's guitar is not Fretty's: it is
+# always set against a voice, glass or texture, in OxZygen's dark, cinematic register. World presets use sources Fretty
+# does not (sitar, shehnai, balafon, frame drum, gong); its zithers and dan tranh presets are not repeated here.
+NEW_083 = [
+    # --- PADS: the Pads category's five sounds as the main voice ---
+    ("Velvet Horizon", dict(**A("Pad Synth", k1=45, k2=40, k3=70, level=76), **B("Pad Sustain", oct="-1", k1=60, k2=70, k3=35, level=28), _cat="PADS",
+        attack=55, release=60, air=50, dark=40, motion=35, space=70, rv_mix=36)),
+    ("Dark Matter Bed", dict(**A("Pad Dark", oct="-1", k1=25, k2=60, k3=55, level=100), **B("Texture", k1=30, k2=14, k3=70, level=29), _cat="PADS",
+        attack=60, release=65, air=30, dark=55, motion=25, space=75, rv_mix=38, sb_level=21)),
+    ("Breathing Room", dict(**A("Pad Breath", k1=50, k2=55, k3=60, level=95), **OFF, _cat="PADS",
+        attack=50, release=60, air=65, dark=30, motion=40, mo_sync="2 BARS", space=70, rv_mix=34)),
+    ("Frosted Pane", dict(**A("Pad Glass", oct="+1", k1=30, k2=55, k3=65, level=100), **B("Choir", k1=30, k2=40, k3=75, level=38), _cat="PADS",
+        attack=45, release=60, air=70, dark=20, motion=20, space=75, rv_mix=38)),
+    ("Slow Tide Strings", dict(**A("Pad Sustain", k1=70, k2=80, k3=40, level=90), **B("Pad Dark", oct="-1", k1=20, k2=70, k3=40, level=39), _cat="PADS",
+        attack=60, release=65, air=45, dark=50, motion=30, space=70, rv_mix=34)),
+    ("Neon Fog", dict(**A("Pad Synth", k1=70, k2=60, k3=85, level=72), **OFF, _cat="PADS",
+        attack=35, release=55, air=60, dark=20, motion=30, lofi=12, space=65, rv_mix=32, dl_mix=26, dl_feedback=45, dl_sync="1/4D")),
+    ("Ashen Choir Pad", dict(**A("Pad Dark", k1=35, k2=55, k3=45, level=92), **B("Choir", oct="-1", k1=40, k2=60, k3=70, level=40), _cat="PADS",
+        attack=55, release=65, air=40, dark=60, motion=25, space=75, rv_mix=36)),
+    ("Halo Breath", dict(**A("Pad Breath", oct="+1", k1=65, k2=40, k3=70, level=83), **B("Glass", oct="+1", k1=20, k2=50, k3=60, level=26), _cat="PADS",
+        attack=45, release=60, air=70, dark=15, motion=30, space=75, rv_mix=38)),
+    ("Moving Sand", dict(**A("Pad Synth", k1=40, k2=75, k3=60, level=90), **B("Texture", k1=70, k2=57, k3=70, level=55), _cat="PADS",
+        attack=50, release=60, air=55, dark=35, motion=60, mo_sync="1/2 BAR", space=65, rv_mix=32)),
+    ("Lantern Glow", dict(**A("Pad Glass", k1=25, k2=45, k3=50, level=100), **B("Bowed Vibes", k1=35, k2=40, k3=45, level=38), _cat="PADS",
+        attack=50, release=60, air=55, dark=25, motion=25, space=70, rv_mix=34)),
+    ("Tape Memory Pad", dict(**A("Pad Synth", k1=35, k2=30, k3=55, level=91), **OFF, _cat="PADS",
+        attack=45, release=55, air=35, dark=55, motion=35, lofi=40, space=60, rv_mix=30, dr_mix=25, dr_amount=35)),
+    ("Cold Front", dict(**A("Pad Dark", k1=45, k2=50, k3=35, level=100), **B("Tremolo", k1=50, k2=60, k3=35, level=38), _cat="PADS",
+        attack=55, release=60, air=50, dark=50, motion=20, space=75, rv_mix=36)),
+    ("Rising Ember", dict(**A("Pad Breath", k1=40, k2=80, k3=45, level=100), **OFF, _cat="PADS",
+        attack=55, release=65, air=40, dark=45, motion=45, space=70, rv_mix=34, dr_mix=30, dr_amount=40)),
+    ("Polar Night", dict(**A("Pad Dark", oct="-1", k1=30, k2=65, k3=50, level=100), **B("Pad Glass", oct="+1", k1=50, k2=60, k3=55, level=47), _cat="PADS",
+        attack=60, release=70, air=45, dark=25, motion=30, dr_mix=20, dr_amount=30, space=80, rv_mix=40)),
+    # --- WORLD: sitar, shehnai, balafon, frame drum and gong, with OxZygen's mbira and dan tranh ---
+    ("Raga At Dusk", dict(**A("Sitar", k1=85, k2=30, k3=55, level=100), **B("Pad Dark", oct="-1", k1=20, k2=60, k3=40, level=29), _cat="WORLD",
+        attack=0, release=50, air=45, dark=40, motion=15, space=65, rv_mix=32)),
+    ("Sitar Mirage", dict(**A("Sitar", k1=70, k2=55, k3=65, level=100), **B("Vowels", k1=40, k2=50, k3=30, level=31), _cat="WORLD",
+        attack=0, release=50, air=55, dark=30, motion=20, space=70, rv_mix=34, dl_mix=28, dl_feedback=45, dl_sync="1/8D")),
+    ("Temple Shehnai", dict(**A("Shehnai", k1=35, k2=45, k3=55, level=100), **OFF, _cat="WORLD",
+        attack=5, release=40, air=50, dark=30, motion=15, space=70, rv_mix=34)),
+    ("Desert Reed Lead", dict(**A("Shehnai", k1=30, k2=55, k3=40, level=100), **B("Wind", k1=40, k2=50, k3=60, level=29), _cat="WORLD",
+        attack=0, release=40, air=55, dark=40, motion=15, space=65, rv_mix=30, dl_mix=20, dl_feedback=35, dl_sync="1/4")),
+    ("Balafon Market", dict(**A("Balafon", k1=100, k2=10, k3=70, level=100), **OFF, _cat="WORLD",
+        attack=0, release=35, air=55, dark=20, motion=10, space=45, rv_mix=20)),
+    ("Canopy Balafon", dict(**A("Balafon", k1=90, k2=40, k3=55, level=100), **B("Glass", oct="+1", k1=15, k2=40, k3=55, level=31), _cat="WORLD",
+        attack=0, release=45, air=60, dark=30, motion=15, space=70, rv_mix=34, dl_mix=22, dl_feedback=40, dl_sync="1/8D")),
+    ("Ritual Frame Drum", dict(**A("Frame Drum", oct="-1", k1=90, k2=20, k3=40, level=100), **OFF, _cat="WORLD",
+        attack=0, release=50, air=35, dark=55, motion=10, space=80, rv_mix=40)),
+    ("Hand Drum Echo", dict(**A("Frame Drum", k1=100, k2=10, k3=55, level=100), **OFF, _cat="WORLD",
+        attack=0, release=40, air=45, dark=20, motion=10, dr_mix=25, dr_amount=35, space=55, rv_mix=26, dl_mix=32, dl_feedback=50, dl_sync="1/8")),
+    ("Monastery Gong", dict(**A("Gong", oct="-1", k1=100, k2=40, k3=40, level=83), **B("Choir", oct="-1", k1=30, k2=50, k3=75, level=26), _cat="WORLD",
+        attack=0, release=70, air=40, dark=55, motion=15, space=85, rv_mix=42)),
+    ("Gong Bath", dict(**A("Gong", k1=100, k2=60, k3=50, level=87), **B("Bowed Vibes", k1=40, k2=50, k3=45, level=35), _cat="WORLD",
+        attack=0, release=75, air=50, dark=40, motion=30, space=85, rv_mix=44)),
+    ("Mbira Dreams", dict(**A("Mbira", k1=100, k2=40, k3=55, level=100), **B("Pad Breath", k1=40, k2=50, k3=55, level=55), _cat="WORLD",
+        attack=0, release=50, air=55, dark=25, motion=20, dr_mix=15, space=70, rv_mix=34, dl_mix=22, dl_feedback=40, dl_sync="1/4")),
+    ("River Zither", dict(**A("Dan Tranh", k1=100, k2=35, k3=50, level=100), **B("Wind", k1=30, k2=45, k3=60, level=24), _cat="WORLD",
+        attack=0, release=50, air=50, dark=35, motion=15, space=70, rv_mix=34)),
+    ("Spice Route", dict(**A("Sitar", k1=75, k2=35, k3=55, level=100), **B("Shehnai", oct="+1", k1=30, k2=40, k3=50, level=38), _cat="WORLD",
+        attack=0, release=45, air=50, dark=35, motion=15, space=65, rv_mix=30)),
+    ("Distant Caravan", dict(**A("Shehnai", oct="-1", k1=40, k2=60, k3=35, level=85), **B("Texture", k1=40, k2=29, k3=70, level=32), _cat="WORLD",
+        attack=10, release=55, air=45, dark=50, motion=25, space=80, rv_mix=40, dl_mix=24, dl_feedback=45, dl_sync="1/4D")),
+    # --- STRINGS: the steel-string guitar against a voice, glass or texture ---
+    ("Choir Guitar", dict(**A("Guitar", k1=90, k2=25, k3=60, level=95), **B("Choir", k1=45, k2=55, k3=45, level=65), _cat="Strings",
+        attack=0, release=55, air=60, dark=25, motion=20, space=75, rv_mix=36)),
+    ("Ghost Strummer", dict(**A("Guitar", k1=85, k2=35, k3=45, level=100), **B("Vowels", k1=45, k2=45, k3=30, level=38), _cat="Strings",
+        attack=0, release=50, air=45, dark=45, motion=20, space=70, rv_mix=34, dl_mix=26, dl_feedback=45, dl_sync="1/8D")),
+    ("Glass Fingers", dict(**A("Guitar", oct="+1", k1=55, k2=60, k3=80, level=95), **B("Glass", oct="+1", k1=10, k2=70, k3=75, level=50), _cat="Strings",
+        attack=0, release=40, air=70, dark=10, motion=20, space=75, rv_mix=38, dl_mix=24, dl_feedback=40, dl_sync="1/16")),
+    ("Window Rain Guitar", dict(**A("Guitar", k1=60, k2=15, k3=30, level=100), **B("Wind", k1=45, k2=55, k3=40, level=40), _cat="Strings",
+        attack=0, release=45, air=30, dark=65, motion=15, lofi=45, space=60, rv_mix=30, dl_mix=28, dl_feedback=45, dl_sync="1/2")),
+    ("Lost Signal Guitar", dict(**A("Guitar", k1=80, k2=45, k3=45, level=98), **B("Texture", k1=60, k2=57, k3=75, level=45), _cat="Strings",
+        attack=0, release=55, air=40, dark=50, motion=60, mo_sync="1/2 BAR", lofi=55, space=70, rv_mix=34, dl_mix=30, dl_feedback=55, dl_sync="1/4D")),
+    ("Hymn Guitar", dict(**A("Guitar", oct="-1", k1=95, k2=20, k3=40, level=58), **B("Pad Sustain", k1=70, k2=85, k3=35, level=32), _cat="Strings",
+        attack=0, release=65, air=40, dark=50, motion=15, space=75, rv_mix=36)),
+]
+
 # Leads that drifted or swelled in (measured): a melody needs them to speak at once and stay in tune. Pads are left
 # as they were (measured: their waver comes from the choir recording's vibrato, which no setting removes).
 LEAD_WORDS = ("Lead", "Flute", "Sax", "Vox", "Hook", "Pipe", "Clarinet", "Ocarina", "Song", "Melody", "Trumpet", "Signal", "Doo", "Doos")
@@ -659,8 +738,9 @@ def tighten(name, v):
 
 FIRST_076 = "Golden Hour Lead"   # the first design added in 0.7.6
 FIRST_081 = NEW_081[0][0]   # the first design added in 0.8.1
+FIRST_083 = NEW_083[0][0]   # the first design added in 0.8.3
 TAG = {"Voices": "VOX", "Winds": "WND", "Brass": "BRS", "Strings": "STR", "Bells": "BEL", "Synth": "SYN", "Air": "AIR",
-       "NOIR": "NOIR", "ASTRO": "ASTRO", "GEMS": "GEMS", "Keys": "KEY", "Mallets": "KEY"}   # NOIR and ASTRO: picked by a design's _cat, not its slot A
+       "NOIR": "NOIR", "ASTRO": "ASTRO", "GEMS": "GEMS", "Keys": "KEY", "Mallets": "KEY", "PADS": "PAD", "WORLD": "WLD"}   # NOIR and ASTRO: picked by a design's _cat, not its slot A
 ORDER = list(TAG)
 
 
@@ -668,7 +748,7 @@ def tagged():
     """Init first, then every preset grouped by slot A's category, its name tagged (VOX, WND...) for the MPC list."""
     out = [d for d in DESIGNS if d[0] == "Init"]
     designs = []
-    for n, v in DESIGNS + NEW_081:
+    for n, v in DESIGNS + NEW_081 + NEW_083:
         if n in REPLACE_081:                    # same place, same bank, new sound
             nn, nv = REPLACE_081[n]
             n, v = nn, dict(nv, _cat=v.get("_cat", v.get("a_cat")))
@@ -677,9 +757,10 @@ def tagged():
     # the 96 presets up to 0.7.5 keep their places in the list (a saved project's preset number still names the same
     # preset); everything newer follows, grouped the same way, then the 0.8.1 additions
     names = [n for n, _ in rest]
-    cut, cut2 = names.index(FIRST_076), names.index(FIRST_081)
+    cut, cut2, cut3 = names.index(FIRST_076), names.index(FIRST_081), names.index(FIRST_083)
     key = lambda d: ORDER.index(d[1].get("_cat", d[1]["a_cat"]))   # stable: keeps each group's own order
-    rest = sorted(rest[:cut], key=key) + sorted(rest[cut:cut2], key=key) + sorted(rest[cut2:], key=key)
+    rest = sorted(rest[:cut], key=key) + sorted(rest[cut:cut2], key=key) + sorted(rest[cut2:cut3], key=key) + \
+        sorted(rest[cut3:], key=key)   # 0.8.3's additions come last, so every earlier preset keeps its number
     for name, vals in rest:
         out.append(("%s %s" % (TAG[vals.get("_cat", vals["a_cat"])], name), {k: v for k, v in vals.items() if k != "_cat"}, name))
     return [(d[0], d[1], d[0]) if len(d) == 2 else d for d in out]

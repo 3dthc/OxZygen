@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<pluginstate>
+  <version file="1" date="2026-01-01-00-00"/>
+  <PLUGIN name="OxZygen" descriptiveName="OxZygen" format="VST" category="Synth" manufacturer="oxzygen"
+          version="1.0" file="%payload-path%/oxzygen - VST - OxZygen/oxzygen.so" uid="4f785a79" isInstrument="1" fileTime="0"
+          infoUpdateTime="0" numInputs="0" numOutputs="2" isShell="0"/>
+  <preset>SYN Crystal Poly</preset>
+  <state>888.CMlaKA....fQBMDZ....A7DdZkG..LfO....A.............................................................................................................................................................................f.X2VXyQWYx0CNvrickw1aikFc40SMvriXxUVXzgVO0.yNgQGcgM1Z8.yNxUFakE1bk0yL0rSXoIWO1.yNjElbq0iLvrCauYVZ8.yNs8Fco8la8DCL6D1WiEFc8XyNg8kcuk1XkMWOvrSXecWZtQ1b8.yNg8kXxE1by0CL6D1WyQmbo41Yy0CL6D1WhUFarMWOvrSXeMWdtQGZ8HyNg8UXoIWOvrSXeM2a04FY8HCL6D1WuMFc8HyNg80ZwziMvrSXeslL8HCL6D1WqMSO1.yNg8EakYWYr0CNvriXeMVXz0SN6H1W18VZiU1b8.yNh80co4FYy0CL6H1WhIWXyMWOvriXeMGcxklamMWOvriXeIVYrw1b8.yNh80b44Fcn0CL6H1Wgklb8.yNh80buUmaj0iL3riXe81Xz0yL6H1WqESO0.yNh80ZxziLvriXes1L8bCL6H1WrUlckwVOy.yNxY2Wykldk0SMxrib18EYkMVX40CM1rib18UaogWOyDyNjw1WzkVak0SMvrCYr8kYkUFYhE1Xq0yL0rCYr8UaogWOx.yNjI2Wg01a04Fc8LCL6PlbeQ2atUVO1.yNjI2WskFd8.yNyI1WrUlckwVOvrybh8Ec04VY8TCL6LmXeQlbuAWOy.yNgQSOzPCL6.mbkMWYz0SLwXyNzgVYsUVOvrCYr80b441X8PyNs81Wykmai0CL6D1WqUVdy0CL6D1WsEFarUFcy0CL6H1WqUVdy0CL6H1WsEFarUFcy0CL6D1WvEFYy0CL6H1WvEFYy0CL6XVX18EL8.yNlElceESOvriYgY2WxzCL6XVX180L8.yNlElceQSOvriYgY2W0zCL6XVX18kM8.yNlElcecSOvriYgY2W3zCL6XVX18UN8.yNlElceECL8.yNlElceESL8.yNg80cuIGaj0CL6H1W28lbrQVOvriYgY2WwHSOvriYgY2WwLSOvrC.</state>
+</pluginstate>

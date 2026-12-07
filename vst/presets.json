@@ -56,7 +56,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -115,7 +119,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -174,7 +182,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -233,7 +245,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -292,7 +308,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -351,7 +371,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -410,7 +434,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -469,7 +497,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -528,7 +560,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -587,7 +623,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -646,7 +686,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -705,7 +749,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -764,7 +812,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -823,7 +875,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -882,7 +938,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -941,7 +1001,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -1000,7 +1064,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -1059,7 +1127,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -1118,7 +1190,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -1177,7 +1253,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -1236,7 +1316,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -1295,7 +1379,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -1354,7 +1442,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -1413,7 +1505,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -1472,7 +1568,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -1531,7 +1631,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -1590,7 +1694,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -1649,7 +1757,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -1708,7 +1820,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -1767,7 +1883,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -1826,7 +1946,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -1885,7 +2009,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -1944,7 +2072,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -2003,7 +2135,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -2062,7 +2198,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -2121,7 +2261,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -2180,7 +2324,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -2239,7 +2387,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -2298,7 +2450,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -2357,7 +2513,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -2416,7 +2576,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -2475,7 +2639,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -2534,7 +2702,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -2593,7 +2765,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -2652,7 +2828,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -2711,7 +2891,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -2770,7 +2954,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -2829,7 +3017,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -2888,7 +3080,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -2947,7 +3143,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -3006,7 +3206,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -3065,7 +3269,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -3124,7 +3332,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -3183,7 +3395,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -3242,7 +3458,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -3301,7 +3521,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -3360,7 +3584,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -3419,7 +3647,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -3478,7 +3710,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -3537,7 +3773,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -3596,7 +3836,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -3655,7 +3899,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -3714,7 +3962,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -3773,7 +4025,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -3832,7 +4088,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -3891,7 +4151,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -3950,7 +4214,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -4009,7 +4277,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -4068,7 +4340,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -4127,7 +4403,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -4186,7 +4466,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -4245,7 +4529,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -4304,7 +4592,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -4363,7 +4655,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -4422,7 +4718,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -4481,7 +4781,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -4540,7 +4844,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -4599,7 +4907,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -4658,7 +4970,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -4717,7 +5033,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -4776,7 +5096,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -4835,7 +5159,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -4894,7 +5222,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -4953,7 +5285,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -5012,7 +5348,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -5071,7 +5411,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -5130,7 +5474,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -5189,7 +5537,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -5248,7 +5600,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -5307,7 +5663,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -5366,7 +5726,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -5425,7 +5789,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -5484,7 +5852,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -5543,7 +5915,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -5602,7 +5978,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -5661,7 +6041,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -5720,7 +6104,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -5779,7 +6167,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -5838,7 +6230,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -5897,7 +6293,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -5956,7 +6356,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -6015,7 +6419,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -6074,7 +6482,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -6133,7 +6545,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -6192,7 +6608,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -6251,7 +6671,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -6310,7 +6734,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -6369,7 +6797,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -6428,7 +6860,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -6487,7 +6923,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -6546,7 +6986,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -6605,7 +7049,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -6664,7 +7112,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -6723,7 +7175,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -6782,7 +7238,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -6841,7 +7301,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -6900,7 +7364,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -6959,7 +7427,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -7018,7 +7490,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -7077,7 +7553,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -7136,7 +7616,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -7195,7 +7679,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -7254,7 +7742,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -7313,7 +7805,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -7372,7 +7868,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -7431,7 +7931,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -7490,7 +7994,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -7549,7 +8057,11 @@
     "a_keys": "E-Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -7608,7 +8120,11 @@
     "a_keys": "Piano",
     "a_mallets": "Kalimba",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -7667,7 +8183,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -7726,7 +8246,11 @@
     "a_keys": "E-Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -7785,7 +8309,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -7844,7 +8372,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -7903,7 +8435,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -7962,7 +8498,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -8021,7 +8561,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -8080,7 +8624,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "E-Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -8139,7 +8687,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -8198,7 +8750,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -8257,7 +8813,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -8316,7 +8876,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -8375,7 +8939,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -8434,7 +9002,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -8493,7 +9065,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -8552,7 +9128,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -8611,7 +9191,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -8670,7 +9254,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -8729,7 +9317,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -8788,7 +9380,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -8847,7 +9443,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -8906,7 +9506,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -8965,7 +9569,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -9024,7 +9632,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -9083,7 +9695,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -9142,7 +9758,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -9201,7 +9821,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -9260,7 +9884,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -9319,7 +9947,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -9378,7 +10010,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -9437,7 +10073,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -9496,7 +10136,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -9555,7 +10199,11 @@
     "a_keys": "Piano",
     "a_mallets": "Kalimba",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -9614,7 +10262,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -9673,7 +10325,11 @@
     "a_keys": "Piano",
     "a_mallets": "Hand Chimes",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -9732,7 +10388,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -9791,7 +10451,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -9850,7 +10514,11 @@
     "a_keys": "E-Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -9909,7 +10577,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -9968,7 +10640,11 @@
     "a_keys": "Harp",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Hand Chimes"
+    "b_mallets": "Hand Chimes",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -10027,7 +10703,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -10086,7 +10766,11 @@
     "a_keys": "Piano",
     "a_mallets": "Marimba",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -10145,7 +10829,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -10204,7 +10892,11 @@
     "a_keys": "Harp",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -10263,7 +10955,11 @@
     "a_keys": "Piano",
     "a_mallets": "Hand Chimes",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -10322,7 +11018,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -10381,7 +11081,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -10440,7 +11144,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -10499,7 +11207,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -10558,7 +11270,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -10617,7 +11333,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -10676,7 +11396,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -10735,7 +11459,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -10794,7 +11522,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -10853,7 +11585,11 @@
     "a_keys": "E-Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -10912,7 +11648,11 @@
     "a_keys": "E-Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -10971,7 +11711,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -11030,7 +11774,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -11089,7 +11837,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -11148,7 +11900,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -11207,7 +11963,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -11266,7 +12026,11 @@
     "a_keys": "E-Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -11325,7 +12089,11 @@
     "a_keys": "E-Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -11384,7 +12152,11 @@
     "a_keys": "Harp",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -11443,7 +12215,11 @@
     "a_keys": "Harp",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -11502,7 +12278,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -11561,7 +12341,11 @@
     "a_keys": "Piano",
     "a_mallets": "Marimba",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -11620,7 +12404,11 @@
     "a_keys": "Piano",
     "a_mallets": "Kalimba",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -11679,7 +12467,11 @@
     "a_keys": "Piano",
     "a_mallets": "Marimba",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -11738,7 +12530,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -11797,7 +12593,11 @@
     "a_keys": "Piano",
     "a_mallets": "Hand Chimes",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -11856,7 +12656,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -11915,7 +12719,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -11974,7 +12782,11 @@
     "a_keys": "Harp",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -12033,7 +12845,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -12092,7 +12908,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Hand Chimes"
+    "b_mallets": "Hand Chimes",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -12151,7 +12971,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -12210,7 +13034,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -12269,7 +13097,11 @@
     "a_keys": "Piano",
     "a_mallets": "Hand Chimes",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -12328,7 +13160,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -12387,7 +13223,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -12446,7 +13286,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -12505,7 +13349,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Hand Chimes"
+    "b_mallets": "Hand Chimes",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -12564,7 +13412,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -12623,7 +13475,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -12682,7 +13538,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -12741,7 +13601,11 @@
     "a_keys": "Piano",
     "a_mallets": "Hand Chimes",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -12800,7 +13664,11 @@
     "a_keys": "E-Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -12859,7 +13727,11 @@
     "a_keys": "Harp",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -12918,7 +13790,11 @@
     "a_keys": "Piano",
     "a_mallets": "Glockenspiel",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
    }
   },
   {
@@ -12977,7 +13853,2153 @@
     "a_keys": "Piano",
     "a_mallets": "Kalimba",
     "b_keys": "Piano",
-    "b_mallets": "Glockenspiel"
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
+   }
+  },
+  {
+   "name": "STR Choir Guitar",
+   "values": {
+    "master": 80,
+    "velocity": 50,
+    "breath": 50,
+    "attack": 0,
+    "release": 55,
+    "air": 60,
+    "dark": 25,
+    "lofi": 0,
+    "motion": 20,
+    "a_cat": "Strings",
+    "a_voices": "Choir",
+    "a_winds": "Flute",
+    "a_brass": "Horn",
+    "a_strings": "Guitar",
+    "a_bells": "Church",
+    "a_synth": "Pad",
+    "a_air": "Wind",
+    "a_oct": "Mid",
+    "a_k1": 90,
+    "a_k2": 25,
+    "a_k3": 60,
+    "a_level": 95,
+    "b_cat": "Voices",
+    "b_voices": "Choir",
+    "b_winds": "Flute",
+    "b_brass": "Horn",
+    "b_strings": "Sustain",
+    "b_bells": "Church",
+    "b_synth": "Pad",
+    "b_air": "Wind",
+    "b_oct": "Mid",
+    "b_k1": 45,
+    "b_k2": 55,
+    "b_k3": 45,
+    "b_level": 65,
+    "rv_size": 62,
+    "rv_decay": 50,
+    "rv_mix": 53,
+    "dl_time": 50,
+    "dl_feedback": 35,
+    "dl_mix": 0,
+    "dr_amount": 30,
+    "dr_tone": 60,
+    "dr_mix": 0,
+    "sb_level": 0,
+    "sb_tune": 50,
+    "sb_drop": 30,
+    "a4": 440,
+    "dl_sync": "Free",
+    "mo_sync": "Free",
+    "a_keys": "Piano",
+    "a_mallets": "Glockenspiel",
+    "b_keys": "Piano",
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
+   }
+  },
+  {
+   "name": "STR Ghost Strummer",
+   "values": {
+    "master": 80,
+    "velocity": 50,
+    "breath": 50,
+    "attack": 0,
+    "release": 50,
+    "air": 45,
+    "dark": 45,
+    "lofi": 0,
+    "motion": 20,
+    "a_cat": "Strings",
+    "a_voices": "Choir",
+    "a_winds": "Flute",
+    "a_brass": "Horn",
+    "a_strings": "Guitar",
+    "a_bells": "Church",
+    "a_synth": "Pad",
+    "a_air": "Wind",
+    "a_oct": "Mid",
+    "a_k1": 85,
+    "a_k2": 35,
+    "a_k3": 45,
+    "a_level": 100,
+    "b_cat": "Voices",
+    "b_voices": "Vowels",
+    "b_winds": "Flute",
+    "b_brass": "Horn",
+    "b_strings": "Sustain",
+    "b_bells": "Church",
+    "b_synth": "Pad",
+    "b_air": "Wind",
+    "b_oct": "Mid",
+    "b_k1": 45,
+    "b_k2": 45,
+    "b_k3": 30,
+    "b_level": 38,
+    "rv_size": 60,
+    "rv_decay": 49,
+    "rv_mix": 48,
+    "dl_time": 50,
+    "dl_feedback": 45,
+    "dl_mix": 26,
+    "dr_amount": 30,
+    "dr_tone": 60,
+    "dr_mix": 0,
+    "sb_level": 0,
+    "sb_tune": 50,
+    "sb_drop": 30,
+    "a4": 440,
+    "dl_sync": "1/8D",
+    "mo_sync": "Free",
+    "a_keys": "Piano",
+    "a_mallets": "Glockenspiel",
+    "b_keys": "Piano",
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
+   }
+  },
+  {
+   "name": "STR Glass Fingers",
+   "values": {
+    "master": 80,
+    "velocity": 50,
+    "breath": 50,
+    "attack": 0,
+    "release": 40,
+    "air": 70,
+    "dark": 10,
+    "lofi": 0,
+    "motion": 20,
+    "a_cat": "Strings",
+    "a_voices": "Choir",
+    "a_winds": "Flute",
+    "a_brass": "Horn",
+    "a_strings": "Guitar",
+    "a_bells": "Church",
+    "a_synth": "Pad",
+    "a_air": "Wind",
+    "a_oct": "+1",
+    "a_k1": 55,
+    "a_k2": 60,
+    "a_k3": 80,
+    "a_level": 95,
+    "b_cat": "Bells",
+    "b_voices": "Choir",
+    "b_winds": "Flute",
+    "b_brass": "Horn",
+    "b_strings": "Sustain",
+    "b_bells": "Glass",
+    "b_synth": "Pad",
+    "b_air": "Wind",
+    "b_oct": "+1",
+    "b_k1": 10,
+    "b_k2": 70,
+    "b_k3": 75,
+    "b_level": 50,
+    "rv_size": 62,
+    "rv_decay": 50,
+    "rv_mix": 56,
+    "dl_time": 50,
+    "dl_feedback": 40,
+    "dl_mix": 24,
+    "dr_amount": 30,
+    "dr_tone": 60,
+    "dr_mix": 0,
+    "sb_level": 0,
+    "sb_tune": 50,
+    "sb_drop": 30,
+    "a4": 440,
+    "dl_sync": "1/16",
+    "mo_sync": "Free",
+    "a_keys": "Piano",
+    "a_mallets": "Glockenspiel",
+    "b_keys": "Piano",
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
+   }
+  },
+  {
+   "name": "STR Window Rain Guitar",
+   "values": {
+    "master": 80,
+    "velocity": 50,
+    "breath": 50,
+    "attack": 0,
+    "release": 45,
+    "air": 30,
+    "dark": 65,
+    "lofi": 45,
+    "motion": 15,
+    "a_cat": "Strings",
+    "a_voices": "Choir",
+    "a_winds": "Flute",
+    "a_brass": "Horn",
+    "a_strings": "Guitar",
+    "a_bells": "Church",
+    "a_synth": "Pad",
+    "a_air": "Wind",
+    "a_oct": "Mid",
+    "a_k1": 60,
+    "a_k2": 15,
+    "a_k3": 30,
+    "a_level": 100,
+    "b_cat": "Air",
+    "b_voices": "Choir",
+    "b_winds": "Flute",
+    "b_brass": "Horn",
+    "b_strings": "Sustain",
+    "b_bells": "Church",
+    "b_synth": "Pad",
+    "b_air": "Wind",
+    "b_oct": "Mid",
+    "b_k1": 45,
+    "b_k2": 55,
+    "b_k3": 40,
+    "b_level": 40,
+    "rv_size": 55,
+    "rv_decay": 47,
+    "rv_mix": 38,
+    "dl_time": 50,
+    "dl_feedback": 45,
+    "dl_mix": 28,
+    "dr_amount": 30,
+    "dr_tone": 60,
+    "dr_mix": 0,
+    "sb_level": 0,
+    "sb_tune": 50,
+    "sb_drop": 30,
+    "a4": 440,
+    "dl_sync": "1/2",
+    "mo_sync": "Free",
+    "a_keys": "Piano",
+    "a_mallets": "Glockenspiel",
+    "b_keys": "Piano",
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
+   }
+  },
+  {
+   "name": "STR Lost Signal Guitar",
+   "values": {
+    "master": 80,
+    "velocity": 50,
+    "breath": 50,
+    "attack": 0,
+    "release": 55,
+    "air": 40,
+    "dark": 50,
+    "lofi": 55,
+    "motion": 20,
+    "a_cat": "Strings",
+    "a_voices": "Choir",
+    "a_winds": "Flute",
+    "a_brass": "Horn",
+    "a_strings": "Guitar",
+    "a_bells": "Church",
+    "a_synth": "Pad",
+    "a_air": "Wind",
+    "a_oct": "Mid",
+    "a_k1": 80,
+    "a_k2": 20,
+    "a_k3": 45,
+    "a_level": 98,
+    "b_cat": "Air",
+    "b_voices": "Choir",
+    "b_winds": "Flute",
+    "b_brass": "Horn",
+    "b_strings": "Sustain",
+    "b_bells": "Church",
+    "b_synth": "Pad",
+    "b_air": "Texture",
+    "b_oct": "Mid",
+    "b_k1": 60,
+    "b_k2": 43,
+    "b_k3": 75,
+    "b_level": 45,
+    "rv_size": 60,
+    "rv_decay": 49,
+    "rv_mix": 48,
+    "dl_time": 50,
+    "dl_feedback": 55,
+    "dl_mix": 30,
+    "dr_amount": 30,
+    "dr_tone": 60,
+    "dr_mix": 0,
+    "sb_level": 0,
+    "sb_tune": 50,
+    "sb_drop": 30,
+    "a4": 440,
+    "dl_sync": "1/4D",
+    "mo_sync": "1/2 BAR",
+    "a_keys": "Piano",
+    "a_mallets": "Glockenspiel",
+    "b_keys": "Piano",
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
+   }
+  },
+  {
+   "name": "STR Hymn Guitar",
+   "values": {
+    "master": 80,
+    "velocity": 50,
+    "breath": 50,
+    "attack": 0,
+    "release": 65,
+    "air": 40,
+    "dark": 50,
+    "lofi": 0,
+    "motion": 15,
+    "a_cat": "Strings",
+    "a_voices": "Choir",
+    "a_winds": "Flute",
+    "a_brass": "Horn",
+    "a_strings": "Guitar",
+    "a_bells": "Church",
+    "a_synth": "Pad",
+    "a_air": "Wind",
+    "a_oct": "-1",
+    "a_k1": 95,
+    "a_k2": 20,
+    "a_k3": 40,
+    "a_level": 58,
+    "b_cat": "Pads",
+    "b_voices": "Choir",
+    "b_winds": "Flute",
+    "b_brass": "Horn",
+    "b_strings": "Sustain",
+    "b_bells": "Church",
+    "b_synth": "Pad",
+    "b_air": "Wind",
+    "b_oct": "Mid",
+    "b_k1": 70,
+    "b_k2": 85,
+    "b_k3": 35,
+    "b_level": 32,
+    "rv_size": 62,
+    "rv_decay": 50,
+    "rv_mix": 53,
+    "dl_time": 50,
+    "dl_feedback": 35,
+    "dl_mix": 0,
+    "dr_amount": 30,
+    "dr_tone": 60,
+    "dr_mix": 0,
+    "sb_level": 0,
+    "sb_tune": 50,
+    "sb_drop": 30,
+    "a4": 440,
+    "dl_sync": "Free",
+    "mo_sync": "Free",
+    "a_keys": "Piano",
+    "a_mallets": "Glockenspiel",
+    "b_keys": "Piano",
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Sustain",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
+   }
+  },
+  {
+   "name": "PAD Velvet Horizon",
+   "values": {
+    "master": 80,
+    "velocity": 50,
+    "breath": 50,
+    "attack": 55,
+    "release": 60,
+    "air": 50,
+    "dark": 40,
+    "lofi": 0,
+    "motion": 35,
+    "a_cat": "Pads",
+    "a_voices": "Choir",
+    "a_winds": "Flute",
+    "a_brass": "Horn",
+    "a_strings": "Sustain",
+    "a_bells": "Church",
+    "a_synth": "Pad",
+    "a_air": "Wind",
+    "a_oct": "Mid",
+    "a_k1": 45,
+    "a_k2": 40,
+    "a_k3": 70,
+    "a_level": 76,
+    "b_cat": "Pads",
+    "b_voices": "Choir",
+    "b_winds": "Flute",
+    "b_brass": "Horn",
+    "b_strings": "Sustain",
+    "b_bells": "Church",
+    "b_synth": "Pad",
+    "b_air": "Wind",
+    "b_oct": "-1",
+    "b_k1": 60,
+    "b_k2": 70,
+    "b_k3": 35,
+    "b_level": 28,
+    "rv_size": 60,
+    "rv_decay": 49,
+    "rv_mix": 50,
+    "dl_time": 50,
+    "dl_feedback": 35,
+    "dl_mix": 0,
+    "dr_amount": 30,
+    "dr_tone": 60,
+    "dr_mix": 0,
+    "sb_level": 0,
+    "sb_tune": 50,
+    "sb_drop": 30,
+    "a4": 440,
+    "dl_sync": "Free",
+    "mo_sync": "Free",
+    "a_keys": "Piano",
+    "a_mallets": "Glockenspiel",
+    "b_keys": "Piano",
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Sustain",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
+   }
+  },
+  {
+   "name": "PAD Dark Matter Bed",
+   "values": {
+    "master": 80,
+    "velocity": 50,
+    "breath": 50,
+    "attack": 60,
+    "release": 65,
+    "air": 30,
+    "dark": 55,
+    "lofi": 0,
+    "motion": 25,
+    "a_cat": "Pads",
+    "a_voices": "Choir",
+    "a_winds": "Flute",
+    "a_brass": "Horn",
+    "a_strings": "Sustain",
+    "a_bells": "Church",
+    "a_synth": "Pad",
+    "a_air": "Wind",
+    "a_oct": "-1",
+    "a_k1": 25,
+    "a_k2": 60,
+    "a_k3": 55,
+    "a_level": 100,
+    "b_cat": "Air",
+    "b_voices": "Choir",
+    "b_winds": "Flute",
+    "b_brass": "Horn",
+    "b_strings": "Sustain",
+    "b_bells": "Church",
+    "b_synth": "Pad",
+    "b_air": "Texture",
+    "b_oct": "Mid",
+    "b_k1": 30,
+    "b_k2": 14,
+    "b_k3": 70,
+    "b_level": 29,
+    "rv_size": 62,
+    "rv_decay": 50,
+    "rv_mix": 56,
+    "dl_time": 50,
+    "dl_feedback": 35,
+    "dl_mix": 0,
+    "dr_amount": 30,
+    "dr_tone": 60,
+    "dr_mix": 0,
+    "sb_level": 0,
+    "sb_tune": 50,
+    "sb_drop": 30,
+    "a4": 440,
+    "dl_sync": "Free",
+    "mo_sync": "Free",
+    "a_keys": "Piano",
+    "a_mallets": "Glockenspiel",
+    "b_keys": "Piano",
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Dark",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
+   }
+  },
+  {
+   "name": "PAD Breathing Room",
+   "values": {
+    "master": 80,
+    "velocity": 50,
+    "breath": 50,
+    "attack": 50,
+    "release": 60,
+    "air": 65,
+    "dark": 30,
+    "lofi": 0,
+    "motion": 40,
+    "a_cat": "Pads",
+    "a_voices": "Choir",
+    "a_winds": "Flute",
+    "a_brass": "Horn",
+    "a_strings": "Sustain",
+    "a_bells": "Church",
+    "a_synth": "Pad",
+    "a_air": "Wind",
+    "a_oct": "Mid",
+    "a_k1": 50,
+    "a_k2": 55,
+    "a_k3": 60,
+    "a_level": 95,
+    "b_cat": "Off",
+    "b_voices": "Choir",
+    "b_winds": "Flute",
+    "b_brass": "Horn",
+    "b_strings": "Sustain",
+    "b_bells": "Church",
+    "b_synth": "Pad",
+    "b_air": "Wind",
+    "b_oct": "Mid",
+    "b_k1": 50,
+    "b_k2": 50,
+    "b_k3": 50,
+    "b_level": 75,
+    "rv_size": 60,
+    "rv_decay": 49,
+    "rv_mix": 48,
+    "dl_time": 50,
+    "dl_feedback": 35,
+    "dl_mix": 0,
+    "dr_amount": 30,
+    "dr_tone": 60,
+    "dr_mix": 0,
+    "sb_level": 0,
+    "sb_tune": 50,
+    "sb_drop": 30,
+    "a4": 440,
+    "dl_sync": "Free",
+    "mo_sync": "2 BARS",
+    "a_keys": "Piano",
+    "a_mallets": "Glockenspiel",
+    "b_keys": "Piano",
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Breath",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
+   }
+  },
+  {
+   "name": "PAD Frosted Pane",
+   "values": {
+    "master": 80,
+    "velocity": 50,
+    "breath": 50,
+    "attack": 45,
+    "release": 60,
+    "air": 70,
+    "dark": 20,
+    "lofi": 0,
+    "motion": 20,
+    "a_cat": "Pads",
+    "a_voices": "Choir",
+    "a_winds": "Flute",
+    "a_brass": "Horn",
+    "a_strings": "Sustain",
+    "a_bells": "Church",
+    "a_synth": "Pad",
+    "a_air": "Wind",
+    "a_oct": "+1",
+    "a_k1": 30,
+    "a_k2": 55,
+    "a_k3": 65,
+    "a_level": 100,
+    "b_cat": "Voices",
+    "b_voices": "Choir",
+    "b_winds": "Flute",
+    "b_brass": "Horn",
+    "b_strings": "Sustain",
+    "b_bells": "Church",
+    "b_synth": "Pad",
+    "b_air": "Wind",
+    "b_oct": "Mid",
+    "b_k1": 30,
+    "b_k2": 40,
+    "b_k3": 75,
+    "b_level": 38,
+    "rv_size": 62,
+    "rv_decay": 50,
+    "rv_mix": 56,
+    "dl_time": 50,
+    "dl_feedback": 35,
+    "dl_mix": 0,
+    "dr_amount": 30,
+    "dr_tone": 60,
+    "dr_mix": 0,
+    "sb_level": 0,
+    "sb_tune": 50,
+    "sb_drop": 30,
+    "a4": 440,
+    "dl_sync": "Free",
+    "mo_sync": "Free",
+    "a_keys": "Piano",
+    "a_mallets": "Glockenspiel",
+    "b_keys": "Piano",
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Glass",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
+   }
+  },
+  {
+   "name": "PAD Slow Tide Strings",
+   "values": {
+    "master": 80,
+    "velocity": 50,
+    "breath": 50,
+    "attack": 60,
+    "release": 65,
+    "air": 45,
+    "dark": 50,
+    "lofi": 0,
+    "motion": 30,
+    "a_cat": "Pads",
+    "a_voices": "Choir",
+    "a_winds": "Flute",
+    "a_brass": "Horn",
+    "a_strings": "Sustain",
+    "a_bells": "Church",
+    "a_synth": "Pad",
+    "a_air": "Wind",
+    "a_oct": "Mid",
+    "a_k1": 70,
+    "a_k2": 80,
+    "a_k3": 40,
+    "a_level": 90,
+    "b_cat": "Pads",
+    "b_voices": "Choir",
+    "b_winds": "Flute",
+    "b_brass": "Horn",
+    "b_strings": "Sustain",
+    "b_bells": "Church",
+    "b_synth": "Pad",
+    "b_air": "Wind",
+    "b_oct": "-1",
+    "b_k1": 20,
+    "b_k2": 70,
+    "b_k3": 40,
+    "b_level": 39,
+    "rv_size": 60,
+    "rv_decay": 49,
+    "rv_mix": 48,
+    "dl_time": 50,
+    "dl_feedback": 35,
+    "dl_mix": 0,
+    "dr_amount": 30,
+    "dr_tone": 60,
+    "dr_mix": 0,
+    "sb_level": 0,
+    "sb_tune": 50,
+    "sb_drop": 30,
+    "a4": 440,
+    "dl_sync": "Free",
+    "mo_sync": "Free",
+    "a_keys": "Piano",
+    "a_mallets": "Glockenspiel",
+    "b_keys": "Piano",
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Sustain",
+    "b_pads": "Pad Dark",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
+   }
+  },
+  {
+   "name": "PAD Neon Fog",
+   "values": {
+    "master": 80,
+    "velocity": 50,
+    "breath": 50,
+    "attack": 35,
+    "release": 55,
+    "air": 60,
+    "dark": 20,
+    "lofi": 12,
+    "motion": 30,
+    "a_cat": "Pads",
+    "a_voices": "Choir",
+    "a_winds": "Flute",
+    "a_brass": "Horn",
+    "a_strings": "Sustain",
+    "a_bells": "Church",
+    "a_synth": "Pad",
+    "a_air": "Wind",
+    "a_oct": "Mid",
+    "a_k1": 70,
+    "a_k2": 60,
+    "a_k3": 85,
+    "a_level": 72,
+    "b_cat": "Off",
+    "b_voices": "Choir",
+    "b_winds": "Flute",
+    "b_brass": "Horn",
+    "b_strings": "Sustain",
+    "b_bells": "Church",
+    "b_synth": "Pad",
+    "b_air": "Wind",
+    "b_oct": "Mid",
+    "b_k1": 50,
+    "b_k2": 50,
+    "b_k3": 50,
+    "b_level": 75,
+    "rv_size": 57,
+    "rv_decay": 48,
+    "rv_mix": 42,
+    "dl_time": 50,
+    "dl_feedback": 45,
+    "dl_mix": 26,
+    "dr_amount": 30,
+    "dr_tone": 60,
+    "dr_mix": 0,
+    "sb_level": 0,
+    "sb_tune": 50,
+    "sb_drop": 30,
+    "a4": 440,
+    "dl_sync": "1/4D",
+    "mo_sync": "Free",
+    "a_keys": "Piano",
+    "a_mallets": "Glockenspiel",
+    "b_keys": "Piano",
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
+   }
+  },
+  {
+   "name": "PAD Ashen Choir Pad",
+   "values": {
+    "master": 80,
+    "velocity": 50,
+    "breath": 50,
+    "attack": 55,
+    "release": 65,
+    "air": 40,
+    "dark": 60,
+    "lofi": 0,
+    "motion": 25,
+    "a_cat": "Pads",
+    "a_voices": "Choir",
+    "a_winds": "Flute",
+    "a_brass": "Horn",
+    "a_strings": "Sustain",
+    "a_bells": "Church",
+    "a_synth": "Pad",
+    "a_air": "Wind",
+    "a_oct": "Mid",
+    "a_k1": 35,
+    "a_k2": 55,
+    "a_k3": 45,
+    "a_level": 92,
+    "b_cat": "Voices",
+    "b_voices": "Choir",
+    "b_winds": "Flute",
+    "b_brass": "Horn",
+    "b_strings": "Sustain",
+    "b_bells": "Church",
+    "b_synth": "Pad",
+    "b_air": "Wind",
+    "b_oct": "-1",
+    "b_k1": 40,
+    "b_k2": 60,
+    "b_k3": 70,
+    "b_level": 40,
+    "rv_size": 62,
+    "rv_decay": 50,
+    "rv_mix": 53,
+    "dl_time": 50,
+    "dl_feedback": 35,
+    "dl_mix": 0,
+    "dr_amount": 30,
+    "dr_tone": 60,
+    "dr_mix": 0,
+    "sb_level": 0,
+    "sb_tune": 50,
+    "sb_drop": 30,
+    "a4": 440,
+    "dl_sync": "Free",
+    "mo_sync": "Free",
+    "a_keys": "Piano",
+    "a_mallets": "Glockenspiel",
+    "b_keys": "Piano",
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Dark",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
+   }
+  },
+  {
+   "name": "PAD Halo Breath",
+   "values": {
+    "master": 80,
+    "velocity": 50,
+    "breath": 50,
+    "attack": 45,
+    "release": 60,
+    "air": 70,
+    "dark": 15,
+    "lofi": 0,
+    "motion": 30,
+    "a_cat": "Pads",
+    "a_voices": "Choir",
+    "a_winds": "Flute",
+    "a_brass": "Horn",
+    "a_strings": "Sustain",
+    "a_bells": "Church",
+    "a_synth": "Pad",
+    "a_air": "Wind",
+    "a_oct": "+1",
+    "a_k1": 65,
+    "a_k2": 40,
+    "a_k3": 70,
+    "a_level": 83,
+    "b_cat": "Bells",
+    "b_voices": "Choir",
+    "b_winds": "Flute",
+    "b_brass": "Horn",
+    "b_strings": "Sustain",
+    "b_bells": "Glass",
+    "b_synth": "Pad",
+    "b_air": "Wind",
+    "b_oct": "+1",
+    "b_k1": 20,
+    "b_k2": 50,
+    "b_k3": 60,
+    "b_level": 26,
+    "rv_size": 62,
+    "rv_decay": 50,
+    "rv_mix": 56,
+    "dl_time": 50,
+    "dl_feedback": 35,
+    "dl_mix": 0,
+    "dr_amount": 30,
+    "dr_tone": 60,
+    "dr_mix": 0,
+    "sb_level": 0,
+    "sb_tune": 50,
+    "sb_drop": 30,
+    "a4": 440,
+    "dl_sync": "Free",
+    "mo_sync": "Free",
+    "a_keys": "Piano",
+    "a_mallets": "Glockenspiel",
+    "b_keys": "Piano",
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Breath",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
+   }
+  },
+  {
+   "name": "PAD Moving Sand",
+   "values": {
+    "master": 80,
+    "velocity": 50,
+    "breath": 50,
+    "attack": 50,
+    "release": 60,
+    "air": 55,
+    "dark": 35,
+    "lofi": 0,
+    "motion": 60,
+    "a_cat": "Pads",
+    "a_voices": "Choir",
+    "a_winds": "Flute",
+    "a_brass": "Horn",
+    "a_strings": "Sustain",
+    "a_bells": "Church",
+    "a_synth": "Pad",
+    "a_air": "Wind",
+    "a_oct": "Mid",
+    "a_k1": 40,
+    "a_k2": 75,
+    "a_k3": 60,
+    "a_level": 90,
+    "b_cat": "Air",
+    "b_voices": "Choir",
+    "b_winds": "Flute",
+    "b_brass": "Horn",
+    "b_strings": "Sustain",
+    "b_bells": "Church",
+    "b_synth": "Pad",
+    "b_air": "Texture",
+    "b_oct": "Mid",
+    "b_k1": 70,
+    "b_k2": 57,
+    "b_k3": 70,
+    "b_level": 55,
+    "rv_size": 57,
+    "rv_decay": 48,
+    "rv_mix": 42,
+    "dl_time": 50,
+    "dl_feedback": 35,
+    "dl_mix": 0,
+    "dr_amount": 30,
+    "dr_tone": 60,
+    "dr_mix": 0,
+    "sb_level": 0,
+    "sb_tune": 50,
+    "sb_drop": 30,
+    "a4": 440,
+    "dl_sync": "Free",
+    "mo_sync": "1/2 BAR",
+    "a_keys": "Piano",
+    "a_mallets": "Glockenspiel",
+    "b_keys": "Piano",
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
+   }
+  },
+  {
+   "name": "PAD Lantern Glow",
+   "values": {
+    "master": 80,
+    "velocity": 50,
+    "breath": 50,
+    "attack": 50,
+    "release": 60,
+    "air": 55,
+    "dark": 25,
+    "lofi": 0,
+    "motion": 25,
+    "a_cat": "Pads",
+    "a_voices": "Choir",
+    "a_winds": "Flute",
+    "a_brass": "Horn",
+    "a_strings": "Sustain",
+    "a_bells": "Church",
+    "a_synth": "Pad",
+    "a_air": "Wind",
+    "a_oct": "Mid",
+    "a_k1": 25,
+    "a_k2": 45,
+    "a_k3": 50,
+    "a_level": 100,
+    "b_cat": "Bells",
+    "b_voices": "Choir",
+    "b_winds": "Flute",
+    "b_brass": "Horn",
+    "b_strings": "Sustain",
+    "b_bells": "Bowed Vibes",
+    "b_synth": "Pad",
+    "b_air": "Wind",
+    "b_oct": "Mid",
+    "b_k1": 35,
+    "b_k2": 40,
+    "b_k3": 45,
+    "b_level": 38,
+    "rv_size": 60,
+    "rv_decay": 49,
+    "rv_mix": 48,
+    "dl_time": 50,
+    "dl_feedback": 35,
+    "dl_mix": 0,
+    "dr_amount": 30,
+    "dr_tone": 60,
+    "dr_mix": 0,
+    "sb_level": 0,
+    "sb_tune": 50,
+    "sb_drop": 30,
+    "a4": 440,
+    "dl_sync": "Free",
+    "mo_sync": "Free",
+    "a_keys": "Piano",
+    "a_mallets": "Glockenspiel",
+    "b_keys": "Piano",
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Glass",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
+   }
+  },
+  {
+   "name": "PAD Tape Memory Pad",
+   "values": {
+    "master": 80,
+    "velocity": 50,
+    "breath": 50,
+    "attack": 45,
+    "release": 55,
+    "air": 35,
+    "dark": 55,
+    "lofi": 40,
+    "motion": 35,
+    "a_cat": "Pads",
+    "a_voices": "Choir",
+    "a_winds": "Flute",
+    "a_brass": "Horn",
+    "a_strings": "Sustain",
+    "a_bells": "Church",
+    "a_synth": "Pad",
+    "a_air": "Wind",
+    "a_oct": "Mid",
+    "a_k1": 35,
+    "a_k2": 30,
+    "a_k3": 55,
+    "a_level": 91,
+    "b_cat": "Off",
+    "b_voices": "Choir",
+    "b_winds": "Flute",
+    "b_brass": "Horn",
+    "b_strings": "Sustain",
+    "b_bells": "Church",
+    "b_synth": "Pad",
+    "b_air": "Wind",
+    "b_oct": "Mid",
+    "b_k1": 50,
+    "b_k2": 50,
+    "b_k3": 50,
+    "b_level": 75,
+    "rv_size": 55,
+    "rv_decay": 47,
+    "rv_mix": 38,
+    "dl_time": 50,
+    "dl_feedback": 35,
+    "dl_mix": 0,
+    "dr_amount": 35,
+    "dr_tone": 60,
+    "dr_mix": 25,
+    "sb_level": 0,
+    "sb_tune": 50,
+    "sb_drop": 30,
+    "a4": 440,
+    "dl_sync": "Free",
+    "mo_sync": "Free",
+    "a_keys": "Piano",
+    "a_mallets": "Glockenspiel",
+    "b_keys": "Piano",
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
+   }
+  },
+  {
+   "name": "PAD Cold Front",
+   "values": {
+    "master": 80,
+    "velocity": 50,
+    "breath": 50,
+    "attack": 55,
+    "release": 60,
+    "air": 50,
+    "dark": 50,
+    "lofi": 0,
+    "motion": 20,
+    "a_cat": "Pads",
+    "a_voices": "Choir",
+    "a_winds": "Flute",
+    "a_brass": "Horn",
+    "a_strings": "Sustain",
+    "a_bells": "Church",
+    "a_synth": "Pad",
+    "a_air": "Wind",
+    "a_oct": "Mid",
+    "a_k1": 45,
+    "a_k2": 50,
+    "a_k3": 35,
+    "a_level": 100,
+    "b_cat": "Strings",
+    "b_voices": "Choir",
+    "b_winds": "Flute",
+    "b_brass": "Horn",
+    "b_strings": "Tremolo",
+    "b_bells": "Church",
+    "b_synth": "Pad",
+    "b_air": "Wind",
+    "b_oct": "Mid",
+    "b_k1": 50,
+    "b_k2": 60,
+    "b_k3": 35,
+    "b_level": 38,
+    "rv_size": 62,
+    "rv_decay": 50,
+    "rv_mix": 53,
+    "dl_time": 50,
+    "dl_feedback": 35,
+    "dl_mix": 0,
+    "dr_amount": 30,
+    "dr_tone": 60,
+    "dr_mix": 0,
+    "sb_level": 0,
+    "sb_tune": 50,
+    "sb_drop": 30,
+    "a4": 440,
+    "dl_sync": "Free",
+    "mo_sync": "Free",
+    "a_keys": "Piano",
+    "a_mallets": "Glockenspiel",
+    "b_keys": "Piano",
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Dark",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
+   }
+  },
+  {
+   "name": "PAD Rising Ember",
+   "values": {
+    "master": 80,
+    "velocity": 50,
+    "breath": 50,
+    "attack": 55,
+    "release": 65,
+    "air": 40,
+    "dark": 45,
+    "lofi": 0,
+    "motion": 45,
+    "a_cat": "Pads",
+    "a_voices": "Choir",
+    "a_winds": "Flute",
+    "a_brass": "Horn",
+    "a_strings": "Sustain",
+    "a_bells": "Church",
+    "a_synth": "Pad",
+    "a_air": "Wind",
+    "a_oct": "Mid",
+    "a_k1": 40,
+    "a_k2": 80,
+    "a_k3": 45,
+    "a_level": 100,
+    "b_cat": "Off",
+    "b_voices": "Choir",
+    "b_winds": "Flute",
+    "b_brass": "Horn",
+    "b_strings": "Sustain",
+    "b_bells": "Church",
+    "b_synth": "Pad",
+    "b_air": "Wind",
+    "b_oct": "Mid",
+    "b_k1": 50,
+    "b_k2": 50,
+    "b_k3": 50,
+    "b_level": 75,
+    "rv_size": 60,
+    "rv_decay": 49,
+    "rv_mix": 48,
+    "dl_time": 50,
+    "dl_feedback": 35,
+    "dl_mix": 0,
+    "dr_amount": 40,
+    "dr_tone": 60,
+    "dr_mix": 30,
+    "sb_level": 0,
+    "sb_tune": 50,
+    "sb_drop": 30,
+    "a4": 440,
+    "dl_sync": "Free",
+    "mo_sync": "Free",
+    "a_keys": "Piano",
+    "a_mallets": "Glockenspiel",
+    "b_keys": "Piano",
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Breath",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
+   }
+  },
+  {
+   "name": "PAD Polar Night",
+   "values": {
+    "master": 80,
+    "velocity": 50,
+    "breath": 50,
+    "attack": 60,
+    "release": 70,
+    "air": 45,
+    "dark": 25,
+    "lofi": 0,
+    "motion": 30,
+    "a_cat": "Pads",
+    "a_voices": "Choir",
+    "a_winds": "Flute",
+    "a_brass": "Horn",
+    "a_strings": "Sustain",
+    "a_bells": "Church",
+    "a_synth": "Pad",
+    "a_air": "Wind",
+    "a_oct": "-1",
+    "a_k1": 30,
+    "a_k2": 65,
+    "a_k3": 50,
+    "a_level": 100,
+    "b_cat": "Pads",
+    "b_voices": "Choir",
+    "b_winds": "Flute",
+    "b_brass": "Horn",
+    "b_strings": "Sustain",
+    "b_bells": "Church",
+    "b_synth": "Pad",
+    "b_air": "Wind",
+    "b_oct": "+1",
+    "b_k1": 50,
+    "b_k2": 60,
+    "b_k3": 55,
+    "b_level": 47,
+    "rv_size": 65,
+    "rv_decay": 50,
+    "rv_mix": 62,
+    "dl_time": 50,
+    "dl_feedback": 35,
+    "dl_mix": 0,
+    "dr_amount": 30,
+    "dr_tone": 60,
+    "dr_mix": 20,
+    "sb_level": 0,
+    "sb_tune": 50,
+    "sb_drop": 30,
+    "a4": 440,
+    "dl_sync": "Free",
+    "mo_sync": "Free",
+    "a_keys": "Piano",
+    "a_mallets": "Glockenspiel",
+    "b_keys": "Piano",
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Dark",
+    "b_pads": "Pad Glass",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
+   }
+  },
+  {
+   "name": "WLD Raga At Dusk",
+   "values": {
+    "master": 80,
+    "velocity": 50,
+    "breath": 50,
+    "attack": 0,
+    "release": 50,
+    "air": 45,
+    "dark": 40,
+    "lofi": 0,
+    "motion": 15,
+    "a_cat": "World",
+    "a_voices": "Choir",
+    "a_winds": "Flute",
+    "a_brass": "Horn",
+    "a_strings": "Sustain",
+    "a_bells": "Church",
+    "a_synth": "Pad",
+    "a_air": "Wind",
+    "a_oct": "Mid",
+    "a_k1": 85,
+    "a_k2": 30,
+    "a_k3": 55,
+    "a_level": 100,
+    "b_cat": "Pads",
+    "b_voices": "Choir",
+    "b_winds": "Flute",
+    "b_brass": "Horn",
+    "b_strings": "Sustain",
+    "b_bells": "Church",
+    "b_synth": "Pad",
+    "b_air": "Wind",
+    "b_oct": "-1",
+    "b_k1": 20,
+    "b_k2": 60,
+    "b_k3": 40,
+    "b_level": 29,
+    "rv_size": 57,
+    "rv_decay": 48,
+    "rv_mix": 42,
+    "dl_time": 50,
+    "dl_feedback": 35,
+    "dl_mix": 0,
+    "dr_amount": 30,
+    "dr_tone": 60,
+    "dr_mix": 0,
+    "sb_level": 0,
+    "sb_tune": 50,
+    "sb_drop": 30,
+    "a4": 440,
+    "dl_sync": "Free",
+    "mo_sync": "Free",
+    "a_keys": "Piano",
+    "a_mallets": "Glockenspiel",
+    "b_keys": "Piano",
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Dark",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
+   }
+  },
+  {
+   "name": "WLD Sitar Mirage",
+   "values": {
+    "master": 80,
+    "velocity": 50,
+    "breath": 50,
+    "attack": 0,
+    "release": 50,
+    "air": 55,
+    "dark": 30,
+    "lofi": 0,
+    "motion": 20,
+    "a_cat": "World",
+    "a_voices": "Choir",
+    "a_winds": "Flute",
+    "a_brass": "Horn",
+    "a_strings": "Sustain",
+    "a_bells": "Church",
+    "a_synth": "Pad",
+    "a_air": "Wind",
+    "a_oct": "Mid",
+    "a_k1": 70,
+    "a_k2": 55,
+    "a_k3": 65,
+    "a_level": 100,
+    "b_cat": "Voices",
+    "b_voices": "Vowels",
+    "b_winds": "Flute",
+    "b_brass": "Horn",
+    "b_strings": "Sustain",
+    "b_bells": "Church",
+    "b_synth": "Pad",
+    "b_air": "Wind",
+    "b_oct": "Mid",
+    "b_k1": 40,
+    "b_k2": 50,
+    "b_k3": 30,
+    "b_level": 31,
+    "rv_size": 60,
+    "rv_decay": 49,
+    "rv_mix": 48,
+    "dl_time": 50,
+    "dl_feedback": 45,
+    "dl_mix": 28,
+    "dr_amount": 30,
+    "dr_tone": 60,
+    "dr_mix": 0,
+    "sb_level": 0,
+    "sb_tune": 50,
+    "sb_drop": 30,
+    "a4": 440,
+    "dl_sync": "1/8D",
+    "mo_sync": "Free",
+    "a_keys": "Piano",
+    "a_mallets": "Glockenspiel",
+    "b_keys": "Piano",
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
+   }
+  },
+  {
+   "name": "WLD Temple Shehnai",
+   "values": {
+    "master": 80,
+    "velocity": 50,
+    "breath": 50,
+    "attack": 5,
+    "release": 40,
+    "air": 50,
+    "dark": 30,
+    "lofi": 0,
+    "motion": 15,
+    "a_cat": "World",
+    "a_voices": "Choir",
+    "a_winds": "Flute",
+    "a_brass": "Horn",
+    "a_strings": "Sustain",
+    "a_bells": "Church",
+    "a_synth": "Pad",
+    "a_air": "Wind",
+    "a_oct": "Mid",
+    "a_k1": 35,
+    "a_k2": 45,
+    "a_k3": 55,
+    "a_level": 100,
+    "b_cat": "Off",
+    "b_voices": "Choir",
+    "b_winds": "Flute",
+    "b_brass": "Horn",
+    "b_strings": "Sustain",
+    "b_bells": "Church",
+    "b_synth": "Pad",
+    "b_air": "Wind",
+    "b_oct": "Mid",
+    "b_k1": 50,
+    "b_k2": 50,
+    "b_k3": 50,
+    "b_level": 75,
+    "rv_size": 60,
+    "rv_decay": 49,
+    "rv_mix": 48,
+    "dl_time": 50,
+    "dl_feedback": 35,
+    "dl_mix": 0,
+    "dr_amount": 30,
+    "dr_tone": 60,
+    "dr_mix": 0,
+    "sb_level": 0,
+    "sb_tune": 50,
+    "sb_drop": 30,
+    "a4": 440,
+    "dl_sync": "Free",
+    "mo_sync": "Free",
+    "a_keys": "Piano",
+    "a_mallets": "Glockenspiel",
+    "b_keys": "Piano",
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Shehnai",
+    "b_world": "Sitar"
+   }
+  },
+  {
+   "name": "WLD Desert Reed Lead",
+   "values": {
+    "master": 80,
+    "velocity": 50,
+    "breath": 50,
+    "attack": 0,
+    "release": 40,
+    "air": 55,
+    "dark": 40,
+    "lofi": 0,
+    "motion": 15,
+    "a_cat": "World",
+    "a_voices": "Choir",
+    "a_winds": "Flute",
+    "a_brass": "Horn",
+    "a_strings": "Sustain",
+    "a_bells": "Church",
+    "a_synth": "Pad",
+    "a_air": "Wind",
+    "a_oct": "Mid",
+    "a_k1": 30,
+    "a_k2": 55,
+    "a_k3": 40,
+    "a_level": 100,
+    "b_cat": "Air",
+    "b_voices": "Choir",
+    "b_winds": "Flute",
+    "b_brass": "Horn",
+    "b_strings": "Sustain",
+    "b_bells": "Church",
+    "b_synth": "Pad",
+    "b_air": "Wind",
+    "b_oct": "Mid",
+    "b_k1": 40,
+    "b_k2": 50,
+    "b_k3": 60,
+    "b_level": 29,
+    "rv_size": 57,
+    "rv_decay": 48,
+    "rv_mix": 40,
+    "dl_time": 50,
+    "dl_feedback": 35,
+    "dl_mix": 20,
+    "dr_amount": 30,
+    "dr_tone": 60,
+    "dr_mix": 0,
+    "sb_level": 0,
+    "sb_tune": 50,
+    "sb_drop": 30,
+    "a4": 440,
+    "dl_sync": "1/4",
+    "mo_sync": "Free",
+    "a_keys": "Piano",
+    "a_mallets": "Glockenspiel",
+    "b_keys": "Piano",
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Shehnai",
+    "b_world": "Sitar"
+   }
+  },
+  {
+   "name": "WLD Balafon Market",
+   "values": {
+    "master": 80,
+    "velocity": 50,
+    "breath": 50,
+    "attack": 0,
+    "release": 35,
+    "air": 55,
+    "dark": 20,
+    "lofi": 0,
+    "motion": 10,
+    "a_cat": "World",
+    "a_voices": "Choir",
+    "a_winds": "Flute",
+    "a_brass": "Horn",
+    "a_strings": "Sustain",
+    "a_bells": "Church",
+    "a_synth": "Pad",
+    "a_air": "Wind",
+    "a_oct": "Mid",
+    "a_k1": 100,
+    "a_k2": 10,
+    "a_k3": 70,
+    "a_level": 100,
+    "b_cat": "Off",
+    "b_voices": "Choir",
+    "b_winds": "Flute",
+    "b_brass": "Horn",
+    "b_strings": "Sustain",
+    "b_bells": "Church",
+    "b_synth": "Pad",
+    "b_air": "Wind",
+    "b_oct": "Mid",
+    "b_k1": 50,
+    "b_k2": 50,
+    "b_k3": 50,
+    "b_level": 75,
+    "rv_size": 48,
+    "rv_decay": 45,
+    "rv_mix": 21,
+    "dl_time": 50,
+    "dl_feedback": 35,
+    "dl_mix": 0,
+    "dr_amount": 30,
+    "dr_tone": 60,
+    "dr_mix": 0,
+    "sb_level": 0,
+    "sb_tune": 50,
+    "sb_drop": 30,
+    "a4": 440,
+    "dl_sync": "Free",
+    "mo_sync": "Free",
+    "a_keys": "Piano",
+    "a_mallets": "Glockenspiel",
+    "b_keys": "Piano",
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Balafon",
+    "b_world": "Sitar"
+   }
+  },
+  {
+   "name": "WLD Canopy Balafon",
+   "values": {
+    "master": 80,
+    "velocity": 50,
+    "breath": 50,
+    "attack": 0,
+    "release": 45,
+    "air": 60,
+    "dark": 30,
+    "lofi": 0,
+    "motion": 15,
+    "a_cat": "World",
+    "a_voices": "Choir",
+    "a_winds": "Flute",
+    "a_brass": "Horn",
+    "a_strings": "Sustain",
+    "a_bells": "Church",
+    "a_synth": "Pad",
+    "a_air": "Wind",
+    "a_oct": "Mid",
+    "a_k1": 90,
+    "a_k2": 40,
+    "a_k3": 55,
+    "a_level": 100,
+    "b_cat": "Bells",
+    "b_voices": "Choir",
+    "b_winds": "Flute",
+    "b_brass": "Horn",
+    "b_strings": "Sustain",
+    "b_bells": "Glass",
+    "b_synth": "Pad",
+    "b_air": "Wind",
+    "b_oct": "+1",
+    "b_k1": 15,
+    "b_k2": 40,
+    "b_k3": 55,
+    "b_level": 31,
+    "rv_size": 60,
+    "rv_decay": 49,
+    "rv_mix": 48,
+    "dl_time": 50,
+    "dl_feedback": 40,
+    "dl_mix": 22,
+    "dr_amount": 30,
+    "dr_tone": 60,
+    "dr_mix": 0,
+    "sb_level": 0,
+    "sb_tune": 50,
+    "sb_drop": 30,
+    "a4": 440,
+    "dl_sync": "1/8D",
+    "mo_sync": "Free",
+    "a_keys": "Piano",
+    "a_mallets": "Glockenspiel",
+    "b_keys": "Piano",
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Balafon",
+    "b_world": "Sitar"
+   }
+  },
+  {
+   "name": "WLD Ritual Frame Drum",
+   "values": {
+    "master": 80,
+    "velocity": 50,
+    "breath": 50,
+    "attack": 0,
+    "release": 50,
+    "air": 35,
+    "dark": 55,
+    "lofi": 0,
+    "motion": 10,
+    "a_cat": "World",
+    "a_voices": "Choir",
+    "a_winds": "Flute",
+    "a_brass": "Horn",
+    "a_strings": "Sustain",
+    "a_bells": "Church",
+    "a_synth": "Pad",
+    "a_air": "Wind",
+    "a_oct": "-1",
+    "a_k1": 90,
+    "a_k2": 20,
+    "a_k3": 40,
+    "a_level": 100,
+    "b_cat": "Off",
+    "b_voices": "Choir",
+    "b_winds": "Flute",
+    "b_brass": "Horn",
+    "b_strings": "Sustain",
+    "b_bells": "Church",
+    "b_synth": "Pad",
+    "b_air": "Wind",
+    "b_oct": "Mid",
+    "b_k1": 50,
+    "b_k2": 50,
+    "b_k3": 50,
+    "b_level": 75,
+    "rv_size": 65,
+    "rv_decay": 50,
+    "rv_mix": 62,
+    "dl_time": 50,
+    "dl_feedback": 35,
+    "dl_mix": 0,
+    "dr_amount": 30,
+    "dr_tone": 60,
+    "dr_mix": 0,
+    "sb_level": 0,
+    "sb_tune": 50,
+    "sb_drop": 30,
+    "a4": 440,
+    "dl_sync": "Free",
+    "mo_sync": "Free",
+    "a_keys": "Piano",
+    "a_mallets": "Glockenspiel",
+    "b_keys": "Piano",
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Frame Drum",
+    "b_world": "Sitar"
+   }
+  },
+  {
+   "name": "WLD Hand Drum Echo",
+   "values": {
+    "master": 80,
+    "velocity": 50,
+    "breath": 50,
+    "attack": 0,
+    "release": 40,
+    "air": 45,
+    "dark": 20,
+    "lofi": 0,
+    "motion": 10,
+    "a_cat": "World",
+    "a_voices": "Choir",
+    "a_winds": "Flute",
+    "a_brass": "Horn",
+    "a_strings": "Sustain",
+    "a_bells": "Church",
+    "a_synth": "Pad",
+    "a_air": "Wind",
+    "a_oct": "Mid",
+    "a_k1": 100,
+    "a_k2": 10,
+    "a_k3": 55,
+    "a_level": 100,
+    "b_cat": "Off",
+    "b_voices": "Choir",
+    "b_winds": "Flute",
+    "b_brass": "Horn",
+    "b_strings": "Sustain",
+    "b_bells": "Church",
+    "b_synth": "Pad",
+    "b_air": "Wind",
+    "b_oct": "Mid",
+    "b_k1": 50,
+    "b_k2": 50,
+    "b_k3": 50,
+    "b_level": 75,
+    "rv_size": 52,
+    "rv_decay": 46,
+    "rv_mix": 31,
+    "dl_time": 50,
+    "dl_feedback": 50,
+    "dl_mix": 32,
+    "dr_amount": 35,
+    "dr_tone": 60,
+    "dr_mix": 25,
+    "sb_level": 0,
+    "sb_tune": 50,
+    "sb_drop": 30,
+    "a4": 440,
+    "dl_sync": "1/8",
+    "mo_sync": "Free",
+    "a_keys": "Piano",
+    "a_mallets": "Glockenspiel",
+    "b_keys": "Piano",
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Frame Drum",
+    "b_world": "Sitar"
+   }
+  },
+  {
+   "name": "WLD Monastery Gong",
+   "values": {
+    "master": 80,
+    "velocity": 50,
+    "breath": 50,
+    "attack": 0,
+    "release": 70,
+    "air": 40,
+    "dark": 55,
+    "lofi": 0,
+    "motion": 15,
+    "a_cat": "World",
+    "a_voices": "Choir",
+    "a_winds": "Flute",
+    "a_brass": "Horn",
+    "a_strings": "Sustain",
+    "a_bells": "Church",
+    "a_synth": "Pad",
+    "a_air": "Wind",
+    "a_oct": "-1",
+    "a_k1": 100,
+    "a_k2": 40,
+    "a_k3": 40,
+    "a_level": 83,
+    "b_cat": "Voices",
+    "b_voices": "Choir",
+    "b_winds": "Flute",
+    "b_brass": "Horn",
+    "b_strings": "Sustain",
+    "b_bells": "Church",
+    "b_synth": "Pad",
+    "b_air": "Wind",
+    "b_oct": "-1",
+    "b_k1": 30,
+    "b_k2": 50,
+    "b_k3": 75,
+    "b_level": 26,
+    "rv_size": 68,
+    "rv_decay": 51,
+    "rv_mix": 68,
+    "dl_time": 50,
+    "dl_feedback": 35,
+    "dl_mix": 0,
+    "dr_amount": 30,
+    "dr_tone": 60,
+    "dr_mix": 0,
+    "sb_level": 0,
+    "sb_tune": 50,
+    "sb_drop": 30,
+    "a4": 440,
+    "dl_sync": "Free",
+    "mo_sync": "Free",
+    "a_keys": "Piano",
+    "a_mallets": "Glockenspiel",
+    "b_keys": "Piano",
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Gong",
+    "b_world": "Sitar"
+   }
+  },
+  {
+   "name": "WLD Gong Bath",
+   "values": {
+    "master": 80,
+    "velocity": 50,
+    "breath": 50,
+    "attack": 0,
+    "release": 75,
+    "air": 50,
+    "dark": 40,
+    "lofi": 0,
+    "motion": 30,
+    "a_cat": "World",
+    "a_voices": "Choir",
+    "a_winds": "Flute",
+    "a_brass": "Horn",
+    "a_strings": "Sustain",
+    "a_bells": "Church",
+    "a_synth": "Pad",
+    "a_air": "Wind",
+    "a_oct": "Mid",
+    "a_k1": 100,
+    "a_k2": 60,
+    "a_k3": 50,
+    "a_level": 87,
+    "b_cat": "Bells",
+    "b_voices": "Choir",
+    "b_winds": "Flute",
+    "b_brass": "Horn",
+    "b_strings": "Sustain",
+    "b_bells": "Bowed Vibes",
+    "b_synth": "Pad",
+    "b_air": "Wind",
+    "b_oct": "Mid",
+    "b_k1": 40,
+    "b_k2": 50,
+    "b_k3": 45,
+    "b_level": 35,
+    "rv_size": 68,
+    "rv_decay": 51,
+    "rv_mix": 71,
+    "dl_time": 50,
+    "dl_feedback": 35,
+    "dl_mix": 0,
+    "dr_amount": 30,
+    "dr_tone": 60,
+    "dr_mix": 0,
+    "sb_level": 0,
+    "sb_tune": 50,
+    "sb_drop": 30,
+    "a4": 440,
+    "dl_sync": "Free",
+    "mo_sync": "Free",
+    "a_keys": "Piano",
+    "a_mallets": "Glockenspiel",
+    "b_keys": "Piano",
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Gong",
+    "b_world": "Sitar"
+   }
+  },
+  {
+   "name": "WLD Mbira Dreams",
+   "values": {
+    "master": 80,
+    "velocity": 50,
+    "breath": 50,
+    "attack": 0,
+    "release": 50,
+    "air": 55,
+    "dark": 25,
+    "lofi": 0,
+    "motion": 20,
+    "a_cat": "Mallets",
+    "a_voices": "Choir",
+    "a_winds": "Flute",
+    "a_brass": "Horn",
+    "a_strings": "Sustain",
+    "a_bells": "Church",
+    "a_synth": "Pad",
+    "a_air": "Wind",
+    "a_oct": "Mid",
+    "a_k1": 100,
+    "a_k2": 40,
+    "a_k3": 55,
+    "a_level": 100,
+    "b_cat": "Pads",
+    "b_voices": "Choir",
+    "b_winds": "Flute",
+    "b_brass": "Horn",
+    "b_strings": "Sustain",
+    "b_bells": "Church",
+    "b_synth": "Pad",
+    "b_air": "Wind",
+    "b_oct": "Mid",
+    "b_k1": 40,
+    "b_k2": 50,
+    "b_k3": 55,
+    "b_level": 55,
+    "rv_size": 60,
+    "rv_decay": 49,
+    "rv_mix": 48,
+    "dl_time": 50,
+    "dl_feedback": 40,
+    "dl_mix": 22,
+    "dr_amount": 30,
+    "dr_tone": 60,
+    "dr_mix": 15,
+    "sb_level": 0,
+    "sb_tune": 50,
+    "sb_drop": 30,
+    "a4": 440,
+    "dl_sync": "1/4",
+    "mo_sync": "Free",
+    "a_keys": "Piano",
+    "a_mallets": "Mbira",
+    "b_keys": "Piano",
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Breath",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
+   }
+  },
+  {
+   "name": "WLD River Zither",
+   "values": {
+    "master": 80,
+    "velocity": 50,
+    "breath": 50,
+    "attack": 0,
+    "release": 50,
+    "air": 50,
+    "dark": 35,
+    "lofi": 0,
+    "motion": 15,
+    "a_cat": "Mallets",
+    "a_voices": "Choir",
+    "a_winds": "Flute",
+    "a_brass": "Horn",
+    "a_strings": "Sustain",
+    "a_bells": "Church",
+    "a_synth": "Pad",
+    "a_air": "Wind",
+    "a_oct": "Mid",
+    "a_k1": 100,
+    "a_k2": 35,
+    "a_k3": 50,
+    "a_level": 100,
+    "b_cat": "Air",
+    "b_voices": "Choir",
+    "b_winds": "Flute",
+    "b_brass": "Horn",
+    "b_strings": "Sustain",
+    "b_bells": "Church",
+    "b_synth": "Pad",
+    "b_air": "Wind",
+    "b_oct": "Mid",
+    "b_k1": 30,
+    "b_k2": 45,
+    "b_k3": 60,
+    "b_level": 24,
+    "rv_size": 60,
+    "rv_decay": 49,
+    "rv_mix": 48,
+    "dl_time": 50,
+    "dl_feedback": 35,
+    "dl_mix": 0,
+    "dr_amount": 30,
+    "dr_tone": 60,
+    "dr_mix": 0,
+    "sb_level": 0,
+    "sb_tune": 50,
+    "sb_drop": 30,
+    "a4": 440,
+    "dl_sync": "Free",
+    "mo_sync": "Free",
+    "a_keys": "Piano",
+    "a_mallets": "Dan Tranh",
+    "b_keys": "Piano",
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Sitar"
+   }
+  },
+  {
+   "name": "WLD Spice Route",
+   "values": {
+    "master": 80,
+    "velocity": 50,
+    "breath": 50,
+    "attack": 0,
+    "release": 45,
+    "air": 50,
+    "dark": 35,
+    "lofi": 0,
+    "motion": 15,
+    "a_cat": "World",
+    "a_voices": "Choir",
+    "a_winds": "Flute",
+    "a_brass": "Horn",
+    "a_strings": "Sustain",
+    "a_bells": "Church",
+    "a_synth": "Pad",
+    "a_air": "Wind",
+    "a_oct": "Mid",
+    "a_k1": 75,
+    "a_k2": 35,
+    "a_k3": 55,
+    "a_level": 100,
+    "b_cat": "World",
+    "b_voices": "Choir",
+    "b_winds": "Flute",
+    "b_brass": "Horn",
+    "b_strings": "Sustain",
+    "b_bells": "Church",
+    "b_synth": "Pad",
+    "b_air": "Wind",
+    "b_oct": "+1",
+    "b_k1": 30,
+    "b_k2": 40,
+    "b_k3": 50,
+    "b_level": 38,
+    "rv_size": 57,
+    "rv_decay": 48,
+    "rv_mix": 40,
+    "dl_time": 50,
+    "dl_feedback": 35,
+    "dl_mix": 0,
+    "dr_amount": 30,
+    "dr_tone": 60,
+    "dr_mix": 0,
+    "sb_level": 0,
+    "sb_tune": 50,
+    "sb_drop": 30,
+    "a4": 440,
+    "dl_sync": "Free",
+    "mo_sync": "Free",
+    "a_keys": "Piano",
+    "a_mallets": "Glockenspiel",
+    "b_keys": "Piano",
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Sitar",
+    "b_world": "Shehnai"
+   }
+  },
+  {
+   "name": "WLD Distant Caravan",
+   "values": {
+    "master": 80,
+    "velocity": 50,
+    "breath": 50,
+    "attack": 10,
+    "release": 55,
+    "air": 45,
+    "dark": 50,
+    "lofi": 0,
+    "motion": 25,
+    "a_cat": "World",
+    "a_voices": "Choir",
+    "a_winds": "Flute",
+    "a_brass": "Horn",
+    "a_strings": "Sustain",
+    "a_bells": "Church",
+    "a_synth": "Pad",
+    "a_air": "Wind",
+    "a_oct": "-1",
+    "a_k1": 40,
+    "a_k2": 60,
+    "a_k3": 35,
+    "a_level": 85,
+    "b_cat": "Air",
+    "b_voices": "Choir",
+    "b_winds": "Flute",
+    "b_brass": "Horn",
+    "b_strings": "Sustain",
+    "b_bells": "Church",
+    "b_synth": "Pad",
+    "b_air": "Texture",
+    "b_oct": "Mid",
+    "b_k1": 40,
+    "b_k2": 29,
+    "b_k3": 70,
+    "b_level": 32,
+    "rv_size": 65,
+    "rv_decay": 50,
+    "rv_mix": 62,
+    "dl_time": 50,
+    "dl_feedback": 45,
+    "dl_mix": 24,
+    "dr_amount": 30,
+    "dr_tone": 60,
+    "dr_mix": 0,
+    "sb_level": 0,
+    "sb_tune": 50,
+    "sb_drop": 30,
+    "a4": 440,
+    "dl_sync": "1/4D",
+    "mo_sync": "Free",
+    "a_keys": "Piano",
+    "a_mallets": "Glockenspiel",
+    "b_keys": "Piano",
+    "b_mallets": "Glockenspiel",
+    "a_pads": "Pad Synth",
+    "b_pads": "Pad Synth",
+    "a_world": "Shehnai",
+    "b_world": "Sitar"
    }
   }
  ]
