@@ -48,7 +48,8 @@ enum { G_CLA_AH, G_CLA_OH, G_CLA_IH, G_MIR_AH, G_MIR_OH, G_MIR_IH, G_SVE_AH, G_S
        G_STR_VLN, G_STR_VLA, G_STR_VC, G_TRM_VLN, G_TRM_VLA, G_TRM_VC,
        G_TUB_P, G_TUB_F, G_VIB_P, G_VIB_F, G_BVIB, G_GLASS,
        G_PNO, G_EP, G_HARP, G_GLK_P, G_GLK_F, G_CHIME, G_KAL, G_MAR_P, G_MAR_F,
-       G_HARM, G_MBIRA, G_DANT, NGROUPS };   /* 0.8.3: harmonica (Super 64), mbira, dan tranh (CC0) */   /* keys and mallets: 0.7.6 */
+       G_HARM, G_MBIRA, G_DANT,
+       G_GTR, G_SITAR, G_SHANAI, G_BALA_P, G_BALA_F, G_FDRUM, G_GONG, NGROUPS };   /* 0.8.3 Guitars and World (CC0) */   /* 0.8.3: harmonica (Super 64), mbira, dan tranh (CC0) */   /* keys and mallets: 0.7.6 */
 static const char *GROUP_NAMES[NGROUPS] = {
     "choir/claudia_ah", "choir/claudia_oh", "choir/claudia_ih", "choir/mirko_ah", "choir/mirko_oh", "choir/mirko_ih",
     "choir/sven_ah", "choir/sven_oh", "choir/sven_ih", "flute/nv_p", "flute/nv_f", "flute/vib",
@@ -57,7 +58,8 @@ static const char *GROUP_NAMES[NGROUPS] = {
     "trombone/p", "trombone/f", "strings/vln", "strings/vla", "strings/vc", "trem/vln", "trem/vla", "trem/vc",
     "tubular/p", "tubular/f", "vibes/p", "vibes/f", "bowedvibes/std", "glass/std",
     "piano/std", "epiano/std", "harp/std", "glock/p", "glock/f", "chimes/std", "kalimba/std", "marimba/p", "marimba/f",
-    "harmonica/std", "mbira/std", "dantranh/std"};
+    "harmonica/std", "mbira/std", "dantranh/std",
+    "guitar/std", "sitar/std", "shanai/std", "balafon/p", "balafon/f", "framedrum/std", "gong/std"};
 
 /* pitch = root + cents/100; a one-shot (struck) zone plays to its end and stops instead of looping */
 #define LF_MAX 1024           /* Lo-Fi wobble line: up to ~23 ms */
@@ -287,11 +289,20 @@ enum { S_OFF, S_CHOIR, S_VOWELS, S_FLUTE, S_OCARINA, S_SAX, S_CLARINET, S_OBOE, 
        S_STRINGS, S_TREMOLO, S_CHURCH, S_TUBULAR, S_VIBES, S_BOWEDVIBES, S_GLASS, S_SYNPAD, S_SYNLEAD, S_SYNBRASS, S_DARKPAD,
        S_WIND, S_TEXTURE, S_HARMONICA, S_PIANO, S_EPIANO, S_HARP, S_GLOCK, S_CHIMES, S_KALIMBA, S_MARIMBA,
        S_MBIRA, S_DANTRANH,
-       S_PAD_SYNTH, S_PAD_DARK, S_PAD_BREATH, S_PAD_GLASS, S_PAD_SUSTAIN, NSOUNDS };   /* 0.8.4: Pads block: synth, dark and breath pads (synth engine), glass and sustain (aliases of the Bells glass and Strings sustain) */   /* 0.8.3: harmonica sits in Air, mbira and dan tranh end Mallets */
-#define NCATS 11
-/* category -> its first sound; a category's selector picks an offset from there */
-static const int CAT_FIRST[NCATS] = {S_OFF, S_CHOIR, S_FLUTE, S_HORN, S_STRINGS, S_CHURCH, S_SYNPAD, S_WIND, S_PIANO, S_GLOCK, S_PAD_SYNTH};
-static const int CAT_COUNT[NCATS] = {1, 2, 5, 3, 2, 5, 4, 3, 3, 6, 5};
+       S_PAD_SYNTH, S_PAD_DARK, S_PAD_BREATH, S_PAD_GLASS, S_PAD_SUSTAIN,
+       S_GUITAR, S_SITAR, S_SHANAI, S_BALAFON, S_FRAMEDRUM, S_GONG, NSOUNDS };   /* 0.8.3: guitar ends Strings; World */   /* 0.8.4: Pads block: synth, dark and breath pads (synth engine), glass and sustain (aliases of the Bells glass and Strings sustain) */   /* 0.8.3: harmonica sits in Air, mbira and dan tranh end Mallets */
+#define NCATS 12
+/* each category's sounds, in its selector's order (a category's sounds need not sit together in S_*: new ones are
+ * appended there, so the option numbers saved projects hold never move) */
+#define CAT_MAX 6
+static const int CAT_SOUNDS[NCATS][CAT_MAX] = {
+    {S_OFF}, {S_CHOIR, S_VOWELS}, {S_FLUTE, S_OCARINA, S_SAX, S_CLARINET, S_OBOE}, {S_HORN, S_MTRUMPET, S_TROMBONE},
+    {S_STRINGS, S_TREMOLO, S_GUITAR}, {S_CHURCH, S_TUBULAR, S_VIBES, S_BOWEDVIBES, S_GLASS},
+    {S_SYNPAD, S_SYNLEAD, S_SYNBRASS, S_DARKPAD}, {S_WIND, S_TEXTURE, S_HARMONICA}, {S_PIANO, S_EPIANO, S_HARP},
+    {S_GLOCK, S_CHIMES, S_KALIMBA, S_MARIMBA, S_MBIRA, S_DANTRANH},
+    {S_PAD_SYNTH, S_PAD_DARK, S_PAD_BREATH, S_PAD_GLASS, S_PAD_SUSTAIN},
+    {S_SITAR, S_SHANAI, S_BALAFON, S_FRAMEDRUM, S_GONG}};
+static const int CAT_COUNT[NCATS] = {1, 2, 5, 3, 3, 5, 4, 3, 3, 6, 5, 5};
 typedef struct { int type, layer, inst, oct; float k1, k2, k3, gain; } slot_t;   /* type: the sound (S_*) */
 
 typedef struct {
@@ -347,15 +358,15 @@ static int I_dl_sync, I_mo_sync, I_ds_prev, I_ds_next, I_ds_name, I_ms_prev, I_m
 static int I_theme, I_th_prev, I_th_next, I_th_name, I_look[2], I_lbl[2];
 #define NTHEME 9
 static const char *THEME_NAME[NTHEME] = {"ALUMINUM", "GREEN", "NAVY", "GRAPHITE", "NEBULA", "GOLD", "VIOLET", "CRIMSON", "AMBER"};
-#define NBCAT 11                        /* the browser's categories, after ALL: the 11 preset categories */
+#define NBCAT 13                        /* the browser's categories, after ALL: the 13 preset categories (PADS, WORLD: 0.8.3) */
 #define FAV_BITS 19
-#define NFAV 12
+#define NFAV 14
 static int I_br_cat, I_br_preset, I_br_none;   /* BROWSE Q-Links: a category, a preset, one click per step */
 static int I_br_star, I_br_filter, I_fav[NFAV], I_cat13, I_cat14;   /* cat_13 and cat_14: the empty cells of the category grid */
 static int I_preset, I_p_name, I_p_prev, I_p_next, I_b_head, I_b_page, I_pg_prev, I_pg_next, I_cat1, I_row1, I_cpick1, I_rpick1, I_catk[NBCAT + 1], I_cpk[NBCAT + 1];
 static int PRESET_IDX[NPRESET_KEYS];   /* PRESET_KEYS as parameter indices */
 #define ROWS 24                        /* presets on one page of the list: 3 columns of 8 */
-static const char *BCAT_NAME[NBCAT + 1] = {"ALL", "VOICES", "WINDS", "BRASS", "STRINGS", "BELLS", "SYNTH", "AIR", "NOIR", "ASTRO", "GEMS", "KEYS"};
+static const char *BCAT_NAME[NBCAT + 1] = {"ALL", "VOICES", "WINDS", "BRASS", "STRINGS", "BELLS", "SYNTH", "AIR", "NOIR", "ASTRO", "GEMS", "KEYS", "PADS", "WORLD"};
 static int g_idx_done;
 static void init_idx(void) {
     if (g_idx_done) return;
@@ -374,7 +385,7 @@ static void init_idx(void) {
     I_cat13 = idx_of("cat_13"); I_cat14 = idx_of("cat_14"); I_br_star = idx_of("br_star"); I_br_filter = idx_of("br_filter"); for (int k = 0; k < NFAV; k++) { char fk[12]; snprintf(fk, sizeof fk, "fav_%d", k); I_fav[k] = idx_of(fk); }
     I_cat1 = I_catk[0]; I_row1 = idx_of("row_1"); I_cpick1 = idx_of("cpick_1"); I_rpick1 = idx_of("rpick_1");
     for (int k = 0; k < NPRESET_KEYS; k++) PRESET_IDX[k] = idx_of(PRESET_KEYS[k]);
-    static const char *CATKEY[NCATS] = {"", "voices", "winds", "brass", "strings", "bells", "synth", "air", "keys", "mallets", "pads"};
+    static const char *CATKEY[NCATS] = {"", "voices", "winds", "brass", "strings", "bells", "synth", "air", "keys", "mallets", "pads", "world"};
     for (int sl = 0; sl < 2; sl++) {
         char k[24];
         const char *pre = sl ? "b" : "a";
@@ -398,18 +409,22 @@ static const int SOUND_LAYER[NSOUNDS] = {-1, L_CHOIR, L_VOWELS, L_WINDS, L_WINDS
     L_WINDS, L_WINDS, L_WINDS, L_STRINGS, L_STRINGS, L_BELLS, L_SAMPLED, L_SAMPLED, L_SAMPLED, L_SAMPLED,
     L_SYNTH, L_SYNTH, L_SYNTH, L_SYNTH, L_SCAPE, L_TEXTURE, L_WINDS,
     L_SAMPLED, L_SAMPLED, L_SAMPLED, L_SAMPLED, L_SAMPLED, L_SAMPLED, L_SAMPLED, L_SAMPLED, L_SAMPLED,
-    L_SYNTH, L_SYNTH, L_SYNTH, L_BELLS, L_STRINGS};
+    L_SYNTH, L_SYNTH, L_SYNTH, L_BELLS, L_STRINGS,
+    L_SAMPLED, L_SAMPLED, L_WINDS, L_SAMPLED, L_SAMPLED, L_SAMPLED};
 /* winds: 0 flute 1 ocarina 2 sax 3 clarinet 4 oboe 5 horn 6 mute trumpet 7 trombone; strings: 0 sustain 1 tremolo;
  * sampled: 0 tubular 1 vibes 2 bowed vibes 3 glass 4 piano 5 e-piano 6 harp 7 glockenspiel 8 hand chimes 9 kalimba
  * 10 marimba (all struck but 2 and 3); synth: 0 pad 1 lead 2 brass */
 #define STRUCK(i) ((i) < 2 || (i) >= 4)
 static const int SOUND_INST[NSOUNDS] = {0, 0, 0, 0, 1, 2, 3, 4, 5, 6, 7, 0, 1, 0, 0, 1, 2, 3, 0, 1, 2, 3, 0, 0, 8,
     4, 5, 6, 7, 8, 9, 10, 11, 12,
-    0, 3, 4, 3, 0};   /* winds 8 = harmonica; sampled 11 mbira, 12 dan tranh; Pads: synth 0, dark 3, breath 4, glass alias of Bells glass (3), sustain alias of Strings (0) */
+    0, 3, 4, 3, 0,
+    13, 14, 9, 15, 16, 17};   /* 0.8.3: sampled 13 guitar, 14 sitar, 15 balafon, 16 frame drum, 17 gong; winds 9 shehnai */   /* winds 8 = harmonica; sampled 11 mbira, 12 dan tranh; Pads: synth 0, dark 3, breath 4, glass alias of Bells glass (3), sustain alias of Strings (0) */
 static const float SOUND_GAIN[NSOUNDS] = {0, 0.98f, 1.79f, 1.40f, 1.25f, 0.92f, 0.61f, 0.97f, 0.56f, 0.92f, 0.34f,
     1.53f, 1.46f, 2.57f, 1.15f, 0.73f, 2.48f, 1.09f, 1.19f, 1.17f, 0.94f, 1.0f, 2.09f, 2.54f, 0.7f,
-    1.64f, 1.38f, 0.86f, 0.64f, 1.03f, 2.02f, 0.64f, 0.4f, 0.4f,
-    1.19f, 1.0f, 1.0f, 1.75f, 1.53f};   /* pad glass raised: it measured 4 dB under the other pads */   /* measured: 4-note chords level; 0.8.3 harmonica 0.7, mbira and dan tranh 0.4: matched to the flute's single-note peak (about -21 dBFS), to re-check by ear */
+    1.64f, 1.38f, 0.86f, 0.64f, 1.03f, 2.02f, 0.64f, 1.1f, 1.1f,   /* mbira, dan tranh: 0.4 left them ~15 dB under the other mallets (0.8.3 re-measure, chord peaks under 0 dBFS) */
+    1.19f, 1.0f, 1.0f, 1.75f, 1.53f,
+    1.46f, 0.95f, 1.06f, 0.7f, 1.5f, 1.69f};   /* 0.8.3 guitar, sitar, shehnai, balafon, frame drum, gong: measured offline (4-note chords
+                                               * near the piano and harp, chord peaks kept under 0 dBFS); to re-check by ear */   /* pad glass raised: it measured 4 dB under the other pads */   /* measured: 4-note chords level; 0.8.3 harmonica 0.7, mbira and dan tranh 0.4: matched to the flute's single-note peak (about -21 dBFS), to re-check by ear */
 
 static void read_slots(oxz_t *s) {
     for (int i = 0; i < 2; i++) {
@@ -421,7 +436,7 @@ static void read_slots(oxz_t *s) {
             int sel = (int)(s->val[I_sel[i][cat]] + 0.5f);
             if (sel < 0) sel = 0;
             if (sel >= CAT_COUNT[cat]) sel = CAT_COUNT[cat] - 1;
-            snd = CAT_FIRST[cat] + sel;
+            snd = CAT_SOUNDS[cat][sel];
         }
         if ((int)(s->val[I_sound[i]] + 0.5f) != snd) {   /* the derived Sound the skin's labels follow */
             s->val[I_sound[i]] = (float)snd;
@@ -441,16 +456,52 @@ static void read_slots(oxz_t *s) {
 }
 
 /* what the three knobs mean for each sound, for MPC's parameter names (the skin's labels match) */
-static const char *KNOB_NAMES[NSOUNDS][3] = {
-    {"Knob 1", "Knob 2", "Knob 3"}, {"Vowel", "Spread", "Attack"}, {"Morph", "Formant", "Attack"},
-    {"Vibrato", "Breath", "Tone"}, {"Vibrato", "Breath", "Tone"}, {"Vibrato", "Breath", "Tone"},
-    {"Vibrato", "Breath", "Tone"}, {"Vibrato", "Breath", "Tone"}, {"Vibrato", "Breath", "Tone"},
-    {"Vibrato", "Breath", "Tone"}, {"Vibrato", "Breath", "Tone"},
-    {"Ensemble", "Swell", "Tone"}, {"Ensemble", "Swell", "Tone"},
-    {"Strike", "Decay", "Shimmer"}, {"Decay", "Shimmer", "Tone"}, {"Decay", "Shimmer", "Tone"},
-    {"Swell", "Shimmer", "Tone"}, {"Swell", "Shimmer", "Tone"},
-    {"Cutoff", "Shape", "Chorus"}, {"Cutoff", "Glide", "Chorus"}, {"Cutoff", "Bloom", "Chorus"},
-    {"Density", "Drift", "Width"}, {"Grain", "Pitch", "Smear"}};
+static const char *KNOB_NAMES[NSOUNDS][3] = {   /* every sound: a name for each knob (the skin's labels match) */
+    {"Knob 1", "Knob 2", "Knob 3"},
+    {"Vowel", "Spread", "Attack"},
+    {"Morph", "Formant", "Attack"},
+    {"Vibrato", "Breath", "Tone"},
+    {"Vibrato", "Breath", "Tone"},
+    {"Vibrato", "Breath", "Tone"},
+    {"Vibrato", "Breath", "Tone"},
+    {"Vibrato", "Breath", "Tone"},
+    {"Vibrato", "Breath", "Tone"},
+    {"Vibrato", "Breath", "Tone"},
+    {"Vibrato", "Breath", "Tone"},
+    {"Ensemble", "Swell", "Tone"},
+    {"Ensemble", "Swell", "Tone"},
+    {"Strike", "Decay", "Shimmer"},
+    {"Decay", "Shimmer", "Tone"},
+    {"Decay", "Shimmer", "Tone"},
+    {"Swell", "Shimmer", "Tone"},
+    {"Swell", "Shimmer", "Tone"},
+    {"Cutoff", "Shape", "Chorus"},
+    {"Cutoff", "Glide", "Chorus"},
+    {"Cutoff", "Bloom", "Chorus"},
+    {"Cutoff", "Swell", "Chorus"},
+    {"Density", "Drift", "Width"},
+    {"Grain", "Pitch", "Smear"},
+    {"Shape", "Breath", "Tone"},
+    {"Decay", "Shimmer", "Tone"},
+    {"Decay", "Shimmer", "Tone"},
+    {"Decay", "Shimmer", "Tone"},
+    {"Decay", "Shimmer", "Tone"},
+    {"Decay", "Shimmer", "Tone"},
+    {"Decay", "Shimmer", "Tone"},
+    {"Decay", "Shimmer", "Tone"},
+    {"Decay", "Shimmer", "Tone"},
+    {"Decay", "Shimmer", "Tone"},
+    {"Cutoff", "Shape", "Chorus"},
+    {"Cutoff", "Swell", "Chorus"},
+    {"Cutoff", "Breath", "Chorus"},
+    {"Swell", "Shimmer", "Tone"},
+    {"Ensemble", "Swell", "Tone"},
+    {"Decay", "Shimmer", "Tone"},
+    {"Decay", "Shimmer", "Tone"},
+    {"Vibrato", "Breath", "Tone"},
+    {"Decay", "Shimmer", "Tone"},
+    {"Decay", "Shimmer", "Tone"},
+    {"Decay", "Shimmer", "Tone"}};
 
 /* ---------- presets and the BROWSE page ---------- */
 static double wall_s(void) {
@@ -648,7 +699,6 @@ static void upper(char *b) { for (; *b; b++) if (*b >= 'a' && *b <= 'z') *b -= 3
 /* the browser's texts and lit rows */
 static int ui_text(oxz_t *s, int i, int on, char *b, int n) {
     int cur = cur_preset(s), len;
-    if (i == I_cat13 || i == I_cat14) { b[0] = 0; return 0; }   /* the empty cells: no text, not their value */
     if (i == I_p_name) len = snprintf(b, n, "%s", PRESET_NAME[cur]);
     else if (i == I_ds_name) len = snprintf(b, n, "%s", DSYNC_NAME[sync_ix(s->val[I_dl_sync], NDSYNC)]);
     else if (i == I_ms_name) len = snprintf(b, n, "%s", MSYNC_NAME[sync_ix(s->val[I_mo_sync], NMSYNC)]);
@@ -810,6 +860,8 @@ static void winds_sources(oxz_t *s, const bank_t *b, voice_t *v) {
         add_src(v, nearest(b, G_OB_VIB, v->note), v->note, sinf(rec_vib * (float)M_PI / 2), 0, 0);
     } else if (inst == 8) {                        /* harmonica: one sustained take per note (breath and velocity shape it) */
         add_src(v, nearest(b, G_HARM, v->note), v->note, 1.0f, 0, 0);
+    } else if (inst == 9) {                        /* shehnai: one sustained take per note, like the harmonica */
+        add_src(v, nearest(b, G_SHANAI, v->note), v->note, 1.0f, 0, 0);
     } else {
         static const int GP[8] = {0, 0, G_SAX_P, G_CL_P, 0, G_HORN_P, G_MTR_P, G_TBN_P};
         pair_sources(b, v, GP[inst], GP[inst] + 1, loud);
@@ -851,6 +903,11 @@ static void sampled_sources(oxz_t *s, const bank_t *b, voice_t *v) {
     case 10: pair_sources(b, v, G_MAR_P, G_MAR_F, loud); break;
     case 11: add_src(v, nearest(b, G_MBIRA, v->note), v->note, 1.0f, 0, 0); break;   /* struck: one take per note */
     case 12: add_src(v, nearest(b, G_DANT, v->note), v->note, 1.0f, 0, 0); break;
+    case 13: add_src(v, nearest(b, G_GTR, v->note), v->note, 1.0f, 0, 0); break;     /* 0.8.3: steel-string guitar */
+    case 14: add_src(v, nearest(b, G_SITAR, v->note), v->note, 1.0f, 0, 0); break;
+    case 15: pair_sources(b, v, G_BALA_P, G_BALA_F, loud); break;
+    case 16: add_src(v, nearest(b, G_FDRUM, v->note), v->note, 1.0f, 0, 0); break;   /* one hit, played across the keys */
+    case 17: add_src(v, nearest(b, G_GONG, v->note), v->note, 1.0f, 0, 0); break;
     default: pair_sources(b, v, G_MAR_P, G_MAR_F, loud); break;
     }
 }
