@@ -462,19 +462,16 @@ def strip(frames, size):
 
 
 def seg_html(on, w, h):
-    """A blank button plate; the renderer writes the option name on it (skin.css sets the font)."""
+    """A blank button plate, flat: a lit one is a soft accent tint with an accent hairline; an off one is a dark plate with a
+    muted hairline. No gloss, no glow (the renderer writes the option name on it; skin.css sets the font)."""
     if on:
-        bg = ("linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0) 50%%),"
-              "linear-gradient(180deg,%s,%s 55%%,%s)" % (TH["acc_hi"], TH["acc"], TH["acc_lo"]))
-        sh = "inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(0,0,0,.35),0 0 10px rgba(%s,.45)" % TH["glow"]
-        border = "#0e3c9e" if not TH["dir"] else TH["acc_lo"]
+        bg = "rgba(%s,.20)" % TH["glow"]
+        border = TH["acc"]
     else:
-        bg = ("repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 2px),"
-              "linear-gradient(180deg,#4a4e55 0%,#33363c 50%,#26292e 100%)")
-        sh = "inset 0 1px 0 rgba(255,255,255,.25),inset 0 -1px 0 rgba(0,0,0,.5),0 1px 0 rgba(255,255,255,.6)"
-        border = "#121418"
-    return ("<div style='width:%dpx;height:%dpx;box-sizing:border-box;border:1px solid %s;border-radius:4px;"
-            "background:%s;box-shadow:%s'></div>" % (w, h, border, bg, sh))
+        bg = "rgba(255,255,255,.035)"
+        border = "rgba(255,255,255,.16)"
+    return ("<div style='width:%dpx;height:%dpx;box-sizing:border-box;border:1px solid %s;border-radius:3px;"
+            "background:%s'></div>" % (w, h, border, bg))
 
 
 def labels_html(names):
