@@ -841,11 +841,20 @@ def render_art():
             pts = [(m, m), (w - m, m), (w / 2 + 3 * S, h / 2), (w / 2 + 3 * S, h - m), (w / 2 - 3 * S, h - 2 * S), (w / 2 - 3 * S, h / 2)]
             im = Image.new("RGBA", (w, h), (0, 0, 0, 0)); ImageDraw.Draw(im).polygon(pts, fill=col)
             im.resize((PG_W, PG_H), Image.LANCZOS).save(os.path.join(folder, name))
-        # Aluminum and Navy: the off tiles of the list have no box (their lit tiles keep the accent), like the newer themes
+        # Aluminum and Navy: the off tiles are solid, the colour of the panel behind the list (like Green's), so no light box
+        # shows. A transparent picture made the device fall back to its default light tile, so the colour is sampled instead.
+        import statistics
+        def _panel_rgb(folder):
+            im = Image.open(os.path.join(folder, "bg_browse.png")).convert("RGB")
+            def med(x0, y0, x1, y1):
+                px = [im.getpixel((x, y)) for x in range(x0, x1, 3) for y in range(y0, y1, 3)]
+                return tuple(int(statistics.median(p[i] for p in px)) for i in range(3))
+            return med(CAT_LIST[0], CAT_LIST[1], CAT_LIST[0] + 236, CAT_LIST[1] + 300)
         for folder in (ART, os.path.join(ART, "navy")):
             os.makedirs(folder, exist_ok=True)
-            Image.new("RGBA", (CAT_CW, CAT_TH), (0, 0, 0, 0)).save(os.path.join(folder, "cat_off.png"))
-            Image.new("RGBA", (row_col_w(), LIST_TH), (0, 0, 0, 0)).save(os.path.join(folder, "row_off.png"))
+            rgb = _panel_rgb(folder)
+            Image.new("RGBA", (CAT_CW, CAT_TH), rgb + (255,)).save(os.path.join(folder, "cat_off.png"))
+            Image.new("RGBA", (row_col_w(), LIST_TH), rgb + (255,)).save(os.path.join(folder, "row_off.png"))
         for th_ in THEMES:
             folder = os.path.join(ART, th_["dir"]) if th_["dir"] else ART
             os.makedirs(folder, exist_ok=True)
