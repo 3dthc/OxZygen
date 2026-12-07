@@ -1,3 +1,4 @@
+import math
 #!/usr/bin/env python3
 """Generate the OxZygen MPC skin: artwork (Chromium via Playwright, Pillow) and layout.conf.
 
@@ -184,7 +185,7 @@ CAT_BOX = (40, 182, 300, 682)          # the LCD panels (screen)
 ROW_BOX = (320, 182, 1240, 682)
 LIST_Y, LIST_TH, LIST_GAP = 228, 46, 8 # the first row's top, row height, gap (8 rows end at 228 + 8*46 + 7*8 = 652)
 CAT_LIST = (52, LIST_Y, 236)           # x, y, width: 1 column
-NCAT, CAT_COLS, NCAT_ROWS, CAT_TH, CAT_GAP = 12, 2, 6, 56, 10
+NCAT, CAT_COLS, NCAT_ROWS, CAT_TH, CAT_GAP = 13, 2, 7, 50, 10   # ALL + 11 categories + STARRED: two columns of 7
 CAT_CW = (236 - (CAT_COLS - 1) * CAT_GAP) // CAT_COLS   # a category tile: 2 columns of 6, so the names stay big  # ALL + 11 categories (NOIR, ASTRO, GEMS, KEYS in 0.7.6): two columns of 6 rows, ending at 228 + 6*56 + 5*10 = 614
 ROW_LIST = (332, LIST_Y, 896, 3)       # x, y, width, columns
 ROW_COL_GAP = LIST_GAP              # the list widget uses one gap both ways
@@ -644,6 +645,13 @@ def bg_browse():
                ("bottom" if d == "up" else "top", TH["txt"]))
         h.append("<div style='position:absolute;left:%dpx;top:%dpx;width:0;height:0;%s;"
                  "filter:drop-shadow(0 0 4px rgba(64,170,255,.8))'></div>" % (x + PG_W // 2 - 9, y + PG_H // 2 - 6, tri))
+    # the star, a five-point shape in the text colour, left of the page readout
+    sx, sy, sr = px - 184, CAT_BOX[1] - Y0 + 8 + PG_H // 2, 13
+    pts = " ".join("%.1f,%.1f" % (sx + (sr if k % 2 == 0 else sr * 0.45) * math.sin(k * math.pi / 5),
+                                  sy - (sr if k % 2 == 0 else sr * 0.45) * math.cos(k * math.pi / 5)) for k in range(10))
+    h.append("<svg style='position:absolute;left:%dpx;top:%dpx;width:%dpx;height:%dpx' viewBox='%d %d %d %d'>"
+             "<polygon points='%s' fill='%s'/></svg>" % (sx - sr - 2, sy - sr - 2, 2 * sr + 4, 2 * sr + 4,
+                                                       sx - sr - 2, sy - sr - 2, 2 * sr + 4, 2 * sr + 4, pts, TH["txt"]))
     # column rules between the preset columns
     x, y, w, cols = ROW_LIST
     cw = (w - (cols - 1) * ROW_COL_GAP) // cols
@@ -885,7 +893,7 @@ def write_layout():
         'knob cx=%d cy=%d r=%d label="BANK" key=br_cat strip=art/clear%d.png ns=0 vs=0 bw=%d%s'
         % (cx_ + cw_ // 2, (cy_ + NCAT_ROWS * CAT_TH + (NCAT_ROWS - 1) * CAT_GAP + CAT_BOX[3]) // 2, BR_R, BR_R, cw_, wh),
         'knob cx=%d cy=%d r=%d label="PRESET" key=br_preset strip=art/clear%d.png ns=0 vs=0 bw=%d%s'
-        % ((ROW_BOX[0] + 18 + HEAD_W + 16 + px - 8 - 150 - 16) // 2, hy, BR_R, BR_R, (px - 8 - 150 - 16) - (ROW_BOX[0] + 18 + HEAD_W + 16), wh),
+        % ((ROW_BOX[0] + 18 + HEAD_W + 16 + px - 216) // 2, hy, BR_R, BR_R, (px - 216) - (ROW_BOX[0] + 18 + HEAD_W + 16), wh),
         # and the do-nothing control that fills BROWSE's other Q-Link slots (over the heading's text, which takes no taps)
         'knob cx=%d cy=%d r=%d label="-" key=br_none strip=art/clear%d.png ns=0 vs=0 bw=%d%s'
         % (ROW_BOX[0] + 18 + 40, hy, BR_R, BR_R, 2 * BR_R + 10, wh),
@@ -907,6 +915,9 @@ def write_layout():
     for i, key in enumerate(("pg_prev", "pg_next")):
         pad = "art/pad_%dx%d.png" % (PG_W, PG_H)
         L.append('button cx=%d cy=%d w=%d h=%d label="" key=%s img=%s img_on=%s' % (px + i * PG_W + PG_W // 2, hy, PG_W, PG_H, key, pad, pad))
+    # the star: a tap toggles the loaded preset in or out of STARRED (the picture is drawn in the overlay below)
+    pad = "art/pad_%dx%d.png" % (PG_W, PG_H)
+    L.append('button cx=%d cy=%d w=%d h=%d label="" key=br_star img=%s img_on=%s' % (px - 184, hy, PG_W, PG_H, pad, pad))
     for key, bx in (("th_prev", tx0 + THEME_PAD // 2), ("th_next", tx1 - THEME_PAD // 2)):
         pad = "art/pad_%dx%d.png" % (THEME_PAD, ty1 - ty0)
         L.append('button cx=%d cy=%d w=%d h=%d label="" key=%s img=%s img_on=%s' % (bx, tcy, THEME_PAD, ty1 - ty0, key, pad, pad))
