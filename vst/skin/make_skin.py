@@ -188,7 +188,7 @@ CAT_BOX = (40, 182, 300, 682)          # the LCD panels (screen)
 ROW_BOX = (320, 182, 1240, 682)
 LIST_Y, LIST_TH, LIST_GAP = 228, 46, 8 # the first row's top, row height, gap (8 rows end at 228 + 8*46 + 7*8 = 652)
 CAT_LIST = (52, 201, 236)                # the category grid, centred in its panel below the CATEGORY caption (0.8.4)           # x, y, width: 1 column
-NCAT, CAT_COLS, NCAT_ROWS, CAT_TH, CAT_GAP = 13, 2, 7, 42, 8   # ALL + 11 categories + STARRED: two columns of 7, ending inside the panel
+NCAT, CAT_COLS, NCAT_ROWS, CAT_TH, CAT_GAP = 12, 2, 7, 42, 8   # ALL + 11 categories: two columns of 7 (the last two cells are empty, room for banks later)
 CAT_CW = (236 - (CAT_COLS - 1) * CAT_GAP) // CAT_COLS   # a category tile: 2 columns of 6, so the names stay big  # ALL + 11 categories (NOIR, ASTRO, GEMS, KEYS in 0.7.6): two columns of 6 rows, ending at 228 + 6*56 + 5*10 = 614
 ROW_LIST = (332, LIST_Y, 896, 3)       # x, y, width, columns
 ROW_COL_GAP = LIST_GAP              # the list widget uses one gap both ways
@@ -822,11 +822,18 @@ def render_art():
                     cy - (R if k % 2 == 0 else R * 0.45) * math.cos(k * math.pi / 5)) for k in range(10)]
             im = Image.new("RGBA", (w, h), (0, 0, 0, 0)); ImageDraw.Draw(im).polygon(pts, fill=col)
             im.resize((PG_W, PG_H), Image.LANCZOS).save(os.path.join(folder, name))
+        def _funnel(col, name, folder):   # the filter icon: a funnel
+            S = 4; w, h = PG_W * S, PG_H * S; m = 4 * S
+            pts = [(m, m), (w - m, m), (w / 2 + 3 * S, h / 2), (w / 2 + 3 * S, h - m), (w / 2 - 3 * S, h - 2 * S), (w / 2 - 3 * S, h / 2)]
+            im = Image.new("RGBA", (w, h), (0, 0, 0, 0)); ImageDraw.Draw(im).polygon(pts, fill=col)
+            im.resize((PG_W, PG_H), Image.LANCZOS).save(os.path.join(folder, name))
         for th_ in THEMES:
             folder = os.path.join(ART, th_["dir"]) if th_["dir"] else ART
             os.makedirs(folder, exist_ok=True)
             _star(_hex_rgb(th_["txt"]), "star_off.png", folder)
             _star(_hex_rgb(th_["acc"]), "star_on.png", folder)
+            _funnel(_hex_rgb(th_["txt"]), "filter_off.png", folder)
+            _funnel(_hex_rgb(th_["acc"]), "filter_on.png", folder)
         b.close()
     os.remove(tmp)
 
@@ -910,6 +917,9 @@ def write_layout():
         # the star: a tap toggles the loaded preset in or out of STARRED; lit when it is starred
         'button cx=%d cy=%d w=%d h=%d label="" key=br_star img=%s img_on=%s%s'
         % (STAR_X, hy, PG_W, PG_H, art("star_off.png", th), art("star_on.png", th), wh),
+        # the filter, beside the star: lit when on, and the list shows only the starred presets
+        'button cx=%d cy=%d w=%d h=%d label="" key=br_filter img=%s img_on=%s%s'
+        % (STAR_X + 60, hy, PG_W, PG_H, art("filter_off.png", th), art("filter_on.png", th), wh),
         'readout cx=%d cy=%d w=150 h=%d label="" key=b_page box=0 tsize=24 tcolor=%s tweight=bold talign=right%s'
         % (px - 8 - 75, hy, PG_H, th["txt_dim"].lstrip("#"), wh),
         'readout cx=%d cy=%d w=%d h=%d label="" key=th_name box=0 tsize=24 tcolor=%s tweight=bold%s'

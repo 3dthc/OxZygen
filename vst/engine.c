@@ -345,16 +345,15 @@ static int I_dl_sync, I_mo_sync, I_ds_prev, I_ds_next, I_ds_name, I_ms_prev, I_m
 static int I_theme, I_th_prev, I_th_next, I_th_name, I_look[2], I_lbl[2];
 #define NTHEME 9
 static const char *THEME_NAME[NTHEME] = {"ALUMINUM", "GREEN", "NAVY", "GRAPHITE", "NEBULA", "GOLD", "VIOLET", "CRIMSON", "AMBER"};
-#define NBCAT 12                        /* the browser's categories, after ALL: 11 preset categories and STARRED (view 12) */
-#define FAV_VIEW 12                     /* the starred list: the presets whose star is on (bits in fav_0..fav_11, 19 per param) */
+#define NBCAT 11                        /* the browser's categories, after ALL: the 11 preset categories */
 #define FAV_BITS 19
 #define NFAV 12
 static int I_br_cat, I_br_preset, I_br_none;   /* BROWSE Q-Links: a category, a preset, one click per step */
-static int I_br_star, I_fav[NFAV], I_cat14;   /* cat_14: the empty 14th cell of the category grid */
+static int I_br_star, I_br_filter, I_fav[NFAV], I_cat13, I_cat14;   /* cat_13 and cat_14: the empty cells of the category grid */
 static int I_preset, I_p_name, I_p_prev, I_p_next, I_b_head, I_b_page, I_pg_prev, I_pg_next, I_cat1, I_row1, I_cpick1, I_rpick1, I_catk[NBCAT + 1], I_cpk[NBCAT + 1];
 static int PRESET_IDX[NPRESET_KEYS];   /* PRESET_KEYS as parameter indices */
 #define ROWS 24                        /* presets on one page of the list: 3 columns of 8 */
-static const char *BCAT_NAME[NBCAT + 1] = {"ALL", "VOICES", "WINDS", "BRASS", "STRINGS", "BELLS", "SYNTH", "AIR", "NOIR", "ASTRO", "GEMS", "KEYS", "Favorites"};
+static const char *BCAT_NAME[NBCAT + 1] = {"ALL", "VOICES", "WINDS", "BRASS", "STRINGS", "BELLS", "SYNTH", "AIR", "NOIR", "ASTRO", "GEMS", "KEYS"};
 static int g_idx_done;
 static void init_idx(void) {
     if (g_idx_done) return;
@@ -370,7 +369,7 @@ static void init_idx(void) {
 #undef X
     for (int c = 0; c <= NBCAT; c++) { char k[16]; snprintf(k, sizeof k, "cat_%d", c + 1); I_catk[c] = idx_of(k);
         snprintf(k, sizeof k, "cpick_%d", c + 1); I_cpk[c] = idx_of(k); }
-    I_cat14 = idx_of("cat_14"); I_br_star = idx_of("br_star"); for (int k = 0; k < NFAV; k++) { char fk[12]; snprintf(fk, sizeof fk, "fav_%d", k); I_fav[k] = idx_of(fk); }
+    I_cat13 = idx_of("cat_13"); I_cat14 = idx_of("cat_14"); I_br_star = idx_of("br_star"); I_br_filter = idx_of("br_filter"); for (int k = 0; k < NFAV; k++) { char fk[12]; snprintf(fk, sizeof fk, "fav_%d", k); I_fav[k] = idx_of(fk); }
     I_cat1 = I_catk[0]; I_row1 = idx_of("row_1"); I_cpick1 = idx_of("cpick_1"); I_rpick1 = idx_of("rpick_1");
     for (int k = 0; k < NPRESET_KEYS; k++) PRESET_IDX[k] = idx_of(PRESET_KEYS[k]);
     static const char *CATKEY[NCATS] = {"", "voices", "winds", "brass", "strings", "bells", "synth", "air", "keys", "mallets", "pads"};
@@ -496,7 +495,7 @@ static int is_ui(int i) {   /* the browser's own controls and texts: never part 
     return i == I_th_prev || i == I_th_next || i == I_th_name || i == I_ds_prev || i == I_ds_next || i == I_ds_name ||
            i == I_ms_prev || i == I_ms_next || i == I_ms_name || i == I_look[0] || i == I_look[1] || i == I_lbl[0] ||
            i == I_lbl[1] || i == I_p_name || i == I_p_prev || i == I_p_next || i == I_b_head || i == I_b_page || i == I_pg_prev ||
-           i == I_pg_next || i == I_br_cat || i == I_br_preset || i == I_br_none || i == I_br_star || i == I_cat14 || cat_row(i) >= 0 || (i >= I_row1 && i < I_row1 + ROWS) || is_pad(i);
+           i == I_pg_next || i == I_br_cat || i == I_br_preset || i == I_br_none || i == I_br_star || i == I_br_filter || i == I_cat13 || i == I_cat14 || cat_row(i) >= 0 || (i >= I_row1 && i < I_row1 + ROWS) || is_pad(i);
 }
 static int cur_preset(const oxz_t *s) {
     int p = (int)(s->val[I_preset] + 0.5f);
@@ -515,11 +514,11 @@ static void set_starred(oxz_t *s, int p, int on) {
     v = on ? (v | (1 << b)) : (v & ~(1 << b));
     s->val[I_fav[w]] = (float)v;
 }
-/* the presets the list holds, in order: every one (ALL), the starred ones (STARRED), or one category's */
+/* the presets the list holds, in order: every one (ALL) or one category's; with the filter on, only the starred ones */
 static int members(const oxz_t *s, int *out) {
     int n = 0;
     for (int i = 0; i < NPRESET; i++)
-        if (s->view == 0 || (s->view == FAV_VIEW ? starred(s, i) : PRESET_CAT[i] + 1 == s->view)) out[n++] = i;
+        if ((s->view == 0 || PRESET_CAT[i] + 1 == s->view) && (!s->val[I_br_filter] || starred(s, i))) out[n++] = i;   /* the filter keeps the starred ones, where they are */
     return n;
 }
 static int pages(int n) { return n > 0 ? (n + ROWS - 1) / ROWS : 1; }
@@ -528,7 +527,7 @@ static void sync_browse(oxz_t *s);
 static void follow(oxz_t *s) {
     int cur = cur_preset(s);
     if (s->view < 0) s->view = PRESET_CAT[cur] + 1;                       /* just opened or restored: its category */
-    if (s->view != 0 && s->view != FAV_VIEW && PRESET_CAT[cur] + 1 != s->view) s->view = PRESET_CAT[cur] + 1;   /* Init (no category): ALL */
+    if (s->view != 0 && PRESET_CAT[cur] + 1 != s->view) s->view = PRESET_CAT[cur] + 1;   /* Init (no category): ALL */
     s->val[I_br_star] = (float)starred(s, cur);   /* the star shows whether the loaded preset is starred */
     int m[NPRESET], n = members(s, m);
     s->page = 0;
@@ -647,7 +646,7 @@ static void upper(char *b) { for (; *b; b++) if (*b >= 'a' && *b <= 'z') *b -= 3
 /* the browser's texts and lit rows */
 static int ui_text(oxz_t *s, int i, int on, char *b, int n) {
     int cur = cur_preset(s), len;
-    if (i == I_cat14) { b[0] = 0; return 0; }   /* the empty cell: no text, not its value */
+    if (i == I_cat13 || i == I_cat14) { b[0] = 0; return 0; }   /* the empty cells: no text, not their value */
     if (i == I_p_name) len = snprintf(b, n, "%s", PRESET_NAME[cur]);
     else if (i == I_ds_name) len = snprintf(b, n, "%s", DSYNC_NAME[sync_ix(s->val[I_dl_sync], NDSYNC)]);
     else if (i == I_ms_name) len = snprintf(b, n, "%s", MSYNC_NAME[sync_ix(s->val[I_mo_sync], NMSYNC)]);
@@ -1035,6 +1034,12 @@ static void set_param(void *inst, const char *key, const char *val) {
     if (is_pad(i)) { pad(s, i, x); return; }
     if (i == I_br_cat || i == I_br_preset) { browse_set(s, i, x); return; }
     if (i == I_br_none) { s->val[i] = 0; return; }
+    if (i == I_br_filter) {                  /* the filter: a press shows the starred presets only, or all of them again */
+        if (x < 0.5f) return;
+        s->val[I_br_filter] = s->val[I_br_filter] > 0.5f ? 0.0f : 1.0f;
+        follow(s); s->rev++;
+        return;
+    }
     if (i == I_br_star) {                    /* the star: a press toggles the loaded preset in or out of STARRED */
         if (x < 0.5f) return;
         int cp = cur_preset(s);
