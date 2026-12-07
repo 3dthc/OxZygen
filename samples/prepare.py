@@ -41,16 +41,18 @@ SRC2 = sys.argv[3] if len(sys.argv) > 3 else os.path.join(HERE, "sources")
 SR = 44100
 MAX_LEN = {"harmonica": 4.0, "flute": 3.2, "ocarina": 3.2, "sax": 3.2, "choir": 3.0,   # seconds kept up to the loop end
            "horn": 3.0, "mtrumpet": 3.0, "trombone": 3.0, "clarinet": 3.0, "oboe": 3.0,
-           "strings": 3.4, "trem": 3.0, "bowedvibes": 4.0, "glass": 4.0}
+           "strings": 3.4, "trem": 3.0, "bowedvibes": 4.0, "glass": 4.0, "shanai": 3.0}
 ONESHOT = {"mbira": 4.0, "dantranh": 4.0, "tubular": 6.0, "vibes": 4.5,                             # struck: seconds kept, no loop
-           "glock": 3.0, "chimes": 4.0, "kalimba": 3.0, "marimba": 2.5, "harp": 4.5, "epiano": 3.5, "piano": 4.5}
-NEW_076 = {"glock", "chimes", "kalimba", "marimba", "harp", "epiano", "piano"}   # added in 0.7.6 (keys and mallets)
+           "glock": 3.0, "chimes": 4.0, "kalimba": 3.0, "marimba": 2.5, "harp": 4.5, "epiano": 3.5, "piano": 4.5,
+           "guitar": 5.0, "sitar": 5.0, "balafon": 2.5, "framedrum": 3.0, "gong": 8.0}
+NEW_076 = {"glock", "chimes", "kalimba", "marimba", "harp", "epiano", "piano", "guitar", "sitar", "balafon", "framedrum", "gong"}   # added in 0.7.6 (keys and mallets)
 THIN = {"piano": 2, "chimes": 2}   # keep every nth note (the source is sampled closer than the plugin needs)
 TARGET_RMS = {"harmonica": 0.16, "mbira": 0.15, "dantranh": 0.15, "flute": 0.16, "ocarina": 0.14, "sax": 0.16, "choir": 0.15,
               "horn": 0.16, "mtrumpet": 0.15, "trombone": 0.16, "clarinet": 0.16, "oboe": 0.15,
               "strings": 0.15, "trem": 0.15, "bowedvibes": 0.14, "glass": 0.13, "tubular": 0.14, "vibes": 0.15,
-              "glock": 0.15, "chimes": 0.15, "kalimba": 0.15, "marimba": 0.15, "harp": 0.15, "epiano": 0.15, "piano": 0.15}
-NO_DETECT = {"tubular"}       # inharmonic: the heard pitch is not the fundamental, so trust the file names
+              "glock": 0.15, "chimes": 0.15, "kalimba": 0.15, "marimba": 0.15, "harp": 0.15, "epiano": 0.15, "piano": 0.15,
+              "guitar": 0.15, "sitar": 0.15, "shanai": 0.15, "balafon": 0.15, "framedrum": 0.15, "gong": 0.15}
+NO_DETECT = {"tubular", "framedrum", "gong"}       # inharmonic: the heard pitch is not the fundamental, so trust the file names
 FORCED_OFFSET = {"tubular": 12}   # ...but VCSL names every instrument an octave low (vibes, bowed vibes and glasses measure +12)
 
 # the newer instruments, read from the sources: (inst, var, folder under SRC2, regex with the note as group 1)
@@ -92,6 +94,16 @@ EXTRA = [
     ("harmonica", "std", "vcsl/Aerophones/Free Aerophones/Harmonica-Hohner-Super64/Sustains/Normal", r"_Normal ?_([A-G]#?\d)\.wav"),
     ("mbira", "std", "vcsl/Idiophones/Plucked Idiophones/Mbira Mavembe (Gandanga), Zimbabwe, Low G", r"MainSpirit_([A-G]#?\d)_k\d+_vl2_rr1"),
     ("dantranh", "std", "vcsl/Chordophones/Zithers/Dan Tranh/Normal", r"^([A-Ga-g]#?\d)_mf_1\.wav"),
+    # 0.8.3 Guitars and World (all CC0): steel-string guitar (Martin HD28, Jeff Learman, Discord SFZ GM bank); sitar and
+    # shehnai (Dr. Narayan Bhagawan Raikar, Discord SFZ GM bank; note-numbered files staged under note names from their
+    # SFZ maps); balafon, frame drum and gong (VCSL). The frame drum and gong are one take each, played across the keys.
+    ("guitar", "std", "gm_steel", r"MartinGM2_\d+_+([A-G]b?\d)_1"),
+    ("sitar", "std", "named/sitar", r"sitar_([A-G]#?\d)\."),
+    ("shanai", "std", "named/shanai", r"shanai_([A-G]#?\d)\."),
+    ("balafon", "p", "vcsl/Idiophones/Struck Idiophones/Balafon/Soft Mallet", r"EthnicXylo_softM_([A-G]#?\d)_vl1_rr1_Mid"),
+    ("balafon", "f", "vcsl/Idiophones/Struck Idiophones/Balafon/Soft Mallet", r"EthnicXylo_softM_([A-G]#?\d)_vl3_rr1_Mid"),
+    ("framedrum", "std", "named/framedrum", r"framedrum_([A-G]#?\d)\."),
+    ("gong", "std", "named/gong", r"gong_([A-G]#?\d)\."),
 ]
 NOTE = {"c": 0, "d": 2, "e": 4, "f": 5, "g": 7, "a": 9, "b": 11}
 
@@ -133,7 +145,7 @@ def zones():
     for inst, var, folder, rx in EXTRA:
         if ONLY and inst not in ONLY:
             continue
-        for p in sorted(glob.glob(os.path.join(SRC2, folder, "*.wav"))):
+        for p in sorted(glob.glob(os.path.join(SRC2, folder, "*.wav")) + glob.glob(os.path.join(SRC2, folder, "*.flac"))):
             m = re.search(rx, os.path.basename(p))
             if not m:
                 continue

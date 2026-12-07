@@ -8,7 +8,8 @@ OxZygen only ships sounds that may be redistributed and used commercially. Every
 | Source | Author | License | Used for |
 |---|---|---|---|
 | [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE) | Versilian Studios / Sam Gossner | CC0 1.0 (LICENSE in repo) | Flute (sustain, vibrato); French horn, muted trumpet, tenor trombone, clarinet, oboe; violin, viola and cello sections (sustain and tremolo) |
-| [Versilian Community Sample Library (VCSL)](https://github.com/sgossner/VCSL) (fetched from the mirror [trbngr/VCSL](https://github.com/trbngr/VCSL)) | Versilian Studios LLC | CC0 1.0 (README) | Ocarina (typical and small); tubular bells, vibraphone, bowed vibraphone, wine glasses; grand piano (Steinway B), FM electric piano (TX81Z), concert harp, glockenspiel, hand chimes, kalimba, marimba |
+| [Versilian Community Sample Library (VCSL)](https://github.com/sgossner/VCSL) (fetched from the mirror [trbngr/VCSL](https://github.com/trbngr/VCSL)) | Versilian Studios LLC | CC0 1.0 (README) | Ocarina (typical and small); tubular bells, vibraphone, bowed vibraphone, wine glasses; grand piano (Steinway B), FM electric piano (TX81Z), concert harp, glockenspiel, hand chimes, kalimba, marimba; chromatic harmonica (Super 64), mbira, dan tranh; balafon, frame drum, gong |
+| [Discord SFZ GM Bank](https://github.com/sfzinstruments/Discord-SFZ-GM-Bank) | Jeff Learman (steel guitar); Dr. Narayan Bhagawan Raikar (sitar, shehnai) | CC0 (stated in each instrument's SFZ file or readme) | Steel-string acoustic guitar (Martin HD28); sitar; shehnai |
 | [Karoryfer Weresax](https://github.com/sfzinstruments/karoryfer.weresax) | Karoryfer Samples | CC0 1.0 (LICENSE in repo) | Alto saxophone |
 | [SpectMorph instruments](https://github.com/swesterfeld/spectmorph-instruments) (vowel recordings only) | Stefan Westerfeld and contributors | CC0 for the claudia, mirko and sven vowel sets | Choir vowels (ah, ih, oh) |
 
@@ -27,3 +28,5 @@ Synthesized formant, bell, synth (Pad, Lead, Brass) and texture layers are gener
 - Other SpectMorph instruments: separate license; only the CC0 vowel sets above are used.
 - Royalty-free loop and sample packs (Splice, Looperman and similar): cleared for music production, not for redistribution inside a plugin.
 - Sonixinema Brute Flute, FluidR3 GM pan flute: redistribution terms not confirmed.
+- Meta Sound Collection: licensed for use in content posted on Meta's platforms, not for redistribution inside a plugin.
+- Nylon-string guitar: no CC0 source verified yet (the Discord SFZ GM Bank's nylon slot is an empty placeholder).
