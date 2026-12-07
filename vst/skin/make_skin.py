@@ -1,4 +1,5 @@
 import math
+import re
 #!/usr/bin/env python3
 """Generate the OxZygen MPC skin: artwork (Chromium via Playwright, Pillow) and layout.conf.
 
@@ -186,13 +187,15 @@ STRIP_PAD = 64                         # the arrow pads' width
 # BROWSE page: categories on the left, that category's presets on the right (3 columns of 8), one LCD each
 CAT_BOX = (40, 182, 300, 682)          # the LCD panels (screen)
 ROW_BOX = (320, 182, 1240, 682)
-LIST_Y, LIST_TH, LIST_GAP = 242, 46, 8 # the first row's top (clear of the star and filter, which end at 226), row height, gap (8 rows end at 242 + 8*46 + 7*8 = 666)
+LIST_Y, LIST_TH, LIST_GAP = 228, 46, 8 # the first row's top, row height, gap (8 rows end at 228 + 8*46 + 7*8 = 652)
 CAT_LIST = (52, 201, 236)                # the category grid, centred in its panel below the CATEGORY caption (0.8.4)           # x, y, width: 1 column
 NCAT, CAT_COLS, NCAT_ROWS, CAT_TH, CAT_GAP = 12, 2, 7, 42, 8   # ALL + 11 categories: two columns of 7 (the last two cells are empty, room for banks later)
 CAT_CW = (236 - (CAT_COLS - 1) * CAT_GAP) // CAT_COLS   # a category tile: 2 columns of 6, so the names stay big  # ALL + 11 categories (NOIR, ASTRO, GEMS, KEYS in 0.7.6): two columns of 6 rows, ending at 228 + 6*56 + 5*10 = 614
 ROW_LIST = (332, LIST_Y, 896, 3)       # x, y, width, columns
 ROW_COL_GAP = LIST_GAP              # the list widget uses one gap both ways
-STAR_X = 715                          # the star: centred above the middle preset column (BLOOM BRASS)
+HEAD_Y = 132                          # the top bar's centre line (BROWSE, THEME)
+HEAD_DIV = 172                        # the divider after BROWSE; the star and filter follow it
+STAR_X = HEAD_DIV + 16 + 30           # the star (BROWSE | star filter), 60 px wide; the filter 66 px to its right
 BTN_W, BTN_H = 60, 42                 # the star and filter buttons: rounded boxes
 PG_W, PG_H = 52, 30                    # page up / down pads, top right of the presets panel
 BR_R = 14                              # BROWSE's two small knobs (BANK under the categories, PRESET in the list header)
@@ -534,6 +537,7 @@ body { width: 1280px; height: 628px; overflow: hidden; position: relative;
   text-shadow: 0 1px 0 rgba(255,255,255,.6); }
 .heading::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(0,0,0,.25), transparent);
   box-shadow: 0 1px 0 rgba(255,255,255,.5); }
+.heading.nl::after { display: none !important; }   /* BROWSE: a divider and the star and filter follow it, not a rule */
 /* a recessed aluminum plate for each section, with four screws */
 .well { position: absolute; border-radius: 8px;
   background: repeating-linear-gradient(0deg, rgba(255,255,255,.09) 0 1px, rgba(0,0,0,.03) 1px 2px, transparent 2px 3px),
@@ -638,9 +642,11 @@ def wordmark():
 
 
 def bg_browse():
-    h = ["<div class='grain'></div>", wordmark()]
-    for text, x0, x1, y in (("BROWSE", 46, 420, 132), ("THEME", 860, 990, 132)):
-        h.append("<div class='heading' style='left:%dpx;top:%dpx;width:%dpx'>%s</div>" % (x0, y - Y0 - 12, x1 - x0, text))
+    h = ["<div class='grain'></div>"]   # no wordmark here: the top bar reads BROWSE | star filter
+    h.append("<div class='heading nl' style='left:46px;top:%dpx;width:%dpx'>BROWSE</div>"
+             % (HEAD_Y - Y0 - 12, HEAD_DIV - 12 - 46))
+    h.append("<div class='rule' style='position:absolute;left:%dpx;top:%dpx;width:2px;height:30px'></div>" % (HEAD_DIV, HEAD_Y - Y0 - 15))
+    h.append("<div class='heading' style='left:860px;top:%dpx;width:130px'>THEME</div>" % (HEAD_Y - Y0 - 12))
     # the theme picker: a small LCD with ◀ ▶ (MPC writes the theme's name)
     x0, y0, x1, y1 = THEME_BOX
     cy = (y0 + y1) // 2 - Y0
@@ -826,10 +832,13 @@ def render_art():
             Image.new("RGBA", (w, h), (0, 0, 0, 0)).save(os.path.join(ART, "pad_%dx%d.png" % (w, h)))
         # the BROWSE star: off in the text colour, lit in the accent (the star button's two pictures)
         from PIL import ImageDraw
-        def _box(folder, name, icon, lit, edge):
-            """A BROWSE button: a slim rounded pill with a hairline edge and a soft tint; lit = accent edge, accent tint and icon."""
+        def _box(folder, name, icon, lit, edge, plate=False):
+            """A BROWSE button: a slim rounded pill with a hairline edge and a soft tint; lit = accent edge, accent tint and icon.
+            plate: a dark LCD plate under it (Aluminum's light top bar, like its theme picker)."""
             S = 4; w, h = BTN_W * S, BTN_H * S
             im = Image.new("RGBA", (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+            if plate:
+                d.rounded_rectangle((S, S, w - S, h - S), radius=9 * S, fill=(12, 22, 38, 255))
             rgb = edge[:3]
             fill = (rgb[0], rgb[1], rgb[2], 46) if lit else (rgb[0], rgb[1], rgb[2], 14)
             line = (rgb[0], rgb[1], rgb[2], 255 if lit else 120)
@@ -867,9 +876,12 @@ def render_art():
         for th_ in THEMES:
             folder = os.path.join(ART, th_["dir"]) if th_["dir"] else ART
             os.makedirs(folder, exist_ok=True)
-            _box(folder, "star_off.png", _star_icon, None, _hex_rgb(th_["txt"]))
+            # on the top bar, not the LCD: off in the theme's heading colour (BROWSE, THEME), lit in its accent
+            m = re.search(r"\.heading, \.synccap \{ color: (#[0-9a-fA-F]{6})", th_["css"])
+            head = _hex_rgb(m.group(1) if m else DIM)
+            _box(folder, "star_off.png", _star_icon, None, head)
             _box(folder, "star_on.png", _star_icon, True, _hex_rgb(th_["acc"]))
-            _box(folder, "filter_off.png", _funnel_icon, None, _hex_rgb(th_["txt"]))
+            _box(folder, "filter_off.png", _funnel_icon, None, head)
             _box(folder, "filter_on.png", _funnel_icon, True, _hex_rgb(th_["acc"]))
         b.close()
     os.remove(tmp)
@@ -947,16 +959,16 @@ def write_layout():
         'knob cx=%d cy=%d r=%d label="BANK" key=br_cat strip=art/clear%d.png ns=0 vs=0 bw=%d%s'
         % (cx_ + cw_ // 2, (cy_ + NCAT_ROWS * CAT_TH + (NCAT_ROWS - 1) * CAT_GAP + CAT_BOX[3]) // 2, BR_R, BR_R, cw_, wh),
         'knob cx=%d cy=%d r=%d label="PRESET" key=br_preset strip=art/clear%d.png ns=0 vs=0 bw=%d%s'
-        % ((ROW_BOX[0] + 18 + HEAD_W + 16 + STAR_X - 36) // 2, hy, BR_R, BR_R, (STAR_X - 36) - (ROW_BOX[0] + 18 + HEAD_W + 16), wh),
+        % ((ROW_BOX[0] + 18 + HEAD_W + 16 + px - 166) // 2, hy, BR_R, BR_R, (px - 166) - (ROW_BOX[0] + 18 + HEAD_W + 16), wh),
         # and the do-nothing control that fills BROWSE's other Q-Link slots (over the heading's text, which takes no taps)
         'knob cx=%d cy=%d r=%d label="-" key=br_none strip=art/clear%d.png ns=0 vs=0 bw=%d%s'
         % (ROW_BOX[0] + 18 + 40, hy, BR_R, BR_R, 2 * BR_R + 10, wh),
         # the star: a tap toggles the loaded preset in or out of STARRED; lit when it is starred
         'button cx=%d cy=%d w=%d h=%d label="" key=br_star img=%s img_on=%s%s'
-        % (STAR_X, hy, BTN_W, BTN_H, art("star_off.png", th), art("star_on.png", th), wh),
+        % (STAR_X, HEAD_Y, BTN_W, BTN_H, art("star_off.png", th), art("star_on.png", th), wh),
         # the filter, beside the star: lit when on, and the list shows only the starred presets
         'button cx=%d cy=%d w=%d h=%d label="" key=br_filter img=%s img_on=%s%s'
-        % (STAR_X + 66, hy, BTN_W, BTN_H, art("filter_off.png", th), art("filter_on.png", th), wh),
+        % (STAR_X + 66, HEAD_Y, BTN_W, BTN_H, art("filter_off.png", th), art("filter_on.png", th), wh),
         'readout cx=%d cy=%d w=150 h=%d label="" key=b_page box=0 tsize=24 tcolor=%s tweight=bold talign=right%s'
         % (px - 8 - 75, hy, PG_H, th["txt_dim"].lstrip("#"), wh),
         'readout cx=%d cy=%d w=%d h=%d label="" key=th_name box=0 tsize=24 tcolor=%s tweight=bold%s'
