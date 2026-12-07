@@ -185,7 +185,7 @@ CAT_BOX = (40, 182, 300, 682)          # the LCD panels (screen)
 ROW_BOX = (320, 182, 1240, 682)
 LIST_Y, LIST_TH, LIST_GAP = 228, 46, 8 # the first row's top, row height, gap (8 rows end at 228 + 8*46 + 7*8 = 652)
 CAT_LIST = (52, LIST_Y, 236)           # x, y, width: 1 column
-NCAT, CAT_COLS, NCAT_ROWS, CAT_TH, CAT_GAP = 13, 2, 7, 50, 10   # ALL + 11 categories + STARRED: two columns of 7
+NCAT, CAT_COLS, NCAT_ROWS, CAT_TH, CAT_GAP = 13, 2, 7, 42, 8   # ALL + 11 categories + STARRED: two columns of 7, ending inside the panel
 CAT_CW = (236 - (CAT_COLS - 1) * CAT_GAP) // CAT_COLS   # a category tile: 2 columns of 6, so the names stay big  # ALL + 11 categories (NOIR, ASTRO, GEMS, KEYS in 0.7.6): two columns of 6 rows, ending at 228 + 6*56 + 5*10 = 614
 ROW_LIST = (332, LIST_Y, 896, 3)       # x, y, width, columns
 ROW_COL_GAP = LIST_GAP              # the list widget uses one gap both ways
@@ -647,11 +647,11 @@ def bg_browse():
                  "filter:drop-shadow(0 0 4px rgba(64,170,255,.8))'></div>" % (x + PG_W // 2 - 9, y + PG_H // 2 - 6, tri))
     # the star, a five-point shape in the text colour, left of the page readout
     sx, sy, sr = px - 184, CAT_BOX[1] - Y0 + 8 + PG_H // 2, 13
-    pts = " ".join("%.1f,%.1f" % (sx + (sr if k % 2 == 0 else sr * 0.45) * math.sin(k * math.pi / 5),
-                                  sy - (sr if k % 2 == 0 else sr * 0.45) * math.cos(k * math.pi / 5)) for k in range(10))
-    h.append("<svg style='position:absolute;left:%dpx;top:%dpx;width:%dpx;height:%dpx' viewBox='%d %d %d %d'>"
-             "<polygon points='%s' fill='%s'/></svg>" % (sx - sr - 2, sy - sr - 2, 2 * sr + 4, 2 * sr + 4,
-                                                       sx - sr - 2, sy - sr - 2, 2 * sr + 4, 2 * sr + 4, pts, TH["txt"]))
+    ox, oy = sx - sr - 2, sy - sr - 2   # the star's own box: its points are relative to it
+    pts = " ".join("%.1f,%.1f" % (sr + 2 + (sr if k % 2 == 0 else sr * 0.45) * math.sin(k * math.pi / 5),
+                                  sr + 2 - (sr if k % 2 == 0 else sr * 0.45) * math.cos(k * math.pi / 5)) for k in range(10))
+    h.append("<svg style='position:absolute;left:%dpx;top:%dpx;width:%dpx;height:%dpx' viewBox='0 0 %d %d'>"
+             "<polygon points='%s' fill='%s'/></svg>" % (ox, oy, 2 * sr + 4, 2 * sr + 4, 2 * sr + 4, 2 * sr + 4, pts, TH["txt"]))
     # column rules between the preset columns
     x, y, w, cols = ROW_LIST
     cw = (w - (cols - 1) * ROW_COL_GAP) // cols
