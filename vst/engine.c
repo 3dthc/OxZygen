@@ -324,6 +324,7 @@ typedef struct {
     /* presets and the BROWSE page */
     int view;                 /* the category listed: 0 = ALL, 1..NBCAT = PRESET_CAT + 1 */
     int page;                 /* the page of that list shown */
+    int pre_view, pre_page;   /* where the list was when the filter went on: the filter's off returns there */
     double tap_t[NPARAMS];    /* when each pad was last tapped (MPC echoes a tap; one within TAP_S is that echo) */
     double quiet_until;       /* after opening or a restore: pads ignore the values a project puts back */
     double bpm, ppq, mph;          /* the host's tempo and song position (song_pos), the synced Motion phase (cycles) */
@@ -1034,17 +1035,28 @@ static void set_param(void *inst, const char *key, const char *val) {
     if (is_pad(i)) { pad(s, i, x); return; }
     if (i == I_br_cat || i == I_br_preset) { browse_set(s, i, x); return; }
     if (i == I_br_none) { s->val[i] = 0; return; }
-    if (i == I_br_filter) {                  /* the filter: a press shows the starred presets only, or all of them again */
-        if (x < 0.5f) return;
-        s->val[I_br_filter] = s->val[I_br_filter] > 0.5f ? 0.0f : 1.0f;
-        follow(s); s->rev++;
+    /* The star and the filter are MPC toggle switches: a tap flips the button's own value and sends it (1, then 0 on the
+     * next tap), and the wrapper's push of a value the engine changed comes back as the same value. So the value sent is
+     * the state wanted, never a "press": the button lights as it is tapped, and an echo changes nothing. */
+    if (i == I_br_filter) {                  /* on: only the starred presets, where they are; off: back where the list was */
+        int on = x > 0.5f, was = s->val[I_br_filter] > 0.5f;
+        if (on == was) return;
+        if (on) { s->pre_view = s->view; s->pre_page = s->page; }
+        s->val[I_br_filter] = (float)on;
+        if (on) set_view(s, s->view);
+        else {
+            int m[NPRESET], np;
+            s->view = s->pre_view < 0 ? 0 : s->pre_view > NBCAT ? NBCAT : s->pre_view;
+            np = pages(members(s, m));
+            s->page = s->pre_page < 0 ? 0 : s->pre_page >= np ? np - 1 : s->pre_page;
+        }
+        sync_browse(s); s->rev++;
         return;
     }
-    if (i == I_br_star) {                    /* the star: a press toggles the loaded preset in or out of STARRED */
-        if (x < 0.5f) return;
-        int cp = cur_preset(s);
-        set_starred(s, cp, !starred(s, cp));
-        s->val[I_br_star] = (float)starred(s, cp);
+    if (i == I_br_star) {                    /* the loaded preset is starred while the star is on */
+        int cp = cur_preset(s), on = x > 0.5f;
+        if (on != starred(s, cp)) set_starred(s, cp, on);
+        s->val[I_br_star] = (float)on;
         s->rev++;
         return;
     }   /* BROWSE's empty Q-Link slots: a turn there does nothing */
