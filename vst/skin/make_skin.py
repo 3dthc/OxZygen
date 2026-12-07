@@ -192,6 +192,7 @@ NCAT, CAT_COLS, NCAT_ROWS, CAT_TH, CAT_GAP = 13, 2, 7, 42, 8   # ALL + 11 catego
 CAT_CW = (236 - (CAT_COLS - 1) * CAT_GAP) // CAT_COLS   # a category tile: 2 columns of 6, so the names stay big  # ALL + 11 categories (NOIR, ASTRO, GEMS, KEYS in 0.7.6): two columns of 6 rows, ending at 228 + 6*56 + 5*10 = 614
 ROW_LIST = (332, LIST_Y, 896, 3)       # x, y, width, columns
 ROW_COL_GAP = LIST_GAP              # the list widget uses one gap both ways
+STAR_X = 715                          # the star: centred above the middle preset column (BLOOM BRASS)
 PG_W, PG_H = 52, 30                    # page up / down pads, top right of the presets panel
 BR_R = 14                              # BROWSE's two small knobs (BANK under the categories, PRESET in the list header)
 HEAD_W = 260                           # the list heading ("STRINGS  12 PRESETS" fits); the PRESET knob takes the room after it
@@ -902,13 +903,13 @@ def write_layout():
         'knob cx=%d cy=%d r=%d label="BANK" key=br_cat strip=art/clear%d.png ns=0 vs=0 bw=%d%s'
         % (cx_ + cw_ // 2, (cy_ + NCAT_ROWS * CAT_TH + (NCAT_ROWS - 1) * CAT_GAP + CAT_BOX[3]) // 2, BR_R, BR_R, cw_, wh),
         'knob cx=%d cy=%d r=%d label="PRESET" key=br_preset strip=art/clear%d.png ns=0 vs=0 bw=%d%s'
-        % ((ROW_BOX[0] + 18 + HEAD_W + 16 + px - 216) // 2, hy, BR_R, BR_R, (px - 216) - (ROW_BOX[0] + 18 + HEAD_W + 16), wh),
+        % ((ROW_BOX[0] + 18 + HEAD_W + 16 + STAR_X - 30) // 2, hy, BR_R, BR_R, (STAR_X - 30) - (ROW_BOX[0] + 18 + HEAD_W + 16), wh),
         # and the do-nothing control that fills BROWSE's other Q-Link slots (over the heading's text, which takes no taps)
         'knob cx=%d cy=%d r=%d label="-" key=br_none strip=art/clear%d.png ns=0 vs=0 bw=%d%s'
         % (ROW_BOX[0] + 18 + 40, hy, BR_R, BR_R, 2 * BR_R + 10, wh),
         # the star: a tap toggles the loaded preset in or out of STARRED; lit when it is starred
         'button cx=%d cy=%d w=%d h=%d label="" key=br_star img=%s img_on=%s%s'
-        % (px - 184, hy, PG_W, PG_H, art("star_off.png", th), art("star_on.png", th), wh),
+        % (STAR_X, hy, PG_W, PG_H, art("star_off.png", th), art("star_on.png", th), wh),
         'readout cx=%d cy=%d w=150 h=%d label="" key=b_page box=0 tsize=24 tcolor=%s tweight=bold talign=right%s'
         % (px - 8 - 75, hy, PG_H, th["txt_dim"].lstrip("#"), wh),
         'readout cx=%d cy=%d w=%d h=%d label="" key=th_name box=0 tsize=24 tcolor=%s tweight=bold%s'
