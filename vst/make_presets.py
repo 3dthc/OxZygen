@@ -35,7 +35,9 @@ SOUND = {"Choir": ("Voices", "Choir"), "Vowels": ("Voices", "Vowels"),
          "Piano": ("Keys", "Piano"), "E-Piano": ("Keys", "E-Piano"), "Harp": ("Keys", "Harp"),
          "Glockenspiel": ("Mallets", "Glockenspiel"), "Hand Chimes": ("Mallets", "Hand Chimes"),
          "Kalimba": ("Mallets", "Kalimba"), "Marimba": ("Mallets", "Marimba"),
-         "Mbira": ("Mallets", "Mbira"), "Dan Tranh": ("Mallets", "Dan Tranh")}
+         "Mbira": ("Mallets", "Mbira"), "Dan Tranh": ("Mallets", "Dan Tranh"),
+        "Pad Synth": ("Pads", "Pad Synth"), "Pad Dark": ("Pads", "Pad Dark"), "Pad Breath": ("Pads", "Pad Breath"),
+        "Pad Glass": ("Pads", "Pad Glass"), "Pad Sustain": ("Pads", "Pad Sustain")}
 
 
 def slot(x, sound, oct="Mid", k1=50, k2=50, k3=50, level=75):

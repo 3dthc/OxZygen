@@ -86,7 +86,8 @@
     "Synth",
     "Air",
     "Keys",
-    "Mallets"
+    "Mallets",
+    "Pads"
    ],
    "default": "Voices",
    "refresh_display": true
@@ -208,7 +209,12 @@
     "Kalimba",
     "Marimba",
     "Mbira",
-    "Dan Tranh"
+    "Dan Tranh",
+    "Pad Synth",
+    "Pad Dark",
+    "Pad Breath",
+    "Pad Glass",
+    "Pad Sustain"
    ],
    "default": "Choir",
    "live": true
@@ -273,7 +279,8 @@
     "Synth",
     "Air",
     "Keys",
-    "Mallets"
+    "Mallets",
+    "Pads"
    ],
    "default": "Off",
    "refresh_display": true
@@ -395,7 +402,12 @@
     "Kalimba",
     "Marimba",
     "Mbira",
-    "Dan Tranh"
+    "Dan Tranh",
+    "Pad Synth",
+    "Pad Dark",
+    "Pad Breath",
+    "Pad Glass",
+    "Pad Sustain"
    ],
    "default": "Off",
    "live": true
@@ -1439,7 +1451,16 @@
     "L86",
     "L87",
     "L88",
-    "L89"
+    "L89",
+    "L90",
+    "L91",
+    "L92",
+    "L93",
+    "L94",
+    "L95",
+    "L96",
+    "L97",
+    "L98"
    ],
    "default": "L0",
    "live": true
@@ -1537,7 +1558,16 @@
     "L86",
     "L87",
     "L88",
-    "L89"
+    "L89",
+    "L90",
+    "L91",
+    "L92",
+    "L93",
+    "L94",
+    "L95",
+    "L96",
+    "L97",
+    "L98"
    ],
    "default": "L0",
    "live": true
@@ -1851,7 +1881,52 @@
     "K302",
     "K303",
     "K304",
-    "K305"
+    "K305",
+    "K306",
+    "K307",
+    "K308",
+    "K309",
+    "K310",
+    "K311",
+    "K312",
+    "K313",
+    "K314",
+    "K315",
+    "K316",
+    "K317",
+    "K318",
+    "K319",
+    "K320",
+    "K321",
+    "K322",
+    "K323",
+    "K324",
+    "K325",
+    "K326",
+    "K327",
+    "K328",
+    "K329",
+    "K330",
+    "K331",
+    "K332",
+    "K333",
+    "K334",
+    "K335",
+    "K336",
+    "K337",
+    "K338",
+    "K339",
+    "K340",
+    "K341",
+    "K342",
+    "K343",
+    "K344",
+    "K345",
+    "K346",
+    "K347",
+    "K348",
+    "K349",
+    "K350"
    ],
    "default": "K0",
    "live": true
@@ -2165,7 +2240,52 @@
     "K302",
     "K303",
     "K304",
-    "K305"
+    "K305",
+    "K306",
+    "K307",
+    "K308",
+    "K309",
+    "K310",
+    "K311",
+    "K312",
+    "K313",
+    "K314",
+    "K315",
+    "K316",
+    "K317",
+    "K318",
+    "K319",
+    "K320",
+    "K321",
+    "K322",
+    "K323",
+    "K324",
+    "K325",
+    "K326",
+    "K327",
+    "K328",
+    "K329",
+    "K330",
+    "K331",
+    "K332",
+    "K333",
+    "K334",
+    "K335",
+    "K336",
+    "K337",
+    "K338",
+    "K339",
+    "K340",
+    "K341",
+    "K342",
+    "K343",
+    "K344",
+    "K345",
+    "K346",
+    "K347",
+    "K348",
+    "K349",
+    "K350"
    ],
    "default": "K0",
    "live": true
@@ -2281,6 +2401,19 @@
    "default": 0.5
   },
   {
+   "key": "a_pads",
+   "name": "A Pads",
+   "options": [
+    "Pad Synth",
+    "Pad Dark",
+    "Pad Breath",
+    "Pad Glass",
+    "Pad Sustain"
+   ],
+   "default": "Pad Synth",
+   "refresh_display": true
+  },
+  {
    "key": "a_keys",
    "name": "A Keys",
    "options": [
@@ -2303,6 +2436,19 @@
     "Dan Tranh"
    ],
    "default": "Glockenspiel",
+   "refresh_display": true
+  },
+  {
+   "key": "b_pads",
+   "name": "B Pads",
+   "options": [
+    "Pad Synth",
+    "Pad Dark",
+    "Pad Breath",
+    "Pad Glass",
+    "Pad Sustain"
+   ],
+   "default": "Pad Synth",
    "refresh_display": true
   },
   {

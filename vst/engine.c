@@ -286,11 +286,12 @@ typedef struct { float l[CH_MAX], r[CH_MAX]; int w; float ph; } chorus_t;
 enum { S_OFF, S_CHOIR, S_VOWELS, S_FLUTE, S_OCARINA, S_SAX, S_CLARINET, S_OBOE, S_HORN, S_MTRUMPET, S_TROMBONE,
        S_STRINGS, S_TREMOLO, S_CHURCH, S_TUBULAR, S_VIBES, S_BOWEDVIBES, S_GLASS, S_SYNPAD, S_SYNLEAD, S_SYNBRASS, S_DARKPAD,
        S_WIND, S_TEXTURE, S_HARMONICA, S_PIANO, S_EPIANO, S_HARP, S_GLOCK, S_CHIMES, S_KALIMBA, S_MARIMBA,
-       S_MBIRA, S_DANTRANH, NSOUNDS };   /* 0.8.3: harmonica sits in Air, mbira and dan tranh end Mallets */
-#define NCATS 10
+       S_MBIRA, S_DANTRANH,
+       S_PAD_SYNTH, S_PAD_DARK, S_PAD_BREATH, S_PAD_GLASS, S_PAD_SUSTAIN, NSOUNDS };   /* 0.8.4: Pads block: synth, dark and breath pads (synth engine), glass and sustain (aliases of the Bells glass and Strings sustain) */   /* 0.8.3: harmonica sits in Air, mbira and dan tranh end Mallets */
+#define NCATS 11
 /* category -> its first sound; a category's selector picks an offset from there */
-static const int CAT_FIRST[NCATS] = {S_OFF, S_CHOIR, S_FLUTE, S_HORN, S_STRINGS, S_CHURCH, S_SYNPAD, S_WIND, S_PIANO, S_GLOCK};
-static const int CAT_COUNT[NCATS] = {1, 2, 5, 3, 2, 5, 4, 3, 3, 6};
+static const int CAT_FIRST[NCATS] = {S_OFF, S_CHOIR, S_FLUTE, S_HORN, S_STRINGS, S_CHURCH, S_SYNPAD, S_WIND, S_PIANO, S_GLOCK, S_PAD_SYNTH};
+static const int CAT_COUNT[NCATS] = {1, 2, 5, 3, 2, 5, 4, 3, 3, 6, 5};
 typedef struct { int type, layer, inst, oct; float k1, k2, k3, gain; } slot_t;   /* type: the sound (S_*) */
 
 typedef struct {
@@ -367,7 +368,7 @@ static void init_idx(void) {
         snprintf(k, sizeof k, "cpick_%d", c + 1); I_cpk[c] = idx_of(k); }
     I_cat1 = I_catk[0]; I_row1 = idx_of("row_1"); I_cpick1 = idx_of("cpick_1"); I_rpick1 = idx_of("rpick_1");
     for (int k = 0; k < NPRESET_KEYS; k++) PRESET_IDX[k] = idx_of(PRESET_KEYS[k]);
-    static const char *CATKEY[NCATS] = {"", "voices", "winds", "brass", "strings", "bells", "synth", "air", "keys", "mallets"};
+    static const char *CATKEY[NCATS] = {"", "voices", "winds", "brass", "strings", "bells", "synth", "air", "keys", "mallets", "pads"};
     for (int sl = 0; sl < 2; sl++) {
         char k[24];
         const char *pre = sl ? "b" : "a";
@@ -390,16 +391,19 @@ static void init_idx(void) {
 static const int SOUND_LAYER[NSOUNDS] = {-1, L_CHOIR, L_VOWELS, L_WINDS, L_WINDS, L_WINDS, L_WINDS, L_WINDS,
     L_WINDS, L_WINDS, L_WINDS, L_STRINGS, L_STRINGS, L_BELLS, L_SAMPLED, L_SAMPLED, L_SAMPLED, L_SAMPLED,
     L_SYNTH, L_SYNTH, L_SYNTH, L_SYNTH, L_SCAPE, L_TEXTURE, L_WINDS,
-    L_SAMPLED, L_SAMPLED, L_SAMPLED, L_SAMPLED, L_SAMPLED, L_SAMPLED, L_SAMPLED, L_SAMPLED, L_SAMPLED};
+    L_SAMPLED, L_SAMPLED, L_SAMPLED, L_SAMPLED, L_SAMPLED, L_SAMPLED, L_SAMPLED, L_SAMPLED, L_SAMPLED,
+    L_SYNTH, L_SYNTH, L_SYNTH, L_BELLS, L_STRINGS};
 /* winds: 0 flute 1 ocarina 2 sax 3 clarinet 4 oboe 5 horn 6 mute trumpet 7 trombone; strings: 0 sustain 1 tremolo;
  * sampled: 0 tubular 1 vibes 2 bowed vibes 3 glass 4 piano 5 e-piano 6 harp 7 glockenspiel 8 hand chimes 9 kalimba
  * 10 marimba (all struck but 2 and 3); synth: 0 pad 1 lead 2 brass */
 #define STRUCK(i) ((i) < 2 || (i) >= 4)
 static const int SOUND_INST[NSOUNDS] = {0, 0, 0, 0, 1, 2, 3, 4, 5, 6, 7, 0, 1, 0, 0, 1, 2, 3, 0, 1, 2, 3, 0, 0, 8,
-    4, 5, 6, 7, 8, 9, 10, 11, 12};   /* winds 8 = harmonica; sampled 11 mbira, 12 dan tranh */
+    4, 5, 6, 7, 8, 9, 10, 11, 12,
+    0, 3, 4, 3, 0};   /* winds 8 = harmonica; sampled 11 mbira, 12 dan tranh; Pads: synth 0, dark 3, breath 4, glass alias of Bells glass (3), sustain alias of Strings (0) */
 static const float SOUND_GAIN[NSOUNDS] = {0, 0.98f, 1.79f, 1.40f, 1.25f, 0.92f, 0.61f, 0.97f, 0.56f, 0.92f, 0.34f,
     1.53f, 1.46f, 2.57f, 1.15f, 0.73f, 2.48f, 1.09f, 1.19f, 1.17f, 0.94f, 1.0f, 2.09f, 2.54f, 0.7f,
-    1.64f, 1.38f, 0.86f, 0.64f, 1.03f, 2.02f, 0.64f, 0.4f, 0.4f};   /* measured: 4-note chords level; 0.8.3 harmonica 0.7, mbira and dan tranh 0.4: matched to the flute's single-note peak (about -21 dBFS), to re-check by ear */
+    1.64f, 1.38f, 0.86f, 0.64f, 1.03f, 2.02f, 0.64f, 0.4f, 0.4f,
+    1.19f, 1.0f, 1.0f, 1.09f, 1.53f};   /* measured: 4-note chords level; 0.8.3 harmonica 0.7, mbira and dan tranh 0.4: matched to the flute's single-note peak (about -21 dBFS), to re-check by ear */
 
 static void read_slots(oxz_t *s) {
     for (int i = 0; i < 2; i++) {
@@ -903,7 +907,7 @@ static void note_on(oxz_t *s, int key, float vel) {
                        break;
         case L_STRINGS: secs = 0.03f + 2.2f * sl->k2 * sl->k2; strings_sources(s, b, v); break;   /* Swell */
         case L_SAMPLED: secs = STRUCK(v->inst) ? 0.0f : 0.05f + 2.5f * sl->k1 * sl->k1; sampled_sources(s, b, v); break;
-        case L_SYNTH:   secs = v->inst == 0 ? 0.25f + 1.2f * br : v->inst == 3 ? 0.6f + 2.0f * br : v->inst == 1 ? 0.004f : 0.05f + 0.1f * br;
+        case L_SYNTH:   secs = v->inst == 0 ? 0.25f + 1.2f * br : (v->inst == 3 || v->inst == 4) ? 0.6f + 2.0f * br : v->inst == 1 ? 0.004f : 0.05f + 0.1f * br;
                         v->glide = (float)note; v->sph[0] = frand(&v->seed); v->sph[1] = frand(&v->seed);
                         v->pwm_ph = frand(&v->seed); v->fenv = 1.0f;
                         break;
@@ -1379,9 +1383,9 @@ static void render_synth(oxz_t *s, voice_t *v, float *bl, float *br, int frames,
     float tau = inst == 1 ? 0.002f + 0.45f * sl->k2 * sl->k2 : 0.0f;
     v->glide = tau > 0.0025f ? v->note + (v->glide - v->note) * expf(-dt / tau) : (float)v->note;
     float f0 = note_hz(v->glide) * pmul;
-    float d0 = f0 / SR, d1 = f0 * (inst == 1 ? 1.0015f : inst == 3 ? 1.006f : 1.0048f) / SR, dsub = f0 * 0.5f / SR;
+    float d0 = f0 / SR, d1 = f0 * (inst == 1 ? 1.0015f : (inst == 3 || inst == 4) ? 1.006f : 1.0048f) / SR, dsub = f0 * 0.5f / SR;
     /* filter: Cutoff knob, key tracking, velocity, and the filter envelope */
-    int padlike = inst == 0 || inst == 3;   /* the synth pad and the dark drift pad share the pad envelopes */
+    int padlike = inst == 0 || inst == 3 || inst == 4;   /* the synth pad and the dark drift pad share the pad envelopes */
     float bloom = inst == 2 ? sl->k2 : 0.0f;
     float env_oct = padlike ? 1.0f : inst == 1 ? 2.2f : 1.5f + 4.0f * bloom;
     float fatk = inst == 2 ? 0.01f + 0.5f * bloom : padlike ? (inst == 3 ? 0.8f + 3.0f * sl->k2 : 0.6f) : 0.005f;
@@ -1410,6 +1414,7 @@ static void render_synth(oxz_t *s, voice_t *v, float *bl, float *br, int frames,
         v->sph[1] += d1; if (v->sph[1] >= 1.0f) v->sph[1] -= 1.0f;
         v->sph[2] += dsub; if (v->sph[2] >= 1.0f) v->sph[2] -= 1.0f;
         float x = (sa * (1.0f - shape) + pulse * shape * 0.7f) + sb * (inst == 1 ? 0.25f : 0.6f) + sq * sub;
+        if (inst == 4) x += (0.12f + 0.3f * sl->k2) * saw_blep(v->sph[1], 2.0f * d1) * (0.85f + 0.15f * sinf(v->pwm_ph * 0.5f));   /* breath: the second octave, breathing */
         x = svf_lp(&v->flt[1], &c, svf_lp(&v->flt[0], &c, x));
         x *= v->env * amp;
         bl[f] += x; br[f] += x;

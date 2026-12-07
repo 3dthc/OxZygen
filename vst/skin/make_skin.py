@@ -196,16 +196,18 @@ THEME_PAD = 44   # 58: 126 px x 128 frames = 16128 px; 59 hits the 16384 limit a
 
 # SOUND page: slots A and B side by side, each a 610 x 600 panel
 # categories and their sounds (must match params.json); SOUNDS is the derived a_sound/b_sound list, in order
-CATS = ["Off", "Voices", "Winds", "Brass", "Strings", "Bells", "Synth", "Air", "Keys", "Mallets"]
+CATS = ["Off", "Voices", "Winds", "Brass", "Strings", "Bells", "Synth", "Air", "Keys", "Mallets", "Pads"]
 PER = {"Voices": ["Choir", "Vowels"], "Winds": ["Flute", "Ocarina", "Sax", "Clarinet", "Oboe"],
        "Brass": ["Horn", "Mute Trumpet", "Trombone"], "Strings": ["Sustain", "Tremolo"],
        "Bells": ["Church", "Tubular", "Vibes", "Bowed Vibes", "Glass"], "Synth": ["Pad", "Lead", "Brass", "Dark Pad"],
        "Air": ["Wind", "Texture", "Harmonica"], "Keys": ["Piano", "E-Piano", "Harp"],
-       "Mallets": ["Glock", "Chimes", "Kalimba", "Marimba", "Mbira", "Dan Tranh"]}   # short names on the segments (Glockenspiel, Hand Chimes)
+       "Mallets": ["Glock", "Chimes", "Kalimba", "Marimba", "Mbira", "Dan Tranh"],
+       "Pads": ["Pad Synth", "Pad Dark", "Pad Breath", "Pad Glass", "Pad Sustain"]}   # short names on the segments (Glockenspiel, Hand Chimes)
 SOUNDS = ["Off", "Choir", "Vowels", "Flute", "Ocarina", "Sax", "Clarinet", "Oboe", "Horn", "Mute Trumpet", "Trombone",
           "Strings", "Tremolo", "Church Bells", "Tubular", "Vibes", "Bowed Vibes", "Glass", "Synth Pad", "Synth Lead",
           "Synth Brass", "Dark Pad", "Wind", "Texture", "Harmonica", "Piano", "E-Piano", "Harp", "Glockenspiel", "Hand Chimes", "Kalimba", "Marimba",
-          "Mbira", "Dan Tranh"]
+          "Mbira", "Dan Tranh",
+          "Pad Synth", "Pad Dark", "Pad Breath", "Pad Glass", "Pad Sustain"]
 WIND3 = ["Vibrato", "Breath", "Tone"]
 KNOB_LABELS = {"Off": ["", "", ""], "Choir": ["Vowel", "Spread", "Attack"], "Vowels": ["Morph", "Formant", "Attack"],
                "Flute": WIND3, "Ocarina": WIND3, "Sax": WIND3, "Clarinet": WIND3, "Oboe": WIND3,
@@ -213,7 +215,8 @@ KNOB_LABELS = {"Off": ["", "", ""], "Choir": ["Vowel", "Spread", "Attack"], "Vow
                "Strings": ["Ensemble", "Swell", "Tone"], "Tremolo": ["Ensemble", "Swell", "Tone"],
                "Church Bells": ["Strike", "Decay", "Shimmer"], "Tubular": ["Decay", "Shimmer", "Tone"],
                "Vibes": ["Decay", "Shimmer", "Tone"], "Bowed Vibes": ["Swell", "Shimmer", "Tone"],
-               "Glass": ["Swell", "Shimmer", "Tone"], "Synth Pad": ["Cutoff", "Shape", "Chorus"], "Dark Pad": ["Cutoff", "Swell", "Chorus"],
+               "Glass": ["Swell", "Shimmer", "Tone"], "Synth Pad": ["Cutoff", "Shape", "Chorus"], "Dark Pad": ["Cutoff", "Swell", "Chorus"], "Pad Synth": ["Cutoff", "Shape", "Chorus"], "Pad Dark": ["Cutoff", "Swell", "Chorus"],
+               "Pad Breath": ["Cutoff", "Breath", "Chorus"], "Pad Glass": ["Swell", "Shimmer", "Tone"], "Pad Sustain": ["Ensemble", "Swell", "Tone"],
                "Synth Lead": ["Cutoff", "Glide", "Chorus"], "Synth Brass": ["Cutoff", "Bloom", "Chorus"],
                "Wind": ["Density", "Drift", "Width"], "Texture": ["Grain", "Pitch", "Smear"],
                "Harmonica": ["Shape", "Breath", "Tone"],   # Shape and Breath are not wired to the harmonica yet (flagged)
