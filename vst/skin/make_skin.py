@@ -818,21 +818,23 @@ def render_art():
         # the BROWSE star: off in the text colour, lit in the accent (the star button's two pictures)
         from PIL import ImageDraw
         def _box(folder, name, icon, lit, edge):
-            """A BROWSE button: a rounded box, its icon inside; lit = box filled with the accent, icon dark."""
+            """A BROWSE button: a slim rounded pill with a hairline edge and a soft tint; lit = accent edge, accent tint and icon."""
             S = 4; w, h = BTN_W * S, BTN_H * S
             im = Image.new("RGBA", (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-            d.rounded_rectangle((2 * S, 2 * S, w - 2 * S, h - 2 * S), radius=10 * S,
-                                fill=(lit if lit else (0, 0, 0, 0)), outline=edge, width=2 * S)
-            icon(d, w, h, (14, 20, 26, 255) if lit else edge)
+            rgb = edge[:3]
+            fill = (rgb[0], rgb[1], rgb[2], 46) if lit else (rgb[0], rgb[1], rgb[2], 14)
+            line = (rgb[0], rgb[1], rgb[2], 255 if lit else 120)
+            d.rounded_rectangle((S, S, w - S, h - S), radius=9 * S, fill=fill, outline=line, width=S)
+            icon(d, w, h, (rgb[0], rgb[1], rgb[2], 255 if lit else 170))
             im.resize((BTN_W, BTN_H), Image.LANCZOS).save(os.path.join(folder, name))
         def _star_icon(d, w, h, col):
-            cx, cy, R = w / 2, h / 2, h * 0.30
+            cx, cy, R = w / 2, h / 2, h * 0.22
             pts = [(cx + (R if k % 2 == 0 else R * 0.45) * math.sin(k * math.pi / 5),
                     cy - (R if k % 2 == 0 else R * 0.45) * math.cos(k * math.pi / 5)) for k in range(10)]
             d.polygon(pts, fill=col)
         def _funnel_icon(d, w, h, col):
-            S = 4; m = h * 0.26
-            pts = [(w / 2 - 9 * S, m), (w / 2 + 9 * S, m), (w / 2 + 3 * S, h / 2), (w / 2 + 3 * S, h - m), (w / 2 - 3 * S, h - m - 2 * S), (w / 2 - 3 * S, h / 2)]
+            S = 4; m = h * 0.30
+            pts = [(w / 2 - 7 * S, m), (w / 2 + 7 * S, m), (w / 2 + 2.5 * S, h / 2), (w / 2 + 2.5 * S, h - m), (w / 2 - 2.5 * S, h - m - 1.5 * S), (w / 2 - 2.5 * S, h / 2)]
             d.polygon(pts, fill=col)
         def _funnel(col, name, folder):   # the filter icon: a funnel
             S = 4; w, h = PG_W * S, PG_H * S; m = 4 * S
@@ -847,10 +849,10 @@ def render_art():
         for th_ in THEMES:
             folder = os.path.join(ART, th_["dir"]) if th_["dir"] else ART
             os.makedirs(folder, exist_ok=True)
-            _box(folder, "star_off.png", _star_icon, None, _hex_rgb(th_["txt_dim"]))
-            _box(folder, "star_on.png", _star_icon, _hex_rgb(th_["acc"]), _hex_rgb(th_["acc"]))
-            _box(folder, "filter_off.png", _funnel_icon, None, _hex_rgb(th_["txt_dim"]))
-            _box(folder, "filter_on.png", _funnel_icon, _hex_rgb(th_["acc"]), _hex_rgb(th_["acc"]))
+            _box(folder, "star_off.png", _star_icon, None, _hex_rgb(th_["txt"]))
+            _box(folder, "star_on.png", _star_icon, True, _hex_rgb(th_["acc"]))
+            _box(folder, "filter_off.png", _funnel_icon, None, _hex_rgb(th_["txt"]))
+            _box(folder, "filter_on.png", _funnel_icon, True, _hex_rgb(th_["acc"]))
         b.close()
     os.remove(tmp)
 
