@@ -154,6 +154,9 @@ THEMES += [
 TH = THEMES[0]   # the theme being drawn
 
 
+def _hex_rgb(h):
+    h = h.lstrip("#"); return (int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16), 255)
+
 def art(name, th=None):
     """A theme's art file, as layout.conf names it (relative to the skin folder)."""
     d = (th or TH)["dir"]
@@ -645,13 +648,6 @@ def bg_browse():
                ("bottom" if d == "up" else "top", TH["txt"]))
         h.append("<div style='position:absolute;left:%dpx;top:%dpx;width:0;height:0;%s;"
                  "filter:drop-shadow(0 0 4px rgba(64,170,255,.8))'></div>" % (x + PG_W // 2 - 9, y + PG_H // 2 - 6, tri))
-    # the star, a five-point shape in the text colour, left of the page readout
-    sx, sy, sr = px - 184, CAT_BOX[1] - Y0 + 8 + PG_H // 2, 13
-    ox, oy = sx - sr - 2, sy - sr - 2   # the star's own box: its points are relative to it
-    pts = " ".join("%.1f,%.1f" % (sr + 2 + (sr if k % 2 == 0 else sr * 0.45) * math.sin(k * math.pi / 5),
-                                  sr + 2 - (sr if k % 2 == 0 else sr * 0.45) * math.cos(k * math.pi / 5)) for k in range(10))
-    h.append("<svg style='position:absolute;left:%dpx;top:%dpx;width:%dpx;height:%dpx' viewBox='0 0 %d %d'>"
-             "<polygon points='%s' fill='%s'/></svg>" % (ox, oy, 2 * sr + 4, 2 * sr + 4, 2 * sr + 4, 2 * sr + 4, pts, TH["txt"]))
     # column rules between the preset columns
     x, y, w, cols = ROW_LIST
     cw = (w - (cols - 1) * ROW_COL_GAP) // cols
@@ -817,6 +813,19 @@ def render_art():
         TH = THEMES[0]
         for w, h in pad_sizes():   # the clear pads that take the taps (the same in every theme)
             Image.new("RGBA", (w, h), (0, 0, 0, 0)).save(os.path.join(ART, "pad_%dx%d.png" % (w, h)))
+        # the BROWSE star: off in the text colour, lit in the accent (the star button's two pictures)
+        from PIL import ImageDraw
+        def _star(col, name, folder):
+            S = 4; w, h = PG_W * S, PG_H * S; cx, cy, R = w / 2, h / 2, h / 2 - 3 * S
+            pts = [(cx + (R if k % 2 == 0 else R * 0.45) * math.sin(k * math.pi / 5),
+                    cy - (R if k % 2 == 0 else R * 0.45) * math.cos(k * math.pi / 5)) for k in range(10)]
+            im = Image.new("RGBA", (w, h), (0, 0, 0, 0)); ImageDraw.Draw(im).polygon(pts, fill=col)
+            im.resize((PG_W, PG_H), Image.LANCZOS).save(os.path.join(folder, name))
+        for th_ in THEMES:
+            folder = os.path.join(ART, th_["dir"]) if th_["dir"] else ART
+            os.makedirs(folder, exist_ok=True)
+            _star(_hex_rgb(th_["txt"]), "star_off.png", folder)
+            _star(_hex_rgb(th_["acc"]), "star_on.png", folder)
         b.close()
     os.remove(tmp)
 
@@ -897,6 +906,9 @@ def write_layout():
         # and the do-nothing control that fills BROWSE's other Q-Link slots (over the heading's text, which takes no taps)
         'knob cx=%d cy=%d r=%d label="-" key=br_none strip=art/clear%d.png ns=0 vs=0 bw=%d%s'
         % (ROW_BOX[0] + 18 + 40, hy, BR_R, BR_R, 2 * BR_R + 10, wh),
+        # the star: a tap toggles the loaded preset in or out of STARRED; lit when it is starred
+        'button cx=%d cy=%d w=%d h=%d label="" key=br_star img=%s img_on=%s%s'
+        % (px - 184, hy, PG_W, PG_H, art("star_off.png", th), art("star_on.png", th), wh),
         'readout cx=%d cy=%d w=150 h=%d label="" key=b_page box=0 tsize=24 tcolor=%s tweight=bold talign=right%s'
         % (px - 8 - 75, hy, PG_H, th["txt_dim"].lstrip("#"), wh),
         'readout cx=%d cy=%d w=%d h=%d label="" key=th_name box=0 tsize=24 tcolor=%s tweight=bold%s'
@@ -915,9 +927,6 @@ def write_layout():
     for i, key in enumerate(("pg_prev", "pg_next")):
         pad = "art/pad_%dx%d.png" % (PG_W, PG_H)
         L.append('button cx=%d cy=%d w=%d h=%d label="" key=%s img=%s img_on=%s' % (px + i * PG_W + PG_W // 2, hy, PG_W, PG_H, key, pad, pad))
-    # the star: a tap toggles the loaded preset in or out of STARRED (the picture is drawn in the overlay below)
-    pad = "art/pad_%dx%d.png" % (PG_W, PG_H)
-    L.append('button cx=%d cy=%d w=%d h=%d label="" key=br_star img=%s img_on=%s' % (px - 184, hy, PG_W, PG_H, pad, pad))
     for key, bx in (("th_prev", tx0 + THEME_PAD // 2), ("th_next", tx1 - THEME_PAD // 2)):
         pad = "art/pad_%dx%d.png" % (THEME_PAD, ty1 - ty0)
         L.append('button cx=%d cy=%d w=%d h=%d label="" key=%s img=%s img_on=%s' % (bx, tcy, THEME_PAD, ty1 - ty0, key, pad, pad))
