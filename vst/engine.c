@@ -398,8 +398,8 @@ static const int SOUND_LAYER[NSOUNDS] = {-1, L_CHOIR, L_VOWELS, L_WINDS, L_WINDS
 static const int SOUND_INST[NSOUNDS] = {0, 0, 0, 0, 1, 2, 3, 4, 5, 6, 7, 0, 1, 0, 0, 1, 2, 3, 0, 1, 2, 0, 0, 8,
     4, 5, 6, 7, 8, 9, 10, 11, 12};   /* winds 8 = harmonica; sampled 11 mbira, 12 dan tranh */
 static const float SOUND_GAIN[NSOUNDS] = {0, 0.98f, 1.79f, 1.40f, 1.25f, 0.92f, 0.61f, 0.97f, 0.56f, 0.92f, 0.34f,
-    1.53f, 1.46f, 2.57f, 1.15f, 0.73f, 2.48f, 1.09f, 1.19f, 1.17f, 0.94f, 2.09f, 2.54f, 0.5f,
-    1.64f, 1.38f, 0.86f, 0.64f, 1.03f, 2.02f, 0.64f, 0.6f, 0.6f};   /* measured: 4-note chords level; 0.8.3 harmonica 0.5, mbira and dan tranh 0.6: set by a single-note level check, to re-check */
+    1.53f, 1.46f, 2.57f, 1.15f, 0.73f, 2.48f, 1.09f, 1.19f, 1.17f, 0.94f, 2.09f, 2.54f, 0.7f,
+    1.64f, 1.38f, 0.86f, 0.64f, 1.03f, 2.02f, 0.64f, 0.4f, 0.4f};   /* measured: 4-note chords level; 0.8.3 harmonica 0.7, mbira and dan tranh 0.4: matched to the flute's single-note peak (about -21 dBFS), to re-check by ear */
 
 static void read_slots(oxz_t *s) {
     for (int i = 0; i < 2; i++) {

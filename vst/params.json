@@ -164,7 +164,8 @@
    "name": "A Air",
    "options": [
     "Wind",
-    "Texture"
+    "Texture",
+    "Harmonica"
    ],
    "default": "Wind",
    "refresh_display": true
@@ -348,7 +349,8 @@
    "name": "B Air",
    "options": [
     "Wind",
-    "Texture"
+    "Texture",
+    "Harmonica"
    ],
    "default": "Wind",
    "refresh_display": true
@@ -2274,7 +2276,9 @@
     "Glockenspiel",
     "Hand Chimes",
     "Kalimba",
-    "Marimba"
+    "Marimba",
+    "Mbira",
+    "Dan Tranh"
    ],
    "default": "Glockenspiel",
    "refresh_display": true
@@ -2297,7 +2301,9 @@
     "Glockenspiel",
     "Hand Chimes",
     "Kalimba",
-    "Marimba"
+    "Marimba",
+    "Mbira",
+    "Dan Tranh"
    ],
    "default": "Glockenspiel",
    "refresh_display": true
