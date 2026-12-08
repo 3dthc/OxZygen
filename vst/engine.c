@@ -446,6 +446,7 @@ static const char *THEME_NAME[NTHEME] = {"ALUMINUM", "GREEN", "NAVY", "GRAPHITE"
 static int I_br_cat, I_br_preset, I_br_none;   /* BROWSE Q-Links: a category, a preset, one click per step */
 static int I_br_star, I_br_filter, I_fav[NFAV], I_cat13, I_cat14, I_star1, I_stpick, I_ftpick;   /* star_1 / stpick: the star as a one-cell tile (0.8.3) */   /* cat_13 and cat_14: the empty cells of the category grid */
 static int I_preset, I_p_name, I_p_prev, I_p_next, I_b_head, I_b_page, I_pg_prev, I_pg_next, I_cat1, I_row1, I_cpick1, I_rpick1, I_catk[NBCAT + 1], I_cpk[NBCAT + 1];
+static int I_rowb1, I_rowc1, I_catb1, I_catb2;   /* Browse's smaller text layers: rows at 27 / 26 px, the two long bank names */
 static int PRESET_IDX[NPRESET_KEYS];   /* PRESET_KEYS as parameter indices */
 #define ROWS 24                        /* presets on one page of the list: 3 columns of 8 */
 #define ROWKEYS 24                     /* row_N / rpick_N params there are (append-only: 17-24 stay, unused) */
@@ -472,6 +473,7 @@ static void init_idx(void) {
         snprintf(k, sizeof k, "cpick_%d", c + 1); I_cpk[c] = idx_of(k); }
     I_cat13 = idx_of("cat_13"); I_cat14 = idx_of("cat_14"); I_br_star = idx_of("br_star"); I_star1 = idx_of("star_1"); I_stpick = idx_of("stpick"); I_ftpick = idx_of("ftpick"); I_br_filter = idx_of("br_filter"); for (int k = 0; k < NFAV; k++) { char fk[12]; snprintf(fk, sizeof fk, "fav_%d", k); I_fav[k] = idx_of(fk); }
     I_cat1 = I_catk[0]; I_row1 = idx_of("row_1"); I_cpick1 = idx_of("cpick_1"); I_rpick1 = idx_of("rpick_1");
+    I_rowb1 = idx_of("rowb_1"); I_rowc1 = idx_of("rowc_1"); I_catb1 = idx_of("catb_1"); I_catb2 = idx_of("catb_2");
     for (int k = 0; k < NPRESET_KEYS; k++) PRESET_IDX[k] = idx_of(PRESET_KEYS[k]);
     static const char *CATKEY[NCATS] = {"", "voices", "winds", "brass", "strings", "bells", "synth", "air", "keys", "mallets", "pads", "world"};
     for (int sl = 0; sl < 2; sl++) {
@@ -673,7 +675,9 @@ static int is_ui(int i) {   /* the browser's own controls and texts: never part 
            i == I_th_prev || i == I_th_next || i == I_th_name || i == I_ds_prev || i == I_ds_next || i == I_ds_name ||
            i == I_ms_prev || i == I_ms_next || i == I_ms_name || i == I_look[0] || i == I_look[1] || i == I_lbl[0] ||
            i == I_lbl[1] || i == I_p_name || i == I_p_prev || i == I_p_next || i == I_b_head || i == I_b_page || i == I_pg_prev ||
-           i == I_pg_next || i == I_br_cat || i == I_br_preset || i == I_br_none || i == I_br_star || i == I_br_filter || i == I_cat13 || i == I_cat14 || i == I_star1 || cat_row(i) >= 0 || (i >= I_row1 && i < I_row1 + ROWKEYS) || is_pad(i);
+           i == I_pg_next || i == I_br_cat || i == I_br_preset || i == I_br_none || i == I_br_star || i == I_br_filter || i == I_cat13 || i == I_cat14 || i == I_star1 || cat_row(i) >= 0 || (i >= I_row1 && i < I_row1 + ROWKEYS) || is_pad(i) ||
+           (I_rowb1 >= 0 && i >= I_rowb1 && i < I_rowb1 + ROWKEYS) || (I_rowc1 >= 0 && i >= I_rowc1 && i < I_rowc1 + ROWKEYS) ||
+           i == I_catb1 || i == I_catb2;
 }
 static int cur_preset(const oxz_t *s) {
     int p = (int)(s->val[I_preset] + 0.5f);
@@ -927,11 +931,17 @@ static int ui_text(oxz_t *s, int i, int on, char *b, int n) {
         return snprintf(b, n, " ");
     } else if (cat_row(i) >= 0) {
         if (on) return snprintf(b, n, "%d", cat_row(i) == s->view);
-        len = snprintf(b, n, "%s", BCAT_NAME[cat_row(i)]);
-    } else if (i >= I_row1 && i < I_row1 + ROWKEYS) {
-        int pr = row_preset(s, i - I_row1);
-        if (on) return snprintf(b, n, "%d", pr >= 0 && pr == cur);
-        if (pr < 0) return snprintf(b, n, " ");
+        len = snprintf(b, n, "%s", cat_row(i) >= 14 ? " " : BCAT_NAME[cat_row(i)]);   /* SEQUENCES, SOUNDSCAPES: catb_1/2 */
+    } else if (i == I_catb1 || i == I_catb2) {   /* the two long bank names, on their own smaller text (26 / 24 px) */
+        len = snprintf(b, n, "%s", BCAT_NAME[i == I_catb1 ? 14 : 15]);
+    } else if ((i >= I_row1 && i < I_row1 + ROWKEYS) || (I_rowb1 >= 0 && i >= I_rowb1 && i < I_rowb1 + ROWKEYS) ||
+               (I_rowc1 >= 0 && i >= I_rowc1 && i < I_rowc1 + ROWKEYS)) {
+        /* three text layers on each row (28 / 27 / 26 px): a name shows on the biggest it fits (PRESET_FIT), blank on the others */
+        int layer = i >= I_row1 && i < I_row1 + ROWKEYS ? 0 : i >= I_rowb1 && i < I_rowb1 + ROWKEYS ? 1 : 2;
+        int r = i - (layer == 0 ? I_row1 : layer == 1 ? I_rowb1 : I_rowc1);
+        int pr = row_preset(s, r);
+        if (on) return layer == 0 ? snprintf(b, n, "%d", pr >= 0 && pr == cur) : 0;
+        if (pr < 0 || PRESET_FIT[pr] != layer) return snprintf(b, n, " ");
         const char *nm = PRESET_NAME[pr], *sp = strchr(nm, ' ');
         len = snprintf(b, n, "%s", PRESET_CAT[pr] >= 0 && sp ? sp + 1 : nm);   /* no bank tag: tagged names do not fit a row */
     } else return 0;

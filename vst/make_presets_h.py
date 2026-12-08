@@ -10,6 +10,31 @@ import os
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+# The Browse rows show each name at the biggest of 28 / 27 / 26 px that fits (three text layers, see engine.c's row_N /
+# rowb_N / rowc_N). Widths: Titillium Web Bold's advances (MPC's font), in 1/1000 em, for " " .. "~"; with no kerning
+# they never come out narrower than the real text, so a name judged to fit does.
+TW_BOLD = [220, 280, 411, 560, 560, 560, 701, 239, 308, 308, 425, 560, 263, 408, 256, 466, 560, 560, 560, 560, 560, 560, 560,
+           560, 560, 560, 256, 279, 560, 560, 560, 437, 973, 602, 609, 543, 638, 554, 531, 611, 677, 286, 302, 593, 472, 858,
+           693, 652, 589, 652, 620, 544, 526, 654, 603, 930, 569, 557, 532, 355, 498, 355, 560, 620, 268, 511, 544, 446, 549,
+           510, 357, 534, 553, 258, 259, 515, 270, 839, 553, 532, 544, 543, 372, 472, 364, 553, 498, 772, 474, 500, 454, 361,
+           268, 361, 560]
+ROW_ROOM = 253          # px of text a Browse row holds (make_skin.py: the row list's ttw)
+ROW_SIZES = (28, 27)    # sizes tried first; a name too long for both goes on the 26 px layer (MPC narrows the longest a little)
+
+
+def text_w(s, px):
+    return sum(TW_BOLD[ord(c) - 32] if 32 <= ord(c) < 127 else 600 for c in s) * px / 1000.0
+
+
+def row_fit(name):
+    """0: 28 px, 1: 27 px, 2: 26 px: the size the Browse row shows this preset's name at (no bank tag, upper case)."""
+    shown = (name.split(" ", 1)[1] if " " in name and name.split()[0] in CATS else name).upper()
+    for k, px in enumerate(ROW_SIZES):
+        if text_w(shown, px) <= ROW_ROOM:
+            return k
+    return len(ROW_SIZES)
+
+
 CATS = ["VOX", "WND", "BRS", "STR", "BEL", "SYN", "AIR", "NOIR", "ASTRO", "GEMS", "KEY", "PAD", "WLD", "SEQ", "SCP"]   # the browser's order: Voices ... Air, Noir, Astro, Gems, Keys, Pads, World
 
 
@@ -53,6 +78,8 @@ def main():
            "/* -1: no category (Init); else an index into the browser's categories */",
            "static const signed char PRESET_CAT[NPRESET] = {%s};"
            % ", ".join(str(CATS.index(n.split()[0])) if n.split()[0] in CATS else "-1" for n in names),
+           "/* the Browse row's text layer for each name: 0 = 28 px, 1 = 27 px, 2 = 26 px (the biggest it fits) */",
+           "static const unsigned char PRESET_FIT[NPRESET] = {%s};" % ", ".join(str(row_fit(n)) for n in names),
            "/* NAN: the preset leaves that parameter as it is */",
            "static const float PRESET_VAL[NPRESET][NPRESET_KEYS] = {"]
     for pr in presets:

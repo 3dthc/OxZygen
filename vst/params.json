@@ -3669,6 +3669,406 @@
    "max": 3,
    "default": 0,
    "live": true
+  },
+  {
+   "key": "rowb_1",
+   "name": "Preset Row 1 (27 px)",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "rowb_2",
+   "name": "Preset Row 2 (27 px)",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "rowb_3",
+   "name": "Preset Row 3 (27 px)",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "rowb_4",
+   "name": "Preset Row 4 (27 px)",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "rowb_5",
+   "name": "Preset Row 5 (27 px)",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "rowb_6",
+   "name": "Preset Row 6 (27 px)",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "rowb_7",
+   "name": "Preset Row 7 (27 px)",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "rowb_8",
+   "name": "Preset Row 8 (27 px)",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "rowb_9",
+   "name": "Preset Row 9 (27 px)",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "rowb_10",
+   "name": "Preset Row 10 (27 px)",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "rowb_11",
+   "name": "Preset Row 11 (27 px)",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "rowb_12",
+   "name": "Preset Row 12 (27 px)",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "rowb_13",
+   "name": "Preset Row 13 (27 px)",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "rowb_14",
+   "name": "Preset Row 14 (27 px)",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "rowb_15",
+   "name": "Preset Row 15 (27 px)",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "rowb_16",
+   "name": "Preset Row 16 (27 px)",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "rowb_17",
+   "name": "Preset Row 17 (27 px)",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "rowb_18",
+   "name": "Preset Row 18 (27 px)",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "rowb_19",
+   "name": "Preset Row 19 (27 px)",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "rowb_20",
+   "name": "Preset Row 20 (27 px)",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "rowb_21",
+   "name": "Preset Row 21 (27 px)",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "rowb_22",
+   "name": "Preset Row 22 (27 px)",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "rowb_23",
+   "name": "Preset Row 23 (27 px)",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "rowb_24",
+   "name": "Preset Row 24 (27 px)",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "rowc_1",
+   "name": "Preset Row 1 (26 px)",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "rowc_2",
+   "name": "Preset Row 2 (26 px)",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "rowc_3",
+   "name": "Preset Row 3 (26 px)",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "rowc_4",
+   "name": "Preset Row 4 (26 px)",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "rowc_5",
+   "name": "Preset Row 5 (26 px)",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "rowc_6",
+   "name": "Preset Row 6 (26 px)",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "rowc_7",
+   "name": "Preset Row 7 (26 px)",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "rowc_8",
+   "name": "Preset Row 8 (26 px)",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "rowc_9",
+   "name": "Preset Row 9 (26 px)",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "rowc_10",
+   "name": "Preset Row 10 (26 px)",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "rowc_11",
+   "name": "Preset Row 11 (26 px)",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "rowc_12",
+   "name": "Preset Row 12 (26 px)",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "rowc_13",
+   "name": "Preset Row 13 (26 px)",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "rowc_14",
+   "name": "Preset Row 14 (26 px)",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "rowc_15",
+   "name": "Preset Row 15 (26 px)",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "rowc_16",
+   "name": "Preset Row 16 (26 px)",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "rowc_17",
+   "name": "Preset Row 17 (26 px)",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "rowc_18",
+   "name": "Preset Row 18 (26 px)",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "rowc_19",
+   "name": "Preset Row 19 (26 px)",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "rowc_20",
+   "name": "Preset Row 20 (26 px)",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "rowc_21",
+   "name": "Preset Row 21 (26 px)",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "rowc_22",
+   "name": "Preset Row 22 (26 px)",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "rowc_23",
+   "name": "Preset Row 23 (26 px)",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "rowc_24",
+   "name": "Preset Row 24 (26 px)",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "catb_1",
+   "name": "Bank SEQUENCES",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "catb_2",
+   "name": "Bank SOUNDSCAPES",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "display": "string"
   }
  ],
  "sections": [
