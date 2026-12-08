@@ -376,11 +376,11 @@ static const char *THEME_NAME[NTHEME] = {"ALUMINUM", "GREEN", "NAVY", "GRAPHITE"
 #define FAV_BITS 19
 #define NFAV 22
 static int I_br_cat, I_br_preset, I_br_none;   /* BROWSE Q-Links: a category, a preset, one click per step */
-static int I_br_star, I_br_filter, I_fav[NFAV], I_cat13, I_cat14;   /* cat_13 and cat_14: the empty cells of the category grid */
+static int I_br_star, I_br_filter, I_fav[NFAV], I_cat13, I_cat14, I_star1, I_stpick;   /* star_1 / stpick: the star as a one-cell tile (0.8.3) */   /* cat_13 and cat_14: the empty cells of the category grid */
 static int I_preset, I_p_name, I_p_prev, I_p_next, I_b_head, I_b_page, I_pg_prev, I_pg_next, I_cat1, I_row1, I_cpick1, I_rpick1, I_catk[NBCAT + 1], I_cpk[NBCAT + 1];
 static int PRESET_IDX[NPRESET_KEYS];   /* PRESET_KEYS as parameter indices */
 #define ROWS 24                        /* presets on one page of the list: 3 columns of 8 */
-static const char *BCAT_NAME[NBCAT + 1] = {"ALL", "VOICES", "WINDS", "BRASS", "STRINGS", "BELLS", "SYNTH", "AIR", "NOIR", "ASTRO", "GEMS", "KEYS", "PADS", "WORLD", "SEQUENCES", "SCAPES"};
+static const char *BCAT_NAME[NBCAT + 1] = {"ALL", "VOICES", "WINDS", "BRASS", "STRINGS", "BELLS", "SYNTH", "AIR", "NOIR", "ASTRO", "GEMS", "KEYS", "PADS", "WORLD", "SEQS", "SCAPES"};
 static int g_idx_done;
 static void init_idx(void) {
     if (g_idx_done) return;
@@ -397,7 +397,7 @@ static void init_idx(void) {
 #undef X
     for (int c = 0; c <= NBCAT; c++) { char k[16]; snprintf(k, sizeof k, "cat_%d", c + 1); I_catk[c] = idx_of(k);
         snprintf(k, sizeof k, "cpick_%d", c + 1); I_cpk[c] = idx_of(k); }
-    I_cat13 = idx_of("cat_13"); I_cat14 = idx_of("cat_14"); I_br_star = idx_of("br_star"); I_br_filter = idx_of("br_filter"); for (int k = 0; k < NFAV; k++) { char fk[12]; snprintf(fk, sizeof fk, "fav_%d", k); I_fav[k] = idx_of(fk); }
+    I_cat13 = idx_of("cat_13"); I_cat14 = idx_of("cat_14"); I_br_star = idx_of("br_star"); I_star1 = idx_of("star_1"); I_stpick = idx_of("stpick"); I_br_filter = idx_of("br_filter"); for (int k = 0; k < NFAV; k++) { char fk[12]; snprintf(fk, sizeof fk, "fav_%d", k); I_fav[k] = idx_of(fk); }
     I_cat1 = I_catk[0]; I_row1 = idx_of("row_1"); I_cpick1 = idx_of("cpick_1"); I_rpick1 = idx_of("rpick_1");
     for (int k = 0; k < NPRESET_KEYS; k++) PRESET_IDX[k] = idx_of(PRESET_KEYS[k]);
     static const char *CATKEY[NCATS] = {"", "voices", "winds", "brass", "strings", "bells", "synth", "air", "keys", "mallets", "pads", "world"};
@@ -579,13 +579,13 @@ static int cat_row(int i) { for (int c = 0; c <= NBCAT; c++) if (I_catk[c] == i)
 static int cat_pad(int i) { for (int c = 0; c <= NBCAT; c++) if (I_cpk[c] == i) return c; return -1; }
 static int is_cat_pad(int i) { return cat_pad(i) >= 0; }
 static int is_row_pad(int i) { return i >= I_rpick1 && i < I_rpick1 + ROWS; }
-static int is_pad(int i) { return is_cat_pad(i) || is_row_pad(i); }
+static int is_pad(int i) { return is_cat_pad(i) || is_row_pad(i) || (i >= 0 && i == I_stpick); }
 static int is_ui(int i) {   /* the browser's own controls and texts: never part of a sound, never saved */
     return i == I_sq_prev || i == I_sq_next || i == I_sq_name || i == I_sr_prev || i == I_sr_next || i == I_sr_name ||
            i == I_th_prev || i == I_th_next || i == I_th_name || i == I_ds_prev || i == I_ds_next || i == I_ds_name ||
            i == I_ms_prev || i == I_ms_next || i == I_ms_name || i == I_look[0] || i == I_look[1] || i == I_lbl[0] ||
            i == I_lbl[1] || i == I_p_name || i == I_p_prev || i == I_p_next || i == I_b_head || i == I_b_page || i == I_pg_prev ||
-           i == I_pg_next || i == I_br_cat || i == I_br_preset || i == I_br_none || i == I_br_star || i == I_br_filter || i == I_cat13 || i == I_cat14 || cat_row(i) >= 0 || (i >= I_row1 && i < I_row1 + ROWS) || is_pad(i);
+           i == I_pg_next || i == I_br_cat || i == I_br_preset || i == I_br_none || i == I_br_star || i == I_br_filter || i == I_cat13 || i == I_cat14 || i == I_star1 || cat_row(i) >= 0 || (i >= I_row1 && i < I_row1 + ROWS) || is_pad(i);
 }
 static int cur_preset(const oxz_t *s) {
     int p = (int)(s->val[I_preset] + 0.5f);
@@ -720,6 +720,13 @@ static void pad(oxz_t *s, int i, float x) {
     double now = wall_s();
     if (now < s->quiet_until || (s->tap_t[i] > 0 && now - s->tap_t[i] < TAP_S)) return;
     s->tap_t[i] = now;
+    if (i == I_stpick) {   /* the star: the loaded preset in or out of the starred set; its tile lights from star_1_on */
+        int cp = cur_preset(s), on = !starred(s, cp);
+        set_starred(s, cp, on);
+        s->val[I_br_star] = (float)on;
+        s->rev++;
+        return;
+    }
     if (is_cat_pad(i)) {
         s->view = cat_pad(i);
         int m[NPRESET], n = members(s, m), cur = cur_preset(s);
@@ -744,13 +751,13 @@ static int ui_text(oxz_t *s, int i, int on, char *b, int n) {
     else if (i == I_th_name) { int t = (int)(s->val[I_theme] + 0.5f); len = snprintf(b, n, "%s", THEME_NAME[t < 0 || t >= NTHEME ? 0 : t]); }
     else if (i == I_b_head) {
         int m[NPRESET];
-        /* a trailing space while the loaded preset is starred: the heading reads the same, but its text changes with the
-         * star, and a changed text is what makes the wrapper ask MPC to redraw the page. MPC only redraws the star's
-         * picture then (an automate alone does not), as it does for the filter, whose tap changes the count. */
-        len = snprintf(b, n, "%s   %d PRESETS%s", BCAT_NAME[s->view], members(s, m), starred(s, cur_preset(s)) ? " " : "");
+        len = snprintf(b, n, "%s   %d PRESETS", BCAT_NAME[s->view], members(s, m));
     } else if (i == I_b_page) {
         int m[NPRESET];
         len = snprintf(b, n, "PAGE %d/%d", s->page + 1, pages(members(s, m)));
+    } else if (i == I_star1) {   /* the star's tile: no text; lit while the loaded preset is starred (as a bank tile lights) */
+        if (on) return snprintf(b, n, "%d", starred(s, cur));
+        return snprintf(b, n, " ");
     } else if (cat_row(i) >= 0) {
         if (on) return snprintf(b, n, "%d", cat_row(i) == s->view);
         len = snprintf(b, n, "%s", BCAT_NAME[cat_row(i)]);

@@ -3411,6 +3411,21 @@
    "max": 1,
    "default": 0,
    "display": "string"
+  },
+  {
+   "key": "star_1",
+   "name": "Star Tile",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "stpick",
+   "name": "Star Pad",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5
   }
  ],
  "sections": [
