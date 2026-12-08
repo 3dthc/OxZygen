@@ -3426,6 +3426,29 @@
    "min": 0.0,
    "max": 1.0,
    "default": 0.5
+  },
+  {
+   "key": "ftpick",
+   "name": "Filter Pad",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5
+  },
+  {
+   "key": "catw_1",
+   "name": "Category Wide 1",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "catw_2",
+   "name": "Category Wide 2",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "display": "string"
   }
  ],
  "sections": [

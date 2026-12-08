@@ -376,7 +376,7 @@ static const char *THEME_NAME[NTHEME] = {"ALUMINUM", "GREEN", "NAVY", "GRAPHITE"
 #define FAV_BITS 19
 #define NFAV 22
 static int I_br_cat, I_br_preset, I_br_none;   /* BROWSE Q-Links: a category, a preset, one click per step */
-static int I_br_star, I_br_filter, I_fav[NFAV], I_cat13, I_cat14, I_star1, I_stpick;   /* star_1 / stpick: the star as a one-cell tile (0.8.3) */   /* cat_13 and cat_14: the empty cells of the category grid */
+static int I_br_star, I_br_filter, I_fav[NFAV], I_cat13, I_cat14, I_star1, I_stpick, I_ftpick;   /* star_1 / stpick: the star as a one-cell tile (0.8.3) */   /* cat_13 and cat_14: the empty cells of the category grid */
 static int I_preset, I_p_name, I_p_prev, I_p_next, I_b_head, I_b_page, I_pg_prev, I_pg_next, I_cat1, I_row1, I_cpick1, I_rpick1, I_catk[NBCAT + 1], I_cpk[NBCAT + 1];
 static int PRESET_IDX[NPRESET_KEYS];   /* PRESET_KEYS as parameter indices */
 #define ROWS 24                        /* presets on one page of the list: 3 columns of 8 */
@@ -397,7 +397,7 @@ static void init_idx(void) {
 #undef X
     for (int c = 0; c <= NBCAT; c++) { char k[16]; snprintf(k, sizeof k, "cat_%d", c + 1); I_catk[c] = idx_of(k);
         snprintf(k, sizeof k, "cpick_%d", c + 1); I_cpk[c] = idx_of(k); }
-    I_cat13 = idx_of("cat_13"); I_cat14 = idx_of("cat_14"); I_br_star = idx_of("br_star"); I_star1 = idx_of("star_1"); I_stpick = idx_of("stpick"); I_br_filter = idx_of("br_filter"); for (int k = 0; k < NFAV; k++) { char fk[12]; snprintf(fk, sizeof fk, "fav_%d", k); I_fav[k] = idx_of(fk); }
+    I_cat13 = idx_of("cat_13"); I_cat14 = idx_of("cat_14"); I_br_star = idx_of("br_star"); I_star1 = idx_of("star_1"); I_stpick = idx_of("stpick"); I_ftpick = idx_of("ftpick"); I_br_filter = idx_of("br_filter"); for (int k = 0; k < NFAV; k++) { char fk[12]; snprintf(fk, sizeof fk, "fav_%d", k); I_fav[k] = idx_of(fk); }
     I_cat1 = I_catk[0]; I_row1 = idx_of("row_1"); I_cpick1 = idx_of("cpick_1"); I_rpick1 = idx_of("rpick_1");
     for (int k = 0; k < NPRESET_KEYS; k++) PRESET_IDX[k] = idx_of(PRESET_KEYS[k]);
     static const char *CATKEY[NCATS] = {"", "voices", "winds", "brass", "strings", "bells", "synth", "air", "keys", "mallets", "pads", "world"};
@@ -579,7 +579,7 @@ static int cat_row(int i) { for (int c = 0; c <= NBCAT; c++) if (I_catk[c] == i)
 static int cat_pad(int i) { for (int c = 0; c <= NBCAT; c++) if (I_cpk[c] == i) return c; return -1; }
 static int is_cat_pad(int i) { return cat_pad(i) >= 0; }
 static int is_row_pad(int i) { return i >= I_rpick1 && i < I_rpick1 + ROWS; }
-static int is_pad(int i) { return is_cat_pad(i) || is_row_pad(i) || (i >= 0 && i == I_stpick); }
+static int is_pad(int i) { return is_cat_pad(i) || is_row_pad(i) || (i >= 0 && (i == I_stpick || i == I_ftpick)); }
 static int is_ui(int i) {   /* the browser's own controls and texts: never part of a sound, never saved */
     return i == I_sq_prev || i == I_sq_next || i == I_sq_name || i == I_sr_prev || i == I_sr_next || i == I_sr_name ||
            i == I_th_prev || i == I_th_next || i == I_th_name || i == I_ds_prev || i == I_ds_next || i == I_ds_name ||
@@ -720,6 +720,23 @@ static void pad(oxz_t *s, int i, float x) {
     double now = wall_s();
     if (now < s->quiet_until || (s->tap_t[i] > 0 && now - s->tap_t[i] < TAP_S)) return;
     s->tap_t[i] = now;
+    if (i == I_ftpick) {   /* the filter: only the starred presets (ALL if this bank has none), or back where the list was */
+        if (s->val[I_br_filter] < 0.5f) {
+            int m[NPRESET];
+            s->pre_view = s->view; s->pre_page = s->page;
+            s->val[I_br_filter] = 1.0f;
+            set_view(s, s->view != 0 && !members(s, m) ? 0 : s->view);
+        } else {
+            int m[NPRESET], np;
+            s->val[I_br_filter] = 0.0f;
+            s->view = s->pre_view < 0 ? 0 : s->pre_view > NBCAT ? NBCAT : s->pre_view;
+            np = pages(members(s, m));
+            s->page = s->pre_page < 0 ? 0 : s->pre_page >= np ? np - 1 : s->pre_page;
+        }
+        sync_browse(s);
+        s->rev++;
+        return;
+    }
     if (i == I_stpick) {   /* the star: the loaded preset in or out of the starred set; its tile lights from star_1_on */
         int cp = cur_preset(s), on = !starred(s, cp);
         set_starred(s, cp, on);

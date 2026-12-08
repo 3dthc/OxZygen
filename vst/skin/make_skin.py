@@ -943,6 +943,13 @@ def render_art():
             for k, st in enumerate(("off", "on")):
                 strip.paste(Image.open(os.path.join(folder, "star_tile_%s.png" % st)), (0, k * BTN_H))
             strip.save(os.path.join(folder, "star_meter.png"))
+            fbar = Image.open(os.path.join(folder, "bg_browse.png")).convert("RGBA").crop(
+                (STAR_X + 66 - BTN_W // 2, HEAD_Y - Y0 - BTN_H // 2, STAR_X + 66 + BTN_W // 2, HEAD_Y - Y0 + BTN_H // 2))
+            strip = Image.new("RGB", (BTN_W, 2 * BTN_H))
+            for k, st in enumerate(("off", "on")):   # the filter: the same 2-frame meter over a tap pad
+                t = fbar.copy(); t.alpha_composite(Image.open(os.path.join(folder, "filter_%s.png" % st)).convert("RGBA"))
+                strip.paste(t.convert("RGB"), (0, k * BTN_H))
+            strip.save(os.path.join(folder, "filter_meter.png"))
         b.close()
     os.remove(tmp)
 
@@ -1034,14 +1041,15 @@ def write_layout():
         'meter cx=%d cy=%d w=%d h=%d key=br_star strip=%s frames=2%s'
         % (STAR_X, HEAD_Y, BTN_W, BTN_H, art("star_meter.png", th), wh),
         # the filter, beside the star: lit when on, and the list shows only the starred presets
-        'button cx=%d cy=%d w=%d h=%d label="" key=br_filter img=%s img_on=%s%s'
-        % (STAR_X + 66, HEAD_Y, BTN_W, BTN_H, art("filter_off.png", th), art("filter_on.png", th), wh),
+        'meter cx=%d cy=%d w=%d h=%d key=br_filter strip=%s frames=2%s'
+        % (STAR_X + 66, HEAD_Y, BTN_W, BTN_H, art("filter_meter.png", th), wh),
         'readout cx=%d cy=%d w=150 h=%d label="" key=b_page box=0 tsize=24 tcolor=%s tweight=bold talign=right%s'
         % (px - 8 - 75, hy, PG_H, th["txt_dim"].lstrip("#"), wh),
         'readout cx=%d cy=%d w=%d h=%d label="" key=th_name box=0 tsize=24 tcolor=%s tweight=bold%s'
         % ((tx0 + tx1) // 2, tcy, tx1 - tx0 - 2 * THEME_PAD, ty1 - ty0 - 4, th["txt"].lstrip("#"), wh)])
     pad = "art/pad_%dx%d.png" % (BTN_W, BTN_H)   # the star's tap pad, over its tile (as the bank tiles have)
     L.append('button cx=%d cy=%d w=%d h=%d label="" key=stpick img=%s img_on=%s' % (STAR_X, HEAD_Y, BTN_W, BTN_H, pad, pad))
+    L.append('button cx=%d cy=%d w=%d h=%d label="" key=ftpick img=%s img_on=%s' % (STAR_X + 66, HEAD_Y, BTN_W, BTN_H, pad, pad))
     for r in range(NCAT):
         pad = "art/pad_%dx%d.png" % (CAT_CW, CAT_TH)
         L.append('button cx=%d cy=%d w=%d h=%d label="" key=cpick_%d img=%s img_on=%s'
@@ -1122,7 +1130,7 @@ def check_keys():
            ["%s_%s" % (x, c.lower()) for x in "ab" for c in CATS[1:]] + \
            ["p_name", "p_prev", "p_next", "b_head", "b_page", "pg_prev", "pg_next"] + \
            ["cat_%d" % i for i in range(1, NCAT + 1)] + ["row_%d" % i for i in range(1, 25)] + \
-           ["cpick_%d" % i for i in range(1, NCAT + 1)] + ["stpick"] + ["rpick_%d" % i for i in range(1, 25)]
+           ["cpick_%d" % i for i in range(1, NCAT + 1)] + ["stpick", "ftpick"] + ["rpick_%d" % i for i in range(1, 25)]
     missing = [k for k in used if k not in keys]
     if missing:
         raise SystemExit("make_skin: keys not in params.json: %s" % ", ".join(missing))
