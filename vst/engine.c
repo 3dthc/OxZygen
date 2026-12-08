@@ -380,7 +380,7 @@ static int I_br_star, I_br_filter, I_fav[NFAV], I_cat13, I_cat14, I_star1, I_stp
 static int I_preset, I_p_name, I_p_prev, I_p_next, I_b_head, I_b_page, I_pg_prev, I_pg_next, I_cat1, I_row1, I_cpick1, I_rpick1, I_catk[NBCAT + 1], I_cpk[NBCAT + 1];
 static int PRESET_IDX[NPRESET_KEYS];   /* PRESET_KEYS as parameter indices */
 #define ROWS 24                        /* presets on one page of the list: 3 columns of 8 */
-static const char *BCAT_NAME[NBCAT + 1] = {"ALL", "VOICES", "WINDS", "BRASS", "STRINGS", "BELLS", "SYNTH", "AIR", "NOIR", "ASTRO", "GEMS", "KEYS", "PADS", "WORLD", "SEQS", "SCAPES"};
+static const char *BCAT_NAME[NBCAT + 1] = {"ALL", "VOICES", "WINDS", "BRASS", "STRINGS", "BELLS", "SYNTH", "AIR", "NOIR", "ASTRO", "GEMS", "KEYS", "PADS", "WORLD", "SEQUENCES", "SOUNDSCAPES"};
 static int g_idx_done;
 static void init_idx(void) {
     if (g_idx_done) return;
@@ -395,7 +395,7 @@ static void init_idx(void) {
     X(br_cat); X(br_preset); X(br_none);
     X(preset); X(p_name); X(p_prev); X(p_next); X(b_head); X(b_page); X(pg_prev); X(pg_next);
 #undef X
-    for (int c = 0; c <= NBCAT; c++) { char k[16]; snprintf(k, sizeof k, "cat_%d", c + 1); I_catk[c] = idx_of(k);
+    for (int c = 0; c <= NBCAT; c++) { char k[16]; snprintf(k, sizeof k, c < 14 ? "cat_%d" : "catw_%d", c < 14 ? c + 1 : c - 13); I_catk[c] = idx_of(k);   /* SEQUENCES and SOUNDSCAPES: full-width tiles */
         snprintf(k, sizeof k, "cpick_%d", c + 1); I_cpk[c] = idx_of(k); }
     I_cat13 = idx_of("cat_13"); I_cat14 = idx_of("cat_14"); I_br_star = idx_of("br_star"); I_star1 = idx_of("star_1"); I_stpick = idx_of("stpick"); I_ftpick = idx_of("ftpick"); I_br_filter = idx_of("br_filter"); for (int k = 0; k < NFAV; k++) { char fk[12]; snprintf(fk, sizeof fk, "fav_%d", k); I_fav[k] = idx_of(fk); }
     I_cat1 = I_catk[0]; I_row1 = idx_of("row_1"); I_cpick1 = idx_of("cpick_1"); I_rpick1 = idx_of("rpick_1");
@@ -500,7 +500,7 @@ static const char *KNOB_NAMES[NSOUNDS][3] = {   /* every sound: a name for each 
     {"Cutoff", "Swell", "Chorus"},
     {"Density", "Drift", "Width"},
     {"Grain", "Pitch", "Smear"},
-    {"Shape", "Breath", "Tone"},
+    {"Vibrato", "Breath", "Tone"},
     {"Decay", "Shimmer", "Tone"},
     {"Decay", "Shimmer", "Tone"},
     {"Decay", "Shimmer", "Tone"},
@@ -760,7 +760,8 @@ static void upper(char *b) { for (; *b; b++) if (*b >= 'a' && *b <= 'z') *b -= 3
 /* the browser's texts and lit rows */
 static int ui_text(oxz_t *s, int i, int on, char *b, int n) {
     int cur = cur_preset(s), len;
-    if (i == I_p_name) len = snprintf(b, n, "%s", PRESET_NAME[cur]);
+    if (i == I_p_name) { const char *sp = strchr(PRESET_NAME[cur], ' ');   /* PLAYER: the name without its bank tag, so it fits */
+        len = snprintf(b, n, "%s", cur > 0 && sp ? sp + 1 : PRESET_NAME[cur]); }
     else if (i == I_ds_name) len = snprintf(b, n, "%s", DSYNC_NAME[sync_ix(s->val[I_dl_sync], NDSYNC)]);
     else if (i == I_ms_name) len = snprintf(b, n, "%s", MSYNC_NAME[sync_ix(s->val[I_mo_sync], NMSYNC)]);
     else if (i == I_sq_name) len = snprintf(b, n, "%s", SEQ_NAME[sync_ix(s->val[I_seq], NSEQ)]);
@@ -783,7 +784,7 @@ static int ui_text(oxz_t *s, int i, int on, char *b, int n) {
         if (on) return snprintf(b, n, "%d", pr >= 0 && pr == cur);
         if (pr < 0) return snprintf(b, n, " ");
         const char *nm = PRESET_NAME[pr], *sp = strchr(nm, ' ');
-        len = snprintf(b, n, "%s", s->view && PRESET_CAT[pr] >= 0 && sp ? sp + 1 : nm);   /* a category's list: no prefix */
+        len = snprintf(b, n, "%s", PRESET_CAT[pr] >= 0 && sp ? sp + 1 : nm);   /* no bank tag: tagged names do not fit a row */
     } else return 0;
     if (len > 0) upper(b);
     return len;

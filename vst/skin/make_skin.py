@@ -164,7 +164,7 @@ def art(name, th=None):
     return "art/%s%s" % (d + "/" if d else "", name)
 
 VENT_LEVELS = 24                     # the vents' glow: 24 steps, cut from the PLAYER background (440 x 384 px each)
-SEQ_BOXES = [("sq", "SEQ", 54, (494, 610, 664, 642)), ("sr", "RATE", 66, (750, 610, 852, 642))]   # 0.8.3: the sequencer's pickers, under the gills
+SEQ_BOXES = [("sq", "SEQ", 54, (484, 610, 640, 642)), ("sr", "RATE", 66, (722, 610, 858, 642))]   # 0.8.3: the sequencer's pickers, under the gills
 MIST = False  # mist off the gills: tried in 0.8.3, read as a smudge (a still picture per level cannot drift), so left out
 VENT_BOX = (420, 236, 860, 620)       # x0, y0, x1, y1 (screen): between the wall panels, under the preset strip
 GILLS = 14
@@ -190,9 +190,11 @@ STRIP_PAD = 64                         # the arrow pads' width
 CAT_BOX = (40, 182, 300, 682)          # the LCD panels (screen)
 ROW_BOX = (320, 182, 1240, 682)
 LIST_Y, LIST_TH, LIST_GAP = 228, 46, 8 # the first row's top, row height, gap (8 rows end at 228 + 8*46 + 7*8 = 652)
-CAT_LIST = (52, 201, 236)                # the category grid, centred in its panel below the CATEGORY caption (0.8.4)           # x, y, width: 1 column
-NCAT, CAT_COLS, NCAT_ROWS, CAT_TH, CAT_GAP = 16, 2, 8, 42, 8   # ALL + 15 categories (PADS, WORLD, SEQUENCES, SCAPES: 0.8.3): two columns of 8
-CAT_CW = (236 - (CAT_COLS - 1) * CAT_GAP) // CAT_COLS   # a category tile: 2 columns of 6, so the names stay big  # ALL + 11 categories (NOIR, ASTRO, GEMS, KEYS in 0.7.6): two columns of 6 rows, ending at 228 + 6*56 + 5*10 = 614
+CAT_LIST = (46, 201, 248)                # the category grid, centred in its panel below the CATEGORY caption (0.8.4)           # x, y, width: 1 column
+NCAT, CAT_COLS, NCAT_ROWS, CAT_TH, CAT_GAP = 14, 2, 7, 42, 8   # ALL + 13 banks in two columns of 7; SEQUENCES and SOUNDSCAPES below, full width
+NCATW = 2   # the full-width bank tiles (their names are too long for half a row)
+CAT_TS = 28   # bank names: every one fits its tile at this size (MPC squeezes a name that does not)   # ALL + 15 categories (PADS, WORLD, SEQUENCES, SCAPES: 0.8.3): two columns of 8
+CAT_CW = (CAT_LIST[2] - (CAT_COLS - 1) * CAT_GAP) // CAT_COLS   # a category tile: 2 columns of 6, so the names stay big  # ALL + 11 categories (NOIR, ASTRO, GEMS, KEYS in 0.7.6): two columns of 6 rows, ending at 228 + 6*56 + 5*10 = 614
 ROW_LIST = (332, LIST_Y, 896, 3)       # x, y, width, columns
 ROW_COL_GAP = LIST_GAP              # the list widget uses one gap both ways
 HEAD_Y = 132                          # the top bar's centre line (BROWSE, THEME)
@@ -201,7 +203,7 @@ STAR_X = HEAD_DIV + 16 + 30           # the star (BROWSE | star filter), 60 px w
 BTN_W, BTN_H = 60, 42                 # the star and filter buttons: rounded boxes
 PG_W, PG_H = 52, 30                    # page up / down pads, top right of the presets panel
 BR_R = 14                              # BROWSE's two small knobs (BANK under the categories, PRESET in the list header)
-HEAD_W = 260                           # the list heading ("STRINGS  12 PRESETS" fits); the PRESET knob takes the room after it
+HEAD_W = 330                           # the list heading ("SOUNDSCAPES   29 PRESETS" fits); the PRESET knob takes the room after it
 THEME_BOX = (1000, 116, 1234, 148)     # the theme picker, right of the THEME heading (screen)
 THEME_PAD = 44   # 58: 126 px x 128 frames = 16128 px; 59 hits the 16384 limit and drifts on the device
 
@@ -233,7 +235,7 @@ KNOB_LABELS = {"Off": ["", "", ""], "Choir": ["Vowel", "Spread", "Attack"], "Vow
                "Pad Breath": ["Cutoff", "Breath", "Chorus"], "Pad Glass": ["Swell", "Shimmer", "Tone"], "Pad Sustain": ["Ensemble", "Swell", "Tone"],
                "Synth Lead": ["Cutoff", "Glide", "Chorus"], "Synth Brass": ["Cutoff", "Bloom", "Chorus"],
                "Wind": ["Density", "Drift", "Width"], "Texture": ["Grain", "Pitch", "Smear"],
-               "Harmonica": ["Shape", "Breath", "Tone"],   # Shape and Breath are not wired to the harmonica yet (flagged)
+               "Harmonica": WIND3,   # winds: knob 1 is vibrato depth
                **{x: ["Decay", "Shimmer", "Tone"] for x in ("Piano", "E-Piano", "Harp", "Glockenspiel", "Hand Chimes", "Kalimba", "Marimba", "Mbira", "Dan Tranh",
                                                             "Guitar", "Sitar", "Balafon", "Frame Drum", "Gong", "Harpsichord", "Hand Bells")},
                "Shehnai": WIND3, "Organ": ["Swell", "Shimmer", "Tone"],
@@ -851,7 +853,8 @@ def render_art():
             # so each is cut from the LCD it sits on (rows are 54 px apart, a multiple of the 3 px scanlines, so one cut
             # fits every row of a column)
             lcd = Image.open(os.path.join(out, "bg_browse.png")).convert("RGBA")
-            for kind, x, w, solid, th_ in (("cat", CAT_LIST[0], CAT_CW, True, CAT_TH), ("row", ROW_LIST[0], row_col_w(), False, LIST_TH)):
+            for kind, x, w, solid, th_ in (("cat", CAT_LIST[0], CAT_CW, True, CAT_TH), ("catw", CAT_LIST[0], CAT_LIST[2], True, CAT_TH),
+                                           ("row", ROW_LIST[0], row_col_w(), False, LIST_TH)):
                 under = lcd.crop((x, LIST_Y - Y0, x + w, LIST_Y - Y0 + th_))
                 for on in (0, 1):
                     pg.set_content("<style>body{margin:0;background:transparent}</style>" + row_html(on, w, th_, solid))
@@ -916,11 +919,12 @@ def render_art():
             def med(x0, y0, x1, y1):
                 px = [im.getpixel((x, y)) for x in range(x0, x1, 3) for y in range(y0, y1, 3)]
                 return tuple(int(statistics.median(p[i] for p in px)) for i in range(3))
-            return med(CAT_LIST[0], CAT_LIST[1], CAT_LIST[0] + 236, CAT_LIST[1] + 300)
+            return med(CAT_LIST[0], CAT_LIST[1], CAT_LIST[0] + CAT_LIST[2], CAT_LIST[1] + 300)
         for folder in (ART, os.path.join(ART, "navy")):
             os.makedirs(folder, exist_ok=True)
             rgb = _panel_rgb(folder)
             Image.new("RGBA", (CAT_CW, CAT_TH), rgb + (255,)).save(os.path.join(folder, "cat_off.png"))
+            Image.new("RGBA", (CAT_LIST[2], CAT_TH), rgb + (255,)).save(os.path.join(folder, "catw_off.png"))
             Image.new("RGBA", (row_col_w(), LIST_TH), rgb + (255,)).save(os.path.join(folder, "row_off.png"))
         for th_ in THEMES:
             folder = os.path.join(ART, th_["dir"]) if th_["dir"] else ART
@@ -939,17 +943,17 @@ def render_art():
             for st in ("off", "on"):
                 t = bar.copy(); t.alpha_composite(Image.open(os.path.join(folder, "star_%s.png" % st)).convert("RGBA"))
                 t.convert("RGB").save(os.path.join(folder, "star_tile_%s.png" % st))
-            strip = Image.new("RGB", (BTN_W, 2 * BTN_H))
+            ms = Image.new("RGB", (BTN_W, 2 * BTN_H))
             for k, st in enumerate(("off", "on")):
-                strip.paste(Image.open(os.path.join(folder, "star_tile_%s.png" % st)), (0, k * BTN_H))
-            strip.save(os.path.join(folder, "star_meter.png"))
+                ms.paste(Image.open(os.path.join(folder, "star_tile_%s.png" % st)), (0, k * BTN_H))
+            ms.save(os.path.join(folder, "star_meter.png"))
             fbar = Image.open(os.path.join(folder, "bg_browse.png")).convert("RGBA").crop(
                 (STAR_X + 66 - BTN_W // 2, HEAD_Y - Y0 - BTN_H // 2, STAR_X + 66 + BTN_W // 2, HEAD_Y - Y0 + BTN_H // 2))
-            strip = Image.new("RGB", (BTN_W, 2 * BTN_H))
+            ms = Image.new("RGB", (BTN_W, 2 * BTN_H))
             for k, st in enumerate(("off", "on")):   # the filter: the same 2-frame meter over a tap pad
                 t = fbar.copy(); t.alpha_composite(Image.open(os.path.join(folder, "filter_%s.png" % st)).convert("RGBA"))
-                strip.paste(t.convert("RGB"), (0, k * BTN_H))
-            strip.save(os.path.join(folder, "filter_meter.png"))
+                ms.paste(t.convert("RGB"), (0, k * BTN_H))
+            ms.save(os.path.join(folder, "filter_meter.png"))
         b.close()
     os.remove(tmp)
 
@@ -961,7 +965,7 @@ def row_col_w():
 
 def pad_sizes():
     return {(STRIP_PAD, STRIP[3] - STRIP[1]), (CAT_CW, CAT_TH), (row_col_w(), LIST_TH), (PG_W, PG_H),
-            (THEME_PAD, THEME_BOX[3] - THEME_BOX[1]), (BTN_W, BTN_H)} | {(30, b[3] - b[1]) for *_, b in SEQ_BOXES}
+            (THEME_PAD, THEME_BOX[3] - THEME_BOX[1]), (BTN_W, BTN_H), (CAT_LIST[2], CAT_TH)} | {(30, b[3] - b[1]) for *_, b in SEQ_BOXES}
 
 
 # --- layout.conf ----------------------------------------------------------------------------------------
@@ -991,12 +995,12 @@ def write_layout():
                           "meter cx=%d cy=%d w=%d h=%d key=orb strip=%s frames=%d%s"
                           % ((vx0 + vx1) // 2, (vy0 + vy1) // 2, vx1 - vx0, vy1 - vy0, art("vents.png", th), VENT_LEVELS, w)] +
                          [knob(th, w, key, label, cx, cy_, PLAYER_R, PLAYER_VS, PLAYER_BW, chamber=True) for key, label, cx, cy_ in PLAYER["knobs"]] +
-                         ['readout cx=640 cy=%d w=%d h=%d label="" key=p_name box=0 tsize=34 tcolor=%s tweight=bold%s'
+                         ['readout cx=640 cy=%d w=%d h=%d label="" key=p_name box=0 tsize=30 tcolor=%s tweight=bold%s'
                           % (cy, x1 - x0 - 2 * STRIP_PAD, ph - 4, th["txt"].lstrip("#"), w)])
     for key, cx in (("p_prev", x0 + STRIP_PAD // 2), ("p_next", x1 - STRIP_PAD // 2)):
         pad = "art/pad_%dx%d.png" % (STRIP_PAD, ph)
         L.append('button cx=%d cy=%d w=%d h=%d label="" key=%s img=%s img_on=%s' % (cx, cy, STRIP_PAD, ph, key, pad, pad))
-    themed(lambda th, w: ['readout cx=%d cy=%d w=%d h=%d label="" key=%s_name box=0 tsize=22 tcolor=%s tweight=bold%s'
+    themed(lambda th, w: ['readout cx=%d cy=%d w=%d h=%d label="" key=%s_name box=0 tsize=22 tpad=2 tcolor=%s tweight=bold%s'
                           % ((b[0] + b[2]) // 2, (b[1] + b[3]) // 2, b[2] - b[0] - 48, b[3] - b[1] - 4, p, th["txt"].lstrip("#"), w)
                           for p, _, _, b in SEQ_BOXES])
     for p, _, _, (x0_, y0_, x1_, y1_) in SEQ_BOXES:
@@ -1018,12 +1022,15 @@ def write_layout():
     tcy = (ty0 + ty1) // 2
     themed(lambda th, wh: [
         "art file=%s fit=stretch%s" % (art("bg_browse.png", th), wh),
-        "list x=%d y=%d w=%d h=%d key=cat cols=%d rows=%d order=cols tap=no th=%d gap=%d tsize=30 tcolor=%s tweight=bold "
-        "talign=left tx=12 img=%s img_on=%s%s" % (cx_, cy_, cw_, NCAT_ROWS * CAT_TH + (NCAT_ROWS - 1) * CAT_GAP, CAT_COLS, NCAT_ROWS, CAT_TH, CAT_GAP, th["txt"].lstrip("#"),
-                                                  art("cat_off.png", th), art("cat_on.png", th), wh),
-        "list x=%d y=%d w=%d h=%d key=row cols=%d rows=8 order=cols tap=no th=%d gap=%d tsize=30 tcolor=%s "
-        "tweight=semibold talign=left tx=14 img=%s img_on=%s%s" % (x, y, w, rows_h, cols, LIST_TH, LIST_GAP,
-                                                                  th["row_tx"].lstrip("#"), art("row_off.png", th),
+        "list x=%d y=%d w=%d h=%d key=catw cols=1 rows=%d order=cols tap=no th=%d gap=%d tsize=%d tcolor=%s tweight=bold "
+        "talign=left tx=10 ttw=%d img=%s img_on=%s%s" % (cx_, cy_ + NCAT_ROWS * (CAT_TH + CAT_GAP), cw_, NCATW * CAT_TH + (NCATW - 1) * CAT_GAP, NCATW,
+                                                  CAT_TH, CAT_GAP, CAT_TS, th["txt"].lstrip("#"), cw_ - 22, art("catw_off.png", th), art("catw_on.png", th), wh),
+        "list x=%d y=%d w=%d h=%d key=cat cols=%d rows=%d order=cols tap=no th=%d gap=%d tsize=%d tcolor=%s tweight=bold "
+        "talign=left tx=10 ttw=%d img=%s img_on=%s%s" % (cx_, cy_, cw_, NCAT_ROWS * CAT_TH + (NCAT_ROWS - 1) * CAT_GAP, CAT_COLS, NCAT_ROWS, CAT_TH, CAT_GAP, CAT_TS, th["txt"].lstrip("#"),
+                                                  (cw_ - CAT_GAP) // CAT_COLS - 12, art("cat_off.png", th), art("cat_on.png", th), wh),
+        "list x=%d y=%d w=%d h=%d key=row cols=%d rows=8 order=cols tap=no th=%d gap=%d tsize=26 tcolor=%s "
+        "tweight=semibold talign=left tx=10 ttw=%d img=%s img_on=%s%s" % (x, y, w, rows_h, cols, LIST_TH, LIST_GAP,
+                                                                  th["row_tx"].lstrip("#"), (w - (cols - 1) * LIST_GAP) // cols - 12, art("row_off.png", th),
                                                                   art("row_on.png", th), wh),
         'readout cx=%d cy=%d w=%d h=%d label="" key=b_head box=0 tsize=24 tcolor=%s tweight=bold talign=left%s'
         % (ROW_BOX[0] + 18 + HEAD_W // 2, hy, HEAD_W, PG_H, th["txt_dim"].lstrip("#"), wh),
@@ -1031,7 +1038,7 @@ def write_layout():
         # wheel and the Q-Link screen follow a parameter that some control on the page shows, so these give the two
         # Q-Links (bank, preset) their controls; a tap on them only selects them.
         'knob cx=%d cy=%d r=%d label="BANK" key=br_cat strip=art/clear%d.png ns=0 vs=0 bw=%d%s'
-        % (cx_ + cw_ // 2, (cy_ + NCAT_ROWS * CAT_TH + (NCAT_ROWS - 1) * CAT_GAP + CAT_BOX[3]) // 2, BR_R, BR_R, cw_, wh),
+        % (cx_ + cw_ // 2, (cy_ + (NCAT_ROWS + NCATW) * (CAT_TH + CAT_GAP) - CAT_GAP + CAT_BOX[3]) // 2, BR_R, BR_R, cw_, wh),
         'knob cx=%d cy=%d r=%d label="PRESET" key=br_preset strip=art/clear%d.png ns=0 vs=0 bw=%d%s'
         % ((ROW_BOX[0] + 18 + HEAD_W + 16 + px - 166) // 2, hy, BR_R, BR_R, (px - 166) - (ROW_BOX[0] + 18 + HEAD_W + 16), wh),
         # and the do-nothing control that fills BROWSE's other Q-Link slots (over the heading's text, which takes no taps)
@@ -1055,6 +1062,10 @@ def write_layout():
         L.append('button cx=%d cy=%d w=%d h=%d label="" key=cpick_%d img=%s img_on=%s'
                  % (cx_ + (r // NCAT_ROWS) * (CAT_CW + CAT_GAP) + CAT_CW // 2, cy_ + (r % NCAT_ROWS) * (CAT_TH + CAT_GAP) + CAT_TH // 2,
                     CAT_CW, CAT_TH, r + 1, pad, pad))
+    padw = "art/pad_%dx%d.png" % (CAT_LIST[2], CAT_TH)
+    for r in range(NCATW):   # the full-width tiles' pads: banks 15 and 16
+        L.append('button cx=%d cy=%d w=%d h=%d label="" key=cpick_%d img=%s img_on=%s'
+                 % (cx_ + CAT_LIST[2] // 2, cy_ + (NCAT_ROWS + r) * (CAT_TH + CAT_GAP) + CAT_TH // 2, CAT_LIST[2], CAT_TH, NCAT + r + 1, padw, padw))
     for c in range(cols):
         for r in range(8):
             pad = "art/pad_%dx%d.png" % (cw, LIST_TH)
@@ -1129,8 +1140,8 @@ def check_keys():
            ["%s_%s" % (p, x) for p, *_ in SEQ_BOXES for x in ("prev", "next", "name")] + \
            ["%s_%s" % (x, c.lower()) for x in "ab" for c in CATS[1:]] + \
            ["p_name", "p_prev", "p_next", "b_head", "b_page", "pg_prev", "pg_next"] + \
-           ["cat_%d" % i for i in range(1, NCAT + 1)] + ["row_%d" % i for i in range(1, 25)] + \
-           ["cpick_%d" % i for i in range(1, NCAT + 1)] + ["stpick", "ftpick"] + ["rpick_%d" % i for i in range(1, 25)]
+           ["cat_%d" % i for i in range(1, NCAT + 1)] + ["catw_1", "catw_2"] + ["row_%d" % i for i in range(1, 25)] + \
+           ["cpick_%d" % i for i in range(1, NCAT + NCATW + 1)] + ["stpick", "ftpick"] + ["rpick_%d" % i for i in range(1, 25)]
     missing = [k for k in used if k not in keys]
     if missing:
         raise SystemExit("make_skin: keys not in params.json: %s" % ", ".join(missing))
