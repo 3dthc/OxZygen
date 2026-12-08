@@ -932,6 +932,13 @@ def render_art():
             _box(folder, "star_on.png", _star_icon, True, _hex_rgb(th_["acc"]))
             _box(folder, "filter_off.png", _funnel_icon, None, head)
             _box(folder, "filter_on.png", _funnel_icon, True, _hex_rgb(th_["acc"]))
+            # the star is a one-cell tile (it lights the way a bank tile does); MPC flattens a tile's picture onto a solid
+            # colour, so its pictures carry the top bar they sit on
+            bar = Image.open(os.path.join(folder, "bg_browse.png")).convert("RGBA").crop(
+                (STAR_X - BTN_W // 2, HEAD_Y - Y0 - BTN_H // 2, STAR_X + BTN_W // 2, HEAD_Y - Y0 + BTN_H // 2))
+            for st in ("off", "on"):
+                t = bar.copy(); t.alpha_composite(Image.open(os.path.join(folder, "star_%s.png" % st)).convert("RGBA"))
+                t.convert("RGB").save(os.path.join(folder, "star_tile_%s.png" % st))
         b.close()
     os.remove(tmp)
 
@@ -943,7 +950,7 @@ def row_col_w():
 
 def pad_sizes():
     return {(STRIP_PAD, STRIP[3] - STRIP[1]), (CAT_CW, CAT_TH), (row_col_w(), LIST_TH), (PG_W, PG_H),
-            (THEME_PAD, THEME_BOX[3] - THEME_BOX[1])} | {(30, b[3] - b[1]) for *_, b in SEQ_BOXES}
+            (THEME_PAD, THEME_BOX[3] - THEME_BOX[1]), (BTN_W, BTN_H)} | {(30, b[3] - b[1]) for *_, b in SEQ_BOXES}
 
 
 # --- layout.conf ----------------------------------------------------------------------------------------
@@ -1020,8 +1027,9 @@ def write_layout():
         'knob cx=%d cy=%d r=%d label="-" key=br_none strip=art/clear%d.png ns=0 vs=0 bw=%d%s'
         % (ROW_BOX[0] + 18 + 40, hy, BR_R, BR_R, 2 * BR_R + 10, wh),
         # the star: a tap toggles the loaded preset in or out of STARRED; lit when it is starred
-        'button cx=%d cy=%d w=%d h=%d label="" key=br_star img=%s img_on=%s%s'
-        % (STAR_X, HEAD_Y, BTN_W, BTN_H, art("star_off.png", th), art("star_on.png", th), wh),
+        'list x=%d y=%d w=%d h=%d key=star cols=1 rows=1 tap=no th=%d gap=0 tsize=10 tcolor=%s img=%s img_on=%s%s'
+        % (STAR_X - BTN_W // 2, HEAD_Y - BTN_H // 2, BTN_W, BTN_H, BTN_H, th["txt"].lstrip("#"),
+           art("star_tile_off.png", th), art("star_tile_on.png", th), wh),
         # the filter, beside the star: lit when on, and the list shows only the starred presets
         'button cx=%d cy=%d w=%d h=%d label="" key=br_filter img=%s img_on=%s%s'
         % (STAR_X + 66, HEAD_Y, BTN_W, BTN_H, art("filter_off.png", th), art("filter_on.png", th), wh),
@@ -1029,6 +1037,8 @@ def write_layout():
         % (px - 8 - 75, hy, PG_H, th["txt_dim"].lstrip("#"), wh),
         'readout cx=%d cy=%d w=%d h=%d label="" key=th_name box=0 tsize=24 tcolor=%s tweight=bold%s'
         % ((tx0 + tx1) // 2, tcy, tx1 - tx0 - 2 * THEME_PAD, ty1 - ty0 - 4, th["txt"].lstrip("#"), wh)])
+    pad = "art/pad_%dx%d.png" % (BTN_W, BTN_H)   # the star's tap pad, over its tile (as the bank tiles have)
+    L.append('button cx=%d cy=%d w=%d h=%d label="" key=stpick img=%s img_on=%s' % (STAR_X, HEAD_Y, BTN_W, BTN_H, pad, pad))
     for r in range(NCAT):
         pad = "art/pad_%dx%d.png" % (CAT_CW, CAT_TH)
         L.append('button cx=%d cy=%d w=%d h=%d label="" key=cpick_%d img=%s img_on=%s'
@@ -1109,7 +1119,7 @@ def check_keys():
            ["%s_%s" % (x, c.lower()) for x in "ab" for c in CATS[1:]] + \
            ["p_name", "p_prev", "p_next", "b_head", "b_page", "pg_prev", "pg_next"] + \
            ["cat_%d" % i for i in range(1, NCAT + 1)] + ["row_%d" % i for i in range(1, 25)] + \
-           ["cpick_%d" % i for i in range(1, NCAT + 1)] + ["rpick_%d" % i for i in range(1, 25)]
+           ["cpick_%d" % i for i in range(1, NCAT + 1)] + ["star_1", "stpick"] + ["rpick_%d" % i for i in range(1, 25)]
     missing = [k for k in used if k not in keys]
     if missing:
         raise SystemExit("make_skin: keys not in params.json: %s" % ", ".join(missing))
