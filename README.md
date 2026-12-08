@@ -21,7 +21,7 @@ atmospheric strings, bells, Juno-style synths, soundscapes and textures, inside 
 - 400 presets tagged by category (VOX, WND, BRS, STR, BEL, SYN, AIR, NOIR, ASTRO, GEMS, KEY, PAD, WLD, SEQ, SCP): beds and textures, up-front leads, keys,
   plucks, basses and stabs that carry a track alone, NOIR (sad keys, crying leads, muffled pads), ASTRO (dark flutes,
   far-off bells, spacey leads), GEMS (soft warm bells, sparkling keys, high reed-and-synth leads), PADS (the five pad
-  sounds as the main voice), WORLD (sitar, shehnai, balafon, frame drum, gong, didgeridoo, mbira, dan tranh), SEQUENCES
+  sounds as the main voice), WORLD (sitar, shehnai, balafon, frame drum, gong, didgeridoo, mbira, dan tranh), SEQS
   (tempo-synced patterns) and SCAPES (textures, soundscapes, FX); gothic horror and classical colours throughout
 - Sequencer: SEQ (Up, Down, Up-Down, Random, Chord, Pulse, Broken) and RATE pickers under the vents on PLAYER, locked to
   MPC's tempo
@@ -52,7 +52,7 @@ Needs about 169 MB free on the internal drive; OxZygen uses about 169 MB of RAM 
   Velocity, Breath, Attack, Release on the left wall; Air, Filter, Lo-Fi, Motion on the right; the chamber's vents
   in the middle glow with the sound.
   The mod wheel adds movement on every sound (vibrato, drift, filter, shimmer).
-- **Browse**: the categories on the left (All, Voices, Winds, Brass, Strings, Bells, Synth, Air, Noir, Astro, Gems, Keys, Pads, World, Sequences, Scapes), that category's
+- **Browse**: the categories on the left (All, Voices, Winds, Brass, Strings, Bells, Synth, Air, Noir, Astro, Gems, Keys, Pads, World, Seqs, Scapes), that category's
   presets on the right; tap one to load it. ▲ ▼ turn the pages of a long list.
 - **Sound**: two slots. Pick a category, then a sound, an octave, and its three knobs (their names follow the sound) and Level.
 - **FX**: reverb, ping-pong delay, drive, A4 Tune (415–466 Hz reference pitch), and a sub that follows the lowest note
