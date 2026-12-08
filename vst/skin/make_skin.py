@@ -189,15 +189,15 @@ PLAYER_R, PLAYER_VS, PLAYER_BW = 58, 30, 150
 STRIP = (410, 178, 870, 222)           # x0, y0, x1, y1 (screen): ~16 px clear of the wordmark above and the orb's ticks (238) below
 STRIP_PAD = 64                         # the arrow pads' width
 
-# BROWSE page: categories on the left, that category's presets on the right (3 columns of 8), one LCD each
-CAT_BOX = (40, 182, 396, 682)          # the LCD panels (screen)
-ROW_BOX = (416, 182, 1240, 682)
+# BROWSE page: categories on the left, that category's presets on the right (3 columns of 8; 25 px names: 8 of 400 are squeezed up to 6% by MPC, too little to see), one LCD each
+CAT_BOX = (40, 182, 384, 682)          # the LCD panels (screen)
+ROW_BOX = (404, 182, 1240, 682)
 LIST_Y, LIST_TH, LIST_GAP = 228, 46, 8 # the first row's top, row height, gap (8 rows end at 228 + 8*46 + 7*8 = 652)
-CAT_LIST = (52, LIST_Y, 332)                # the category grid, centred in its panel below the CATEGORY caption (0.8.4)           # x, y, width: 1 column
+CAT_LIST = (52, LIST_Y, 320)                # the category grid, centred in its panel below the CATEGORY caption (0.8.4)           # x, y, width: 1 column
 NCAT, CAT_COLS, NCAT_ROWS, CAT_TH, CAT_GAP = 16, 2, 8, LIST_TH, LIST_GAP   # ALL + 15 banks in two columns of 8, lined up with the preset rows
-CAT_TS = 22   # bank names: every one (SOUNDSCAPES the longest) fits its tile at this size (MPC squeezes a name that does not)   # ALL + 15 categories (PADS, WORLD, SEQUENCES, SCAPES: 0.8.3): two columns of 8
+CAT_TS = 23   # bank names: big; SOUNDSCAPES (the longest) is squeezed ~4% by MPC, too little to see (MPC squeezes a name that does not)   # ALL + 15 categories (PADS, WORLD, SEQUENCES, SCAPES: 0.8.3): two columns of 8
 CAT_CW = (CAT_LIST[2] - (CAT_COLS - 1) * CAT_GAP) // CAT_COLS   # a category tile: 2 columns of 6, so the names stay big  # ALL + 11 categories (NOIR, ASTRO, GEMS, KEYS in 0.7.6): two columns of 6 rows, ending at 228 + 6*56 + 5*10 = 614
-ROW_LIST = (428, LIST_Y, 800, 3)       # x, y, width, columns
+ROW_LIST = (416, LIST_Y, 812, 3)       # x, y, width, columns
 ROW_COL_GAP = LIST_GAP              # the list widget uses one gap both ways
 HEAD_Y = 132                          # the top bar's centre line (BROWSE, THEME)
 HEAD_DIV = 172                        # the divider after BROWSE; the star and filter follow it
@@ -206,7 +206,7 @@ BTN_W, BTN_H = 60, 42                 # the star and filter buttons: rounded box
 PG_W, PG_H = 52, 30                    # page up / down pads, top right of the presets panel
 BR_R = 14                              # BROWSE's two small knobs (BANK under the categories, PRESET in the list header)
 HEAD_W = 330                           # the list heading ("SOUNDSCAPES   29 PRESETS" fits); the PRESET knob takes the room after it
-THEME_BOX = (1000, 116, 1234, 148)     # the theme picker, right of the THEME heading (screen)
+THEME_BOX = (950, 110, 1234, 154)      # the theme picker, right of the THEME heading (screen; bigger in 0.8.3)
 THEME_PAD = 44   # 58: 126 px x 128 frames = 16128 px; 59 hits the 16384 limit and drifts on the device
 
 # SOUND page: slots A and B side by side, each a 610 x 600 panel
@@ -310,15 +310,24 @@ FX2 = [("env", "Envelope", [("env_decay", "Decay"), ("env_sustain", "Sustain")],
        ("flt", "Filter", [("flt_res", "Resonance"), ("flt_lfo", "LFO Depth"), ("flt_rate", "LFO Rate")], 20, 406),
        ("syn", "Synth", [("syn_detune", "Detune"), ("syn_sub", "Sub"), ("syn_fenv", "Filter Env")], 650, 406)]
 WAVE_BOX = ("wv", "WAVE", (900, 424, 1238, 456))   # the synth's Wave picker (AS DESIGNED is long)
-FXP_PILLS = [("fxp_1", "FX 1", 0, (448, 118, 532, 150)), ("fxp_2", "FX 2", 1, (540, 118, 624, 150))]
+# FX and FX 2 are two Q-Link sub-pages of the FX tab (MPC's own: tap FX again for FX 2)
+FX_PAGES = ("FX", "FX 2")
+# each FX 2 panel's picture: a small LCD at its left (a filmstrip meter on an engine-quantised key), its knobs to the right
+FX2_VIS = {"env": ("env_view", 36), "vib": ("vib_view", 25), "flt": ("flt_view", 25), "syn": ("wave_view", 4)}
+
+
+def fx2_vis_box(p):
+    for q, name, ks, x0, y0 in FX2:
+        if q == p:
+            return (x0 + 22, y0 + 100, x0 + (262 if len(ks) == 2 else 182), y0 + 220)
 
 
 def fx2_knobs():
     out = []
     for p, name, ks, x0, y0 in FX2:
-        step = 610 // (len(ks) + 1)
-        for i, (k, lab) in enumerate(ks):
-            out.append((k, lab, x0 + step * (i + 1), y0 + 160))
+        xs = (360, 510) if len(ks) == 2 else (262, 392, 522)
+        for (k, lab), dx in zip(ks, xs):
+            out.append((k, lab, x0 + dx, y0 + 160))
     return out   # Motion: Sub / Output's row (Drive / Tuning's title is long)   # Sub / Output has 4 knobs 122 px apart
 
 
@@ -707,7 +716,7 @@ def bg_browse():
     h.append("<div class='heading nl' style='left:46px;top:%dpx;width:%dpx'>BROWSE</div>"
              % (HEAD_Y - Y0 - 12, HEAD_DIV - 12 - 46))
     h.append("<div class='rule' style='position:absolute;left:%dpx;top:%dpx;width:2px;height:30px'></div>" % (HEAD_DIV, HEAD_Y - Y0 - 15))
-    h.append("<div class='heading' style='left:860px;top:%dpx;width:130px'>THEME</div>" % (HEAD_Y - Y0 - 12))
+    h.append("<div class='heading' style='left:%dpx;top:%dpx;width:130px'>THEME</div>" % (THEME_BOX[0] - 140, HEAD_Y - Y0 - 12))
     # the theme picker: a small LCD with ◀ ▶ (MPC writes the theme's name)
     x0, y0, x1, y1 = THEME_BOX
     cy = (y0 + y1) // 2 - Y0
@@ -752,7 +761,7 @@ def bg_sound():  # noqa: E302
     for p, name, x0, y0 in SLOTS:
         g = slot_geom(x0, y0)
         h.append("<div class='well' style='left:%dpx;top:%dpx;width:610px;height:600px'></div>" % (x0, y0 - Y0))
-        h.append("<div class='title' style='left:%dpx;top:%dpx'>SOUND <b>%s</b></div>" % (x0 + 22, y0 - Y0 + 18, p.upper()))
+        h.append("<div class='title' style='left:%dpx;top:%dpx'>SOUND <b>%s</b></div>" % (x0 + 30, y0 - Y0 + 18, p.upper()))
         h.append("<div class='rule' style='left:%dpx;top:%dpx;width:566px'></div>" % (x0 + 22, y0 - Y0 + 66))
         h.append("<div class='rule' style='left:%dpx;top:%dpx;width:566px'></div>" % (x0 + 22, y0 - Y0 + 178))
         lx, ly = g["oct_label"]
@@ -777,30 +786,19 @@ def picker_html(cap, box, capw=180):
             % (x0 - capw - 16, cy - 11, capw, cap, x0, y0 - Y0, x1 - x0, y1 - y0, x0 + 14, cy - 7, TH["txt"], x1 - 25, cy - 7, TH["txt"]))
 
 
-def pills_html(page):
-    """FX 1 | FX 2: the page shown is lit (the accent), the other a dark LCD (both are tap pads)."""
-    h = []
-    for _, cap, pg, (x0, y0, x1, y1) in FXP_PILLS:
-        on = pg == page
-        h.append("<div class='%s' style='left:%dpx;top:%dpx;width:%dpx;height:%dpx;border-radius:8px;display:flex;"
-                 "align-items:center;justify-content:center;font-family:BC;font-weight:700;font-size:19px;line-height:1;letter-spacing:.12em;"
-                 "color:%s;%s'>%s</div>"
-                 % ("lcd", x0, y0 - Y0, x1 - x0, y1 - y0, "#ffffff" if on else TH["txt"],
-                    "background:linear-gradient(180deg,%s,%s 55%%,%s);box-shadow:inset 0 1px 0 rgba(255,255,255,.45)"
-                    % (TH["acc_hi"], TH["acc"], TH["acc_lo"]) if on else "", cap))
-    return "".join(h)
-
-
 def bg_fx2():
     h = ["<div class='grain'></div>"]
     for p, name, ks, x0, y0 in FX2:
         h.append("<div class='well' style='left:%dpx;top:%dpx;width:610px;height:296px'></div>" % (x0, y0 - Y0))
-        h.append("<div class='title' style='left:%dpx;top:%dpx'>%s</div>" % (x0 + 22, y0 - Y0 + 18, name))
+        h.append("<div class='title' style='left:%dpx;top:%dpx'>%s</div>" % (x0 + 30, y0 - Y0 + 18, name))
         h.append("<div class='rule' style='left:%dpx;top:%dpx;width:566px'></div>" % (x0 + 22, y0 - Y0 + 66))
     for key, label, cx, cy in fx2_knobs():
-        h.append(knob_block(key, label, cx, cy, FX_R, FX_VS, 96, 23))
+        h.append(knob_block(key, label, cx, cy, FX_R, FX_VS, 96, 20))   # 20 px: RESONANCE / LFO DEPTH / LFO RATE side by side
     h.append(picker_html(WAVE_BOX[1], WAVE_BOX[2]))
-    h.append(pills_html(1))
+    for p in FX2_VIS:   # the pictures' LCDs (the meters draw over them)
+        x0, y0, x1, y1 = fx2_vis_box(p)
+        h.append("<div class='lcd' style='left:%dpx;top:%dpx;width:%dpx;height:%dpx;border-radius:10px;background-image:none'></div>"
+                 % (x0, y0 - Y0, x1 - x0, y1 - y0))   # flat: its 9 x 4 filmstrips stay small
     return "".join(h)
 
 
@@ -808,7 +806,7 @@ def bg_fx():
     h = ["<div class='grain'></div>"]
     for p, name, ks, x0, y0 in FX:
         h.append("<div class='well' style='left:%dpx;top:%dpx;width:610px;height:296px'></div>" % (x0, y0 - Y0))
-        h.append("<div class='title' style='left:%dpx;top:%dpx'>%s</div>" % (x0 + 22, y0 - Y0 + 18, name))
+        h.append("<div class='title' style='left:%dpx;top:%dpx'>%s</div>" % (x0 + 30, y0 - Y0 + 18, name))
         h.append("<div class='rule' style='left:%dpx;top:%dpx;width:566px'></div>" % (x0 + 22, y0 - Y0 + 66))
     for key, label, cx, cy in fx_knobs():
         h.append(knob_block(key, label, cx, cy, FX_R, FX_VS, 96, 23))
@@ -820,7 +818,6 @@ def bg_fx():
                  "<div class='arrow' style='left:%dpx;top:%dpx;border-left:11px solid %s'></div>"
                  % (x0 - 196, cy - 11, 180, cap, x0, y0 - Y0, x1 - x0, y1 - y0, x0 + 14, cy - 7, TH["txt"],
                     x1 - 25, cy - 7, TH["txt"]))
-    h.append(pills_html(0))   # last: over the Reverb panel's title row
     return "".join(h)
 
 
@@ -829,7 +826,7 @@ def bg_seq():
     h = ["<div class='grain'></div>"]
     for name, y0 in (("Sequencer", 100), ("Shape", 406)):
         h.append("<div class='well' style='left:20px;top:%dpx;width:1240px;height:296px'></div>" % (y0 - Y0))
-        h.append("<div class='title' style='left:42px;top:%dpx'>%s</div>" % (y0 - Y0 + 18, name))
+        h.append("<div class='title' style='left:50px;top:%dpx'>%s</div>" % (y0 - Y0 + 18, name))
         h.append("<div class='rule' style='left:42px;top:%dpx;width:1196px'></div>" % (y0 - Y0 + 66))
     for key, label, cx, cy in SEQ_KNOBS:
         h.append(knob_block(key, label, cx, cy, FX_R, FX_VS, 96, 23))
@@ -843,6 +840,63 @@ def bg_seq():
                  % (x0 - 196, cy - 11, 180, cap, x0, y0 - Y0, x1 - x0, y1 - y0, x0 + 14, cy - 7, TH["txt"],
                     x1 - 25, cy - 7, TH["txt"]))
     return "".join(h)
+
+
+def vis_svg(p, i, w, h):
+    """FX 2's pictures, frame i: the envelope (Decay x Sustain, 6 x 6), an LFO (Depth x Rate, 5 x 5), the wave (4)."""
+    import math
+    px, py = 12, 14
+    x0, x1, y0, y1 = px, w - px, py, h - py
+    ww, hh = x1 - x0, y1 - y0
+    pts = []
+    if p == "env":
+        d, s_ = divmod(i, 6)
+        sus = s_ / 5.0
+        xa = x0 + 0.10 * ww                       # attack
+        xr = x0 + 0.74 * ww                       # key up
+        tau = (0.04 + 0.11 * d) * ww              # decay's time constant, in px
+        pts = [(x0, y1), (xa, y0)]
+        for k in range(1, 41):
+            x = xa + (xr - xa) * k / 40.0
+            lvl = sus + (1 - sus) * math.exp(-(x - xa) / tau)
+            pts.append((x, y1 - lvl * hh))
+        lr = pts[-1][1]
+        for k in range(1, 21):                    # release
+            x = xr + (x1 - xr) * k / 20.0
+            pts.append((x, y1 - (y1 - lr) * math.exp(-4.0 * k / 20.0) + (0 if k < 20 else 0)))
+        pts.append((x1, y1))
+    elif p in ("vib", "flt"):
+        dep, rate = divmod(i, 5)
+        amp = (0.0, 0.18, 0.42, 0.7, 1.0)[dep] * hh / 2
+        cyc = (0.75, 1.25, 2.0, 3.25, 5.0)[rate]
+        for k in range(121):
+            x = x0 + ww * k / 120.0
+            pts.append((x, (y0 + y1) / 2 - amp * math.sin(2 * math.pi * cyc * k / 120.0)))
+    else:                                         # the wave: two cycles
+        for k in range(241):
+            ph = (2.0 * k / 240.0) % 1.0
+            if i in (0, 1):   # saw (as designed: the saw, with the pulse faint behind it)
+                v = 1 - 2 * ph
+            elif i == 2:
+                v = 1.0 if ph < 0.5 else -1.0
+            else:        # PWM: the pulse narrows from one cycle to the next
+                v = 1.0 if ph < (0.5 if k < 120 else 0.22) else -1.0
+            pts.append((x0 + ww * k / 240.0, (y0 + y1) / 2 - 0.82 * v * hh / 2))
+    d_ = "M" + " L".join("%.1f %.1f" % q for q in pts)
+    ghost = ""
+    if p == "syn" and i == 0:   # as designed: each sound's own blend of saw and pulse (the pulse shown faint)
+        g = []
+        for k in range(241):
+            ph = (2.0 * k / 240.0) % 1.0
+            g.append((x0 + ww * k / 240.0, (y0 + y1) / 2 - 0.82 * (1.0 if ph < 0.5 else -1.0) * hh / 2))
+        ghost = "<path d='M%s' fill='none' stroke='rgba(var(--glow),.45)' stroke-width='2' stroke-dasharray='5 4'/>" \
+                % " L".join("%.1f %.1f" % q for q in g)
+    mid = "<line x1='%d' y1='%.1f' x2='%d' y2='%.1f' stroke='rgba(var(--glow),.22)' stroke-width='1' stroke-dasharray='3 4'/>" \
+          % (x0, (y0 + y1) / 2.0, x1, (y0 + y1) / 2.0) if p != "env" else ""
+    fill = ("<path d='%s Z' fill='rgba(var(--glow),.18)'/>" % d_) if p == "env" else ""
+    return ("<svg width='%d' height='%d' style='position:absolute;left:0;top:0;overflow:visible'>%s%s"
+            "%s<path d='%s' fill='none' stroke='var(--acc)' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'/></svg>"
+            % (w, h, mid, fill, ghost, d_))
 
 
 def hue_shift(img, deg):
@@ -880,6 +934,27 @@ def render_art():
             for name, fn in (("player", bg_player), ("browse", bg_browse), ("sound", bg_sound), ("fx", bg_fx), ("fx2", bg_fx2), ("seq", bg_seq)):
                 page(fn())
                 Image.open(io.BytesIO(pg.screenshot())).convert("RGB").save(os.path.join(out, "bg_%s.png" % name), optimize=True)
+
+            # FX 2's pictures: one page per frame (every picture at once), each picture cut from it into its strip
+            nmax = max(n for _, n in FX2_VIS.values())
+            cut = {p: [] for p in FX2_VIS}
+            for i in range(nmax):
+                over = ""
+                for p, (_, n) in FX2_VIS.items():
+                    x0, y0, x1, y1 = fx2_vis_box(p)
+                    over += ("<div style='position:absolute;left:%dpx;top:%dpx;width:%dpx;height:%dpx'>%s</div>"
+                             % (x0, y0 - Y0, x1 - x0, y1 - y0, vis_svg(p, min(i, n - 1), x1 - x0, y1 - y0)))
+                page(bg_fx2() + over)
+                shot = Image.open(io.BytesIO(pg.screenshot())).convert("RGB")
+                for p, (_, n) in FX2_VIS.items():
+                    if i < n:
+                        x0, y0, x1, y1 = fx2_vis_box(p)
+                        cut[p].append(shot.crop((x0, y0 - Y0, x1, y1 - Y0)))
+            for p, fr in cut.items():
+                ms = Image.new("RGB", (fr[0].width, fr[0].height * len(fr)))
+                for k, f in enumerate(fr):
+                    ms.paste(f, (0, k * f.height))
+                ms.quantize(256, dither=Image.Dither.NONE).save(os.path.join(out, "vis_%s.png" % p), optimize=True)
 
             # filmstrips: knobs in the theme's accent; the orb drawn once and turned to the theme's hue
             page("")
@@ -1033,8 +1108,7 @@ def row_col_w():
 
 def pad_sizes():
     return {(STRIP_PAD, STRIP[3] - STRIP[1]), (CAT_CW, CAT_TH), (row_col_w(), LIST_TH), (PG_W, PG_H),
-            (THEME_PAD, THEME_BOX[3] - THEME_BOX[1]), (BTN_W, BTN_H)} | {(THEME_PAD, b[3] - b[1]) for *_, b in SEQ_BOXES + [SEQ_HOLD, WAVE_BOX] + SYNC_BOXES} | \
-           {(b[2] - b[0], b[3] - b[1]) for *_, b in FXP_PILLS}
+            (THEME_PAD, THEME_BOX[3] - THEME_BOX[1]), (BTN_W, BTN_H)} | {(THEME_PAD, b[3] - b[1]) for *_, b in SEQ_BOXES + [SEQ_HOLD, WAVE_BOX] + SYNC_BOXES}
 
 
 # --- layout.conf ----------------------------------------------------------------------------------------
@@ -1087,7 +1161,7 @@ def write_layout():
         "list x=%d y=%d w=%d h=%d key=cat cols=%d rows=%d order=cols tap=no th=%d gap=%d tsize=%d tcolor=%s tweight=bold "
         "talign=left tx=10 ttw=%d img=%s img_on=%s%s" % (cx_, cy_, cw_, NCAT_ROWS * CAT_TH + (NCAT_ROWS - 1) * CAT_GAP, CAT_COLS, NCAT_ROWS, CAT_TH, CAT_GAP, CAT_TS, th["txt"].lstrip("#"),
                                                   (cw_ - CAT_GAP) // CAT_COLS - 12, art("cat_off.png", th), art("cat_on.png", th), wh),
-        "list x=%d y=%d w=%d h=%d key=row cols=%d rows=8 order=cols tap=no th=%d gap=%d tsize=22 tcolor=%s "
+        "list x=%d y=%d w=%d h=%d key=row cols=%d rows=8 order=cols tap=no th=%d gap=%d tsize=25 tcolor=%s "
         "tweight=semibold talign=left tx=10 ttw=%d img=%s img_on=%s%s" % (x, y, w, rows_h, cols, LIST_TH, LIST_GAP,
                                                                   th["row_tx"].lstrip("#"), (w - (cols - 1) * LIST_GAP) // cols - 12, art("row_off.png", th),
                                                                   art("row_on.png", th), wh),
@@ -1111,7 +1185,7 @@ def write_layout():
         % (STAR_X + 66, HEAD_Y, BTN_W, BTN_H, art("filter_meter.png", th), wh),
         'readout cx=%d cy=%d w=150 h=%d label="" key=b_page box=0 tsize=24 tcolor=%s tweight=bold talign=right%s'
         % (px - 8 - 75, hy, PG_H, th["txt_dim"].lstrip("#"), wh),
-        'readout cx=%d cy=%d w=%d h=%d label="" key=th_name box=0 tsize=24 tcolor=%s tweight=bold%s'
+        'readout cx=%d cy=%d w=%d h=%d label="" key=th_name box=0 tsize=28 tcolor=%s tweight=bold%s'
         % ((tx0 + tx1) // 2, tcy, tx1 - tx0 - 2 * THEME_PAD, ty1 - ty0 - 4, th["txt"].lstrip("#"), wh)])
     pad = "art/pad_%dx%d.png" % (BTN_W, BTN_H)   # the star's tap pad, over its tile (as the bank tiles have)
     L.append('button cx=%d cy=%d w=%d h=%d label="" key=stpick img=%s img_on=%s' % (STAR_X, HEAD_Y, BTN_W, BTN_H, pad, pad))
@@ -1165,10 +1239,9 @@ def write_layout():
     L.append('qlinks "SOUND" = ' + ",".join(k for k, *_ in slot_knobs()))
     L.append("")
 
-    # FX: two pages, FX 1 (the effects) and FX 2 (the sound's shaping), switched by the FX 1 | FX 2 pads; the engine's
-    # fx_look (theme x page) picks each theme's page
+    # FX: two Q-Link sub-pages, FX (the effects) and FX 2 (the sound's shaping): MPC's own, so a second tap on FX
+    # shows FX 2. Each line is on one sub-page (banks=) and, for the art and the coloured controls, one theme (when=)
     L.append("[tab FX]")
-
     def picker_lines(th, w, boxes, tsize):
         return ['readout cx=%d cy=%d w=%d h=%d label="" key=%s_name box=0 tsize=%d tcolor=%s tweight=bold%s'
                 % ((b[0] + b[2]) // 2, (b[1] + b[3]) // 2, b[2] - b[0] - 2 * THEME_PAD, b[3] - b[1] - 4, p, tsize,
@@ -1184,24 +1257,29 @@ def write_layout():
         return out
 
     for n, th in enumerate(THEMES):
-        w1, w2 = " when=fx_look:%d" % (2 * n), " when=fx_look:%d" % (2 * n + 1)
+        w1, w2 = ' when=theme:%d banks="%s"' % (n, FX_PAGES[0]), ' when=theme:%d banks="%s"' % (n, FX_PAGES[1])
         L.append("art file=%s fit=stretch%s" % (art("bg_fx.png", th), w1))
         L.extend(knob(th, w1, key, label, cx, cy_, FX_R, FX_VS, FX_BW) for key, label, cx, cy_ in fx_knobs())
         L.extend(picker_lines(th, w1, SYNC_BOXES, 24))
-        L.extend(picker_pads(SYNC_BOXES, w1))
         L.append("art file=%s fit=stretch%s" % (art("bg_fx2.png", th), w2))
         L.extend(knob(th, w2, key, label, cx, cy_, FX_R, FX_VS, FX_BW) for key, label, cx, cy_ in fx2_knobs())
         L.extend(picker_lines(th, w2, [WAVE_BOX], 24))
-        L.extend(picker_pads([WAVE_BOX], w2))
-    for key, _, _, (x0, y0, x1, y1) in FXP_PILLS:   # the page switch: on both pages, at the same spot
-        pad = "art/pad_%dx%d.png" % (x1 - x0, y1 - y0)
-        L.append('button cx=%d cy=%d w=%d h=%d label="" key=%s img=%s img_on=%s' % ((x0 + x1) // 2, (y0 + y1) // 2, x1 - x0, y1 - y0, key, pad, pad))
+        for p, (key, frames) in FX2_VIS.items():   # the pictures: filmstrip meters on the engine's quantised keys
+            x0, y0, x1, y1 = fx2_vis_box(p)
+            L.append("meter cx=%d cy=%d w=%d h=%d key=%s strip=%s frames=%d%s"
+                     % ((x0 + x1) // 2, (y0 + y1) // 2, x1 - x0, y1 - y0, key, art("vis_%s.png" % p, th), frames, w2))
+    L.extend(picker_pads(SYNC_BOXES, ' banks="%s"' % FX_PAGES[0]))
+    L.extend(picker_pads([WAVE_BOX], ' banks="%s"' % FX_PAGES[1]))
     # one Q-Link column (4 knobs, one press of the Q-Link button) per panel, top to bottom; "-" pads a 3-knob panel
     cols = []
     for p, *_ in FX:
         keys = [k for k, *_ in fx_knobs() if k.startswith(p + "_") or (p == "sb" and k == "master") or (p == "dr" and k == "a4")]
         cols += (keys + ["-"] * 4)[:4]
-    L.append('qlinks "FX" = ' + ",".join(cols))
+    L.append('qlinks "%s" = ' % FX_PAGES[0] + ",".join(cols))
+    cols = []   # FX 2: one column per panel, as FX
+    for p, name, ks, *_ in FX2:
+        cols += ([k for k, _ in ks] + ["-"] * 4)[:4]
+    L.append('qlinks "%s" = ' % FX_PAGES[1] + ",".join(cols))
     L.append("")
 
     # SEQ
@@ -1228,7 +1306,7 @@ def check_keys():
            ["orb", "a_cat", "b_cat", "a_oct", "b_oct", "a_look", "b_look", "a_lbl", "b_lbl", "theme", "th_name",
             "th_prev", "th_next"] + ["%s_%s" % (p, x) for p, *_ in SYNC_BOXES for x in ("prev", "next", "name")] + \
            ["%s_%s" % (p, x) for p, *_ in SEQ_BOXES + [SEQ_HOLD, WAVE_BOX] for x in ("prev", "next", "name")] + \
-           [k for k, *_ in SEQ_KNOBS + fx2_knobs()] + [k for k, *_ in FXP_PILLS] + ["fx_look"] + \
+           [k for k, *_ in SEQ_KNOBS + fx2_knobs()] + [v for v, _ in FX2_VIS.values()] + \
            ["%s_%s" % (x, c.lower()) for x in "ab" for c in CATS[1:]] + \
            ["p_name", "p_prev", "p_next", "b_head", "b_page", "pg_prev", "pg_next"] + \
            ["cat_%d" % i for i in range(1, NCAT + 1)] + ["row_%d" % i for i in range(1, 25)] + \
