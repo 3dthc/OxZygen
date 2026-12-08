@@ -304,7 +304,7 @@ def main():
                 k += 1
             # FLAC: lossless, about half the size of WAV (the plugin decodes it when it loads)
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "s16le", "-ar", str(SR), "-ac", "1", "-i", "-",
-                            "-c:a", "flac", "-compression_level", "12", os.path.join(OUT, fn)],
+                            "-c:a", "flac", "-compression_level", "5", os.path.join(OUT, fn)],
                            input=(y * 32767).astype("<i2").tobytes(), check=True)
             total += len(y) * 2
             rows.append((inst, var, root, cents, ls, le, len(y), fn))
