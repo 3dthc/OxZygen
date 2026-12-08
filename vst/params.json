@@ -3366,7 +3366,8 @@
    "min": 5,
    "max": 100,
    "default": 60,
-   "display": "int"
+   "display": "int",
+   "dynamic_display": true
   },
   {
    "key": "seq_oct",
@@ -3465,7 +3466,8 @@
    "min": 0,
    "max": 100,
    "default": 0,
-   "display": "int"
+   "display": "int",
+   "dynamic_display": true
   },
   {
    "key": "seq_accent",
@@ -3473,7 +3475,8 @@
    "min": 0,
    "max": 100,
    "default": 18,
-   "display": "int"
+   "display": "int",
+   "dynamic_display": true
   },
   {
    "key": "hd_prev",
@@ -3499,7 +3502,8 @@
    "min": 0,
    "max": 100,
    "default": 50,
-   "display": "int"
+   "display": "int",
+   "dynamic_display": true
   },
   {
    "key": "env_sustain",
@@ -3507,7 +3511,8 @@
    "min": 0,
    "max": 100,
    "default": 100,
-   "display": "int"
+   "display": "int",
+   "dynamic_display": true
   },
   {
    "key": "vib_depth",
@@ -3515,7 +3520,8 @@
    "min": 0,
    "max": 100,
    "default": 50,
-   "display": "int"
+   "display": "int",
+   "dynamic_display": true
   },
   {
    "key": "vib_rate",
@@ -3523,7 +3529,8 @@
    "min": 0,
    "max": 100,
    "default": 50,
-   "display": "int"
+   "display": "int",
+   "dynamic_display": true
   },
   {
    "key": "flt_res",
@@ -3531,7 +3538,8 @@
    "min": 0,
    "max": 100,
    "default": 50,
-   "display": "int"
+   "display": "int",
+   "dynamic_display": true
   },
   {
    "key": "flt_lfo",
@@ -3539,7 +3547,8 @@
    "min": 0,
    "max": 100,
    "default": 50,
-   "display": "int"
+   "display": "int",
+   "dynamic_display": true
   },
   {
    "key": "flt_rate",
@@ -3547,7 +3556,8 @@
    "min": 0,
    "max": 100,
    "default": 50,
-   "display": "int"
+   "display": "int",
+   "dynamic_display": true
   },
   {
    "key": "syn_wave",
@@ -3566,7 +3576,8 @@
    "min": 0,
    "max": 100,
    "default": 50,
-   "display": "int"
+   "display": "int",
+   "dynamic_display": true
   },
   {
    "key": "syn_sub",
@@ -3574,7 +3585,8 @@
    "min": 0,
    "max": 100,
    "default": 50,
-   "display": "int"
+   "display": "int",
+   "dynamic_display": true
   },
   {
    "key": "syn_fenv",
@@ -3582,7 +3594,8 @@
    "min": 0,
    "max": 100,
    "default": 50,
-   "display": "int"
+   "display": "int",
+   "dynamic_display": true
   },
   {
    "key": "wv_prev",
@@ -4069,6 +4082,15 @@
    "max": 1,
    "default": 0,
    "display": "string"
+  },
+  {
+   "key": "at_depth",
+   "name": "Pressure",
+   "min": 0,
+   "max": 100,
+   "default": 0,
+   "display": "int",
+   "dynamic_display": true
   }
  ],
  "sections": [
@@ -4197,7 +4219,8 @@
     "syn_wave",
     "syn_detune",
     "syn_sub",
-    "syn_fenv"
+    "syn_fenv",
+    "at_depth"
    ]
   }
  ]

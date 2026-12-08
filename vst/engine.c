@@ -314,6 +314,7 @@ typedef struct {
     int active, note, key, slot, inst, layer, held, pedal;   /* note: key + the slot's octave */
     float vel, vg, env, att, t, lfo, drift, pan;   /* vg: velocity gain */
     float ds;                        /* FX 2 Decay / Sustain: 1 at the note-on, falling to Sustain while held */
+    float press, prs;                /* pad pressure: this note's own (poly aftertouch), and the smoothed amount used */
     unsigned age, seed;
     /* sample layers (choir, winds) */
     int nsrc;
@@ -374,6 +375,7 @@ typedef struct {
     unsigned clock, noise;
     int pedal_down;
     float bend, modwheel;
+    float chan_press;                /* channel aftertouch (MPC's pads: Channel), 0..1 */
     unsigned char keys[128];          /* held keys, for the sub */
     float kvel[128];                  /* the velocity each held key went down with (the sequencer plays them back) */
     /* the sequencer (0.8.3): held keys feed a tempo-synced pattern instead of sounding directly */
@@ -435,6 +437,7 @@ static int I_dl_sync, I_mo_sync, I_ds_prev, I_ds_next, I_ds_name, I_ms_prev, I_m
 static int I_seq, I_seq_rate, I_seq_gate, I_seq_oct, I_sq_prev, I_sq_next, I_sq_name, I_sr_prev, I_sr_next, I_sr_name;
 static int I_seq_hold, I_seq_swing, I_seq_accent, I_hd_prev, I_hd_next, I_hd_name;   /* SEQ: hold (latch), swing, accent */
 static int I_env_decay, I_env_sustain, I_vib_depth, I_vib_rate, I_flt_res, I_flt_lfo, I_flt_rate;   /* FX 2 */
+static int I_at_depth;   /* Pressure: what pad pressure does (0: nothing, as before) */
 static int I_env_view, I_vib_view, I_flt_view, I_wave_view;   /* FX 2's pictures: the knobs, quantised */
 static int I_syn_wave, I_syn_detune, I_syn_sub, I_syn_fenv, I_wv_prev, I_wv_next, I_wv_name, I_fxp_1, I_fxp_2, I_fx_look;
 static int I_theme, I_th_prev, I_th_next, I_th_name, I_look[2], I_lbl[2];
@@ -464,6 +467,7 @@ static void init_idx(void) {
     X(seq_hold); X(seq_swing); X(seq_accent); X(hd_prev); X(hd_next); X(hd_name);
     X(env_decay); X(env_sustain); X(vib_depth); X(vib_rate); X(flt_res); X(flt_lfo); X(flt_rate);
     X(syn_wave); X(syn_detune); X(syn_sub); X(syn_fenv); X(wv_prev); X(wv_next); X(wv_name); X(fxp_1); X(fxp_2); X(fx_look);
+    X(at_depth);
     X(env_view); X(vib_view); X(flt_view); X(wave_view);
     I_look[0] = idx_of("a_look"); I_look[1] = idx_of("b_look"); I_lbl[0] = idx_of("a_lbl"); I_lbl[1] = idx_of("b_lbl");
     X(br_cat); X(br_preset); X(br_none);
@@ -1207,6 +1211,7 @@ static void note_on(oxz_t *s, int key, float vel) {
         v->drift = frand(&v->seed) * 6.2831853f;
         v->pan = nrand(&v->seed);
         v->ds = 1.0f;
+        v->press = v->prs = 0.0f;
         float secs;
         switch (layer) {
         case L_CHOIR:  secs = attack_secs(sl->k3, br); choir_sources(s, b, v); break;
@@ -1262,7 +1267,12 @@ static void midi(void *inst, const uint8_t *m, int n) {
     if (n < 2) return;
     int st = m[0] & 0xF0;
     if (st == 0xE0 && n >= 3) { s->bend = (((m[2] << 7) | m[1]) - 8192) / 8192.0f * 2.0f; return; }
+    if (st == 0xD0) { s->chan_press = m[1] / 127.0f; return; }   /* pad pressure, the whole channel */
     if (n < 3) return;
+    if (st == 0xA0) {   /* pad pressure, one note (MPC's pads: Poly) */
+        for (int k = 0; k < MAXV; k++) if (s->v[k].active && s->v[k].held && s->v[k].note == m[1]) s->v[k].press = m[2] / 127.0f;
+        return;
+    }
     if (st == 0x90 && m[2] > 0) {
         int was = lowest_key(s);
         s->keys[m[1]] = 1;
@@ -1418,6 +1428,24 @@ static int get_param(void *inst, const char *key, char *b, int n) {
         return len;
     }
     if (!strcmp(key, "br_cat_display")) return snprintf(b, n, "%s", BCAT_NAME[s->view < 0 ? 0 : s->view]);
+    {   /* FX 2 / SEQ knobs in real units ("dynamic_display"): seconds, percent, or STOCK at the knob's middle */
+        size_t L = strlen(key);
+        if (L > 8 && !strcmp(key + L - 8, "_display")) {
+            char k[48];
+            snprintf(k, sizeof k, "%.*s", (int)(L - 8), key);
+            int i = idx_of(k);
+            if (i >= 0) {
+                float v = s->val[i], x = v * 0.01f;
+                if (i == I_env_decay) { float sec = 0.05f * powf(200.0f, x); return snprintf(b, n, sec < 1.0f ? "%.2f S" : "%.1f S", sec); }
+                if (i == I_env_sustain || i == I_seq_gate || i == I_seq_swing || i == I_seq_accent) return snprintf(b, n, "%d%%", (int)lroundf(v));
+                if (i == I_at_depth) return v < 0.5f ? snprintf(b, n, "OFF") : snprintf(b, n, "%d%%", (int)lroundf(v));
+                if (i == I_vib_rate || i == I_flt_rate) return snprintf(b, n, "%d%%", (int)lroundf(100.0f * powf(4.0f, 2.0f * x - 1.0f)));
+                if (i == I_flt_res) return snprintf(b, n, "%d%%", (int)lroundf(100.0f * powf(3.0f, 2.0f * x - 1.0f)));
+                if (i == I_vib_depth || i == I_flt_lfo || i == I_syn_detune || i == I_syn_sub || i == I_syn_fenv)
+                    return fabsf(v - 50.0f) < 0.5f ? snprintf(b, n, "STOCK") : v < 0.5f ? snprintf(b, n, "OFF") : snprintf(b, n, "%+d%%", (int)lroundf((v - 50.0f) * 2.0f));
+            }
+        }
+    }
     if (!strcmp(key, "br_preset_display")) {   /* the preset, without its category tag */
         const char *nm = PRESET_NAME[cur_preset(s)], *sp = strchr(nm, ' ');
         return snprintf(b, n, "%s", sp ? sp + 1 : nm);
@@ -2058,6 +2086,7 @@ static void render(void *inst, int16_t *out, int frames) {
         int any = s->pedal_down || (s->latch_n && sync_ix(s->val[I_seq], NSEQ) && !s->stop_req);   /* Hold plays on */
         for (int n = 0; n < 128 && !any; n++) any = s->keys[n];
         if (s->stop_req || !any) {
+            s->chan_press = 0.0f;
             if (s->stop_req) { memset(s->keys, 0, sizeof s->keys); s->pedal_down = 0; memset(s->latch, 0, sizeof s->latch); s->latch_n = 0; s->latch_fresh = 1; }
             for (int k = 0; k < MAXV; k++) if (s->v[k].active && (s->v[k].held || s->v[k].pedal)) { s->v[k].held = 0; s->v[k].pedal = 0; }
             s->stop_req = 0;
@@ -2067,6 +2096,7 @@ static void render(void *inst, int16_t *out, int frames) {
     read_slots(s);
     sequencer(s, frames);
     float rel_secs = 0.12f + 5.5f * powf(P(release), 1.6f);  /* Release: 0.12 s .. 5.6 s */
+    float at_amt = I_at_depth >= 0 ? P(at_depth) : 0.0f, at_k = 1.0f - expf(-dt / 0.03f), press_max = 0.0f;   /* Pressure */
     float sus = P(env_sustain), ds_k = expf(-dt / (0.05f * powf(200.0f, P(env_decay))));   /* FX 2: Decay 0.05 .. 10 s */
     float rel_mul = expf(-1.0f / (SR * rel_secs / 4.6f));     /* -40 dB over rel_secs */
     int held_any = 0;
@@ -2080,6 +2110,12 @@ static void render(void *inst, int16_t *out, int frames) {
         held_any |= v->held || v->pedal;
         if (sl->layer != L_ || sl->inst != v->inst) { v->held = 0; v->pedal = 0; }   /* the slot changed sound: let it go */
         float lgain = sl->layer == L_ ? sl->gain : 0.0f;
+        if (at_amt > 0.0f) {   /* Pressure: pressing harder swells the note (up to +3.5 dB) */
+            float tgt = (v->held || v->pedal) ? fmaxf(v->press, s->chan_press) : v->prs;
+            v->prs += (tgt - v->prs) * at_k;
+            lgain *= 1.0f + 0.5f * at_amt * v->prs;
+            if (v->prs > press_max) press_max = v->prs;
+        }
         if (sus < 0.999f || v->ds < 0.999f) {   /* FX 2 Sustain below 100: the held note falls to it over Decay */
             if (v->held || v->pedal) v->ds = sus + (v->ds - sus) * ds_k;
             lgain *= v->ds;
@@ -2096,7 +2132,7 @@ static void render(void *inst, int16_t *out, int frames) {
             float depth = (L_ == L_WINDS ? sl->k1 * 0.35f + motion * 0.25f : 0.12f + 0.3f * motion) * 0.6f
                           ;   /* semitones peak (x0.25 below) */
             depth = knob3(P(vib_depth), depth, fmaxf(depth, 1.2f));   /* FX 2 Depth: none .. as designed (50) .. deep */
-            pm += sinf(v->lfo) * (depth * onset * 0.25f + s->modwheel * 0.5f);   /* wheel: up to half a semitone, at once */
+            pm += sinf(v->lfo) * (depth * onset * 0.25f + s->modwheel * 0.5f + at_amt * v->prs * 0.45f);   /* wheel / pressure: deeper */
         }
         float pmul = exp2f(pm / 12.0f);
         switch (L_) {
@@ -2132,6 +2168,7 @@ static void render(void *inst, int16_t *out, int frames) {
     float fdep = 0.35f * motion * fminf(1.0f, dark * 4.0f);
     fdep = knob3(P(flt_lfo), fdep, fmaxf(fdep, 1.5f * fminf(1.0f, dark * 4.0f)));             /* FX 2: up to +-1.5 octaves */
     fc *= exp2f(sinf(s->flt_ph) * fdep);                                                    /* drift: +-1/3 octave as designed */
+    fc *= exp2f(1.5f * at_amt * press_max);                                                 /* Pressure opens the Filter (1.5 oct) */
     if (s->flt_fc <= 0.0f) s->flt_fc = fc;
     s->flt_fc += (fc - s->flt_fc) * 0.35f;                                                   /* glide, no zipper */
     svfc_t fcf = svf_coef(fminf(s->flt_fc, 0.45f * SR), fminf(8.0f, (0.707f + 2.0f * dark * dark) * powf(3.0f, 2.0f * P(flt_res) - 1.0f)));   /* Q 0.7 .. 2.7; FX 2 Resonance x0.33 .. x3 */
