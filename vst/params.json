@@ -3449,6 +3449,194 @@
    "max": 1,
    "default": 0,
    "display": "string"
+  },
+  {
+   "key": "seq_hold",
+   "name": "Sequence Hold",
+   "options": [
+    "Off",
+    "On"
+   ],
+   "default": "Off"
+  },
+  {
+   "key": "seq_swing",
+   "name": "Sequence Swing",
+   "min": 0,
+   "max": 100,
+   "default": 0,
+   "display": "int"
+  },
+  {
+   "key": "seq_accent",
+   "name": "Sequence Accent",
+   "min": 0,
+   "max": 100,
+   "default": 18,
+   "display": "int"
+  },
+  {
+   "key": "hd_prev",
+   "name": "Hold Prev",
+   "momentary": true
+  },
+  {
+   "key": "hd_next",
+   "name": "Hold Next",
+   "momentary": true
+  },
+  {
+   "key": "hd_name",
+   "name": "Hold Name",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "env_decay",
+   "name": "Decay",
+   "min": 0,
+   "max": 100,
+   "default": 50,
+   "display": "int"
+  },
+  {
+   "key": "env_sustain",
+   "name": "Sustain",
+   "min": 0,
+   "max": 100,
+   "default": 100,
+   "display": "int"
+  },
+  {
+   "key": "vib_depth",
+   "name": "Vibrato Depth",
+   "min": 0,
+   "max": 100,
+   "default": 50,
+   "display": "int"
+  },
+  {
+   "key": "vib_rate",
+   "name": "Vibrato Rate",
+   "min": 0,
+   "max": 100,
+   "default": 50,
+   "display": "int"
+  },
+  {
+   "key": "flt_res",
+   "name": "Resonance",
+   "min": 0,
+   "max": 100,
+   "default": 50,
+   "display": "int"
+  },
+  {
+   "key": "flt_lfo",
+   "name": "Filter LFO Depth",
+   "min": 0,
+   "max": 100,
+   "default": 50,
+   "display": "int"
+  },
+  {
+   "key": "flt_rate",
+   "name": "Filter LFO Rate",
+   "min": 0,
+   "max": 100,
+   "default": 50,
+   "display": "int"
+  },
+  {
+   "key": "syn_wave",
+   "name": "Synth Wave",
+   "options": [
+    "As designed",
+    "Saw",
+    "Square",
+    "PWM"
+   ],
+   "default": "As designed"
+  },
+  {
+   "key": "syn_detune",
+   "name": "Synth Detune",
+   "min": 0,
+   "max": 100,
+   "default": 50,
+   "display": "int"
+  },
+  {
+   "key": "syn_sub",
+   "name": "Synth Sub",
+   "min": 0,
+   "max": 100,
+   "default": 50,
+   "display": "int"
+  },
+  {
+   "key": "syn_fenv",
+   "name": "Synth Filter Env",
+   "min": 0,
+   "max": 100,
+   "default": 50,
+   "display": "int"
+  },
+  {
+   "key": "wv_prev",
+   "name": "Wave Prev",
+   "momentary": true
+  },
+  {
+   "key": "wv_next",
+   "name": "Wave Next",
+   "momentary": true
+  },
+  {
+   "key": "wv_name",
+   "name": "Wave Name",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "fxp_1",
+   "name": "FX Page 1",
+   "momentary": true
+  },
+  {
+   "key": "fxp_2",
+   "name": "FX Page 2",
+   "momentary": true
+  },
+  {
+   "key": "fx_look",
+   "name": "FX Look",
+   "options": [
+    "F0",
+    "F1",
+    "F2",
+    "F3",
+    "F4",
+    "F5",
+    "F6",
+    "F7",
+    "F8",
+    "F9",
+    "F10",
+    "F11",
+    "F12",
+    "F13",
+    "F14",
+    "F15",
+    "F16",
+    "F17"
+   ],
+   "default": "F0",
+   "live": true
   }
  ],
  "sections": [
@@ -3550,6 +3738,34 @@
    "label": "Orb",
    "keys": [
     "orb"
+   ]
+  },
+  {
+   "label": "Sequencer",
+   "keys": [
+    "seq",
+    "seq_rate",
+    "seq_gate",
+    "seq_oct",
+    "seq_hold",
+    "seq_swing",
+    "seq_accent"
+   ]
+  },
+  {
+   "label": "Mod",
+   "keys": [
+    "env_decay",
+    "env_sustain",
+    "vib_depth",
+    "vib_rate",
+    "flt_res",
+    "flt_lfo",
+    "flt_rate",
+    "syn_wave",
+    "syn_detune",
+    "syn_sub",
+    "syn_fenv"
    ]
   }
  ]

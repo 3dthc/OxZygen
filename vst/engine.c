@@ -313,6 +313,7 @@ typedef struct { const zone_t *z; float pos, inc, ph, dph, gl, gr; int on; } gra
 typedef struct {
     int active, note, key, slot, inst, layer, held, pedal;   /* note: key + the slot's octave */
     float vel, vg, env, att, t, lfo, drift, pan;   /* vg: velocity gain */
+    float ds;                        /* FX 2 Decay / Sustain: 1 at the note-on, falling to Sustain while held */
     unsigned age, seed;
     /* sample layers (choir, winds) */
     int nsrc;
@@ -379,7 +380,10 @@ typedef struct {
     double seq_free;                  /* steps counted while the host is stopped */
     long seq_last, seq_count;         /* the step last played; steps played since the keys went down */
     int seq_notes[64], seq_n, seq_gated, seq_mode_was;
-    double seq_t0;                    /* where in its step the last step started (a key pressed mid-step) */
+    unsigned char latch[128];        /* SEQ Hold: the chord that keeps playing after the keys are let go */
+    int latch_n, latch_fresh;        /* latch_fresh: every key was up, so the next key starts a new chord */
+    double seq_tstart, seq_len;      /* where the step's note started and how long its step is (in steps; swing) */
+    int fx_page;                     /* FX 1 or FX 2 (the skin's fx_look), not saved */
     unsigned seq_rnd;
     svf_t flt[2]; float flt_fc, flt_ph, air_l, air_r;   /* Filter and Air */
     reverb_t *rv;
@@ -419,12 +423,19 @@ static int idx_of(const char *key) {
     return -1;
 }
 #define P(name) (s->val[I_##name] * 0.01f)
+/* an FX 2 knob over a built-in amount: 0 none, 50 the amount as designed, 100 hi */
+static float knob3(float x, float stock, float hi) { return x <= 0.5f ? stock * 2.0f * x : stock + (x - 0.5f) * 2.0f * (hi - stock); }
+#define NWAVE 4
+static const char *WAVE_NAME[NWAVE] = {"AS DESIGNED", "SAW", "SQUARE", "PWM"};
 static int I_master, I_velocity, I_breath, I_attack, I_release, I_air, I_dark, I_lofi, I_motion,
     I_rv_size, I_rv_decay, I_rv_mix, I_dl_time, I_dl_feedback, I_dl_mix, I_dr_amount, I_dr_tone, I_dr_mix,
     I_sb_level, I_sb_tune, I_sb_drop, I_orb, I_a4;
 static int I_cat[2], I_sel[2][NCATS], I_sound[2], I_oct[2], I_k1[2], I_k2[2], I_k3[2], I_level[2];
 static int I_dl_sync, I_mo_sync, I_ds_prev, I_ds_next, I_ds_name, I_ms_prev, I_ms_next, I_ms_name;
 static int I_seq, I_seq_rate, I_seq_gate, I_seq_oct, I_sq_prev, I_sq_next, I_sq_name, I_sr_prev, I_sr_next, I_sr_name;
+static int I_seq_hold, I_seq_swing, I_seq_accent, I_hd_prev, I_hd_next, I_hd_name;   /* SEQ: hold (latch), swing, accent */
+static int I_env_decay, I_env_sustain, I_vib_depth, I_vib_rate, I_flt_res, I_flt_lfo, I_flt_rate;   /* FX 2 */
+static int I_syn_wave, I_syn_detune, I_syn_sub, I_syn_fenv, I_wv_prev, I_wv_next, I_wv_name, I_fxp_1, I_fxp_2, I_fx_look;
 static int I_theme, I_th_prev, I_th_next, I_th_name, I_look[2], I_lbl[2];
 #define NTHEME 9
 static const char *THEME_NAME[NTHEME] = {"ALUMINUM", "GREEN", "NAVY", "GRAPHITE", "NEBULA", "GOLD", "VIOLET", "CRIMSON", "AMBER"};
@@ -447,11 +458,14 @@ static void init_idx(void) {
     X(theme); X(th_prev); X(th_next); X(th_name);
     X(dl_sync); X(mo_sync); X(ds_prev); X(ds_next); X(ds_name); X(ms_prev); X(ms_next); X(ms_name);
     X(seq); X(seq_rate); X(seq_gate); X(seq_oct); X(sq_prev); X(sq_next); X(sq_name); X(sr_prev); X(sr_next); X(sr_name);
+    X(seq_hold); X(seq_swing); X(seq_accent); X(hd_prev); X(hd_next); X(hd_name);
+    X(env_decay); X(env_sustain); X(vib_depth); X(vib_rate); X(flt_res); X(flt_lfo); X(flt_rate);
+    X(syn_wave); X(syn_detune); X(syn_sub); X(syn_fenv); X(wv_prev); X(wv_next); X(wv_name); X(fxp_1); X(fxp_2); X(fx_look);
     I_look[0] = idx_of("a_look"); I_look[1] = idx_of("b_look"); I_lbl[0] = idx_of("a_lbl"); I_lbl[1] = idx_of("b_lbl");
     X(br_cat); X(br_preset); X(br_none);
     X(preset); X(p_name); X(p_prev); X(p_next); X(b_head); X(b_page); X(pg_prev); X(pg_next);
 #undef X
-    for (int c = 0; c <= NBCAT; c++) { char k[16]; snprintf(k, sizeof k, "cat_%d", c + 1); I_catk[c] = idx_of(k);   /* SEQUENCES and SOUNDSCAPES: full-width tiles */
+    for (int c = 0; c <= NBCAT; c++) { char k[16]; snprintf(k, sizeof k, "cat_%d", c + 1); I_catk[c] = idx_of(k);
         snprintf(k, sizeof k, "cpick_%d", c + 1); I_cpk[c] = idx_of(k); }
     I_cat13 = idx_of("cat_13"); I_cat14 = idx_of("cat_14"); I_br_star = idx_of("br_star"); I_star1 = idx_of("star_1"); I_stpick = idx_of("stpick"); I_ftpick = idx_of("ftpick"); I_br_filter = idx_of("br_filter"); for (int k = 0; k < NFAV; k++) { char fk[12]; snprintf(fk, sizeof fk, "fav_%d", k); I_fav[k] = idx_of(fk); }
     I_cat1 = I_catk[0]; I_row1 = idx_of("row_1"); I_cpick1 = idx_of("cpick_1"); I_rpick1 = idx_of("rpick_1");
@@ -528,6 +542,10 @@ static void read_slots(oxz_t *s) {
         x->k1 = s->val[I_k1[i]] * 0.01f; x->k2 = s->val[I_k2[i]] * 0.01f; x->k3 = s->val[I_k3[i]] * 0.01f;
         x->gain = SOUND_GAIN[snd] * s->val[I_level[i]] * 0.01f;
     }
+    int th = (int)(s->val[I_theme] + 0.5f);   /* the FX tab's when= key: theme x page (FX 1 | FX 2) */
+    if (th < 0 || th >= NTHEME) th = 0;
+    float fl = (float)(th * 2 + (s->fx_page ? 1 : 0));
+    if (I_fx_look >= 0 && s->val[I_fx_look] != fl) { s->val[I_fx_look] = fl; s->rev++; }
 }
 
 /* what the three knobs mean for each sound, for MPC's parameter names (the skin's labels match) */
@@ -638,6 +656,8 @@ static int is_row_pad(int i) { return i >= I_rpick1 && i < I_rpick1 + ROWS; }
 static int is_pad(int i) { return is_cat_pad(i) || is_row_pad(i) || (i >= 0 && (i == I_stpick || i == I_ftpick)); }
 static int is_ui(int i) {   /* the browser's own controls and texts: never part of a sound, never saved */
     return i == I_sq_prev || i == I_sq_next || i == I_sq_name || i == I_sr_prev || i == I_sr_next || i == I_sr_name ||
+           i == I_hd_prev || i == I_hd_next || i == I_hd_name || i == I_wv_prev || i == I_wv_next || i == I_wv_name ||
+           i == I_fxp_1 || i == I_fxp_2 || i == I_fx_look ||
            i == I_th_prev || i == I_th_next || i == I_th_name || i == I_ds_prev || i == I_ds_next || i == I_ds_name ||
            i == I_ms_prev || i == I_ms_next || i == I_ms_name || i == I_look[0] || i == I_look[1] || i == I_lbl[0] ||
            i == I_lbl[1] || i == I_p_name || i == I_p_prev || i == I_p_next || i == I_b_head || i == I_b_page || i == I_pg_prev ||
@@ -881,6 +901,8 @@ static int ui_text(oxz_t *s, int i, int on, char *b, int n) {
     else if (i == I_ms_name) len = snprintf(b, n, "%s", MSYNC_NAME[sync_ix(s->val[I_mo_sync], NMSYNC)]);
     else if (i == I_sq_name) len = snprintf(b, n, "%s", SEQ_NAME[sync_ix(s->val[I_seq], NSEQ)]);
     else if (i == I_sr_name) len = snprintf(b, n, "%s", SRATE_NAME[sync_ix(s->val[I_seq_rate], NSRATE)]);
+    else if (i == I_hd_name) len = snprintf(b, n, "%s", s->val[I_seq_hold] > 0.5f ? "ON" : "OFF");
+    else if (i == I_wv_name) len = snprintf(b, n, "%s", WAVE_NAME[sync_ix(s->val[I_syn_wave], NWAVE)]);
     else if (i == I_th_name) { int t = (int)(s->val[I_theme] + 0.5f); len = snprintf(b, n, "%s", THEME_NAME[t < 0 || t >= NTHEME ? 0 : t]); }
     else if (i == I_b_head) {
         int m[NPRESET];
@@ -1162,6 +1184,7 @@ static void note_on(oxz_t *s, int key, float vel) {
         rnd(&v->seed);
         v->drift = frand(&v->seed) * 6.2831853f;
         v->pan = nrand(&v->seed);
+        v->ds = 1.0f;
         float secs;
         switch (layer) {
         case L_CHOIR:  secs = attack_secs(sl->k3, br); choir_sources(s, b, v); break;
@@ -1322,9 +1345,17 @@ static void set_param(void *inst, const char *key, const char *val) {
     }   /* BROWSE's empty Q-Link slots: a turn there does nothing */
     if (i == I_p_prev || i == I_p_next || i == I_pg_prev || i == I_pg_next || i == I_th_prev || i == I_th_next ||
         i == I_ds_prev || i == I_ds_next || i == I_ms_prev || i == I_ms_next ||
-        i == I_sq_prev || i == I_sq_next || i == I_sr_prev || i == I_sr_next) {
+        i == I_sq_prev || i == I_sq_next || i == I_sr_prev || i == I_sr_next ||
+        i == I_hd_prev || i == I_hd_next || i == I_wv_prev || i == I_wv_next || i == I_fxp_1 || i == I_fxp_2) {
         s->val[i] = x;
         if (x < 0.5f) return;                  /* the release (the wrapper debounces the press) */
+        if (i == I_hd_prev || i == I_hd_next) { s->val[I_seq_hold] = s->val[I_seq_hold] > 0.5f ? 0.0f : 1.0f; s->rev++; return; }   /* Hold: off / on */
+        if (i == I_wv_prev || i == I_wv_next) {   /* the synth's Wave */
+            s->val[I_syn_wave] = (float)((sync_ix(s->val[I_syn_wave], NWAVE) + (i == I_wv_next ? 1 : -1) + NWAVE) % NWAVE);
+            s->rev++;
+            return;
+        }
+        if (i == I_fxp_1 || i == I_fxp_2) { s->fx_page = i == I_fxp_2; read_slots(s); s->rev++; return; }   /* FX 1 | FX 2 */
         if (i == I_sq_prev || i == I_sq_next || i == I_sr_prev || i == I_sr_next) {   /* the sequencer's pickers on PLAYER */
             int q = i == I_sq_prev || i == I_sq_next, k = q ? I_seq : I_seq_rate, n = q ? NSEQ : NSRATE;
             int up = i == I_sq_next || i == I_sr_next;
@@ -1696,11 +1727,13 @@ static void render_synth(oxz_t *s, voice_t *v, float *bl, float *br, int frames,
     float tau = inst == 1 ? 0.002f + 0.45f * sl->k2 * sl->k2 : 0.0f;
     v->glide = tau > 0.0025f ? v->note + (v->glide - v->note) * expf(-dt / tau) : (float)v->note;
     float f0 = note_hz(v->glide) * pmul;
-    float d0 = f0 / SR, d1 = f0 * (inst == 1 ? 1.0015f : inst == 3 ? 1.011f : inst == 4 ? 1.006f : 1.0048f) / SR, dsub = f0 * 0.5f / SR;   /* dark pad: wider */
+    float det = (inst == 1 ? 1.0015f : inst == 3 ? 1.011f : inst == 4 ? 1.006f : 1.0048f) - 1.0f;   /* dark pad: wider */
+    det *= knob3(P(syn_detune), 1.0f, 4.0f);                                     /* FX 2 Detune: none .. as designed .. x4 */
+    float d0 = f0 / SR, d1 = f0 * (1.0f + det) / SR, dsub = f0 * 0.5f / SR;
     /* filter: Cutoff knob, key tracking, velocity, and the filter envelope */
     int padlike = inst == 0 || inst == 3 || inst == 4;   /* the synth pad and the dark drift pad share the pad envelopes */
     float bloom = inst == 2 ? sl->k2 : 0.0f;
-    float env_oct = padlike ? 1.0f : inst == 1 ? 2.2f : 1.5f + 4.0f * bloom;
+    float env_oct = (padlike ? 1.0f : inst == 1 ? 2.2f : 1.5f + 4.0f * bloom) * knob3(P(syn_fenv), 1.0f, 2.5f);   /* FX 2 Filter Env */
     float fatk = inst == 2 ? 0.01f + 0.5f * bloom : padlike ? (inst == 3 ? 0.8f + 3.0f * sl->k2 : 0.6f) : 0.005f;
     float fdec = inst == 2 ? 0.4f + 1.2f * bloom : padlike ? (inst == 3 ? 2.2f : 2.0f) : 0.35f;
     float fsus = inst == 1 ? 0.35f : 0.25f;
@@ -1713,8 +1746,14 @@ static void render_synth(oxz_t *s, voice_t *v, float *bl, float *br, int frames,
     /* oscillator mix */
     float shape = inst == 0 ? sl->k2 : inst == 1 ? 0.45f : 0.0f;
     float sub = inst == 3 ? 0.55f : inst == 0 ? 0.3f : inst == 1 ? 0.4f : 0.25f;
+    sub = fminf(1.0f, sub * knob3(P(syn_sub), 1.0f, 2.5f));                       /* FX 2 Sub: none .. as designed .. x2.5 */
     v->pwm_ph += dt * 6.2831853f * 0.55f;
-    float pw = 0.5f + 0.38f * sinf(v->pwm_ph) * (inst == 0 ? 1.0f : 0.0f);
+    float pwm = inst == 0 ? 1.0f : 0.0f;
+    int wave = sync_ix(s->val[I_syn_wave], NWAVE);                                /* FX 2 Wave: as designed, saw, square, PWM */
+    if (wave == 1) { shape = 0.0f; pwm = 0.0f; }
+    else if (wave == 2) { shape = 1.0f; pwm = 0.0f; }
+    else if (wave == 3) { shape = 1.0f; pwm = 1.0f; }
+    float pw = 0.5f + 0.38f * sinf(v->pwm_ph) * pwm;
     float amp = v->vg * lg * 0.22f;
     for (int f = 0; f < frames; f++) {
         if (v->held || v->pedal) { v->env += v->att; if (v->env > 1.0f) v->env = 1.0f; }
@@ -1925,9 +1964,21 @@ static void sequencer(oxz_t *s, int frames) {
         return;
     }
     s->seq_mode_was = mode;
-    int held[128], nh = 0;
+    int held[128], nh = 0, down = 0;
     float vsum = 0;
-    for (int k = 0; k < 128; k++) if (s->keys[k]) { held[nh++] = k; vsum += s->kvel[k]; }
+    for (int k = 0; k < 128; k++) down += s->keys[k] != 0;
+    if (s->val[I_seq_hold] > 0.5f) {         /* Hold: the chord keeps playing after the keys go up; a new chord replaces it */
+        if (down) {
+            if (s->latch_fresh) { memset(s->latch, 0, sizeof s->latch); s->latch_fresh = 0; }
+            for (int k = 0; k < 128; k++) if (s->keys[k]) s->latch[k] = 1;
+        } else s->latch_fresh = 1;
+        s->latch_n = 0;
+        for (int k = 0; k < 128; k++) if (s->latch[k]) { held[nh++] = k; vsum += s->kvel[k]; s->latch_n++; }
+    } else {
+        if (s->latch_n) { memset(s->latch, 0, sizeof s->latch); s->latch_n = 0; }
+        s->latch_fresh = 1;
+        for (int k = 0; k < 128; k++) if (s->keys[k]) { held[nh++] = k; vsum += s->kvel[k]; }
+    }
     if (!nh) { seq_release(s); s->seq_free = 0; s->seq_last = -1; s->seq_count = 0; return; }
     double beats = SRATE_BEATS[sync_ix(s->val[I_seq_rate], NSRATE)];
     double pos;
@@ -1936,17 +1987,22 @@ static void sequencer(oxz_t *s, int frames) {
     long step = (long)floor(pos);
     double frac = pos - step;
     float gate = s->val[I_seq_gate] * 0.01f, vel = vsum / nh;
-    if (step != s->seq_last) {
+    /* Swing: every second step comes late, by up to 40% of a step (the first of each pair grows to match) */
+    double sw = 0.4 * s->val[I_seq_swing] * 0.01;
+    int odd = (int)(step & 1);
+    if (step != s->seq_last && (!odd || frac >= sw || s->seq_last < 0)) {
         seq_release(s);
         s->seq_last = step;
         s->seq_gated = 0;
-        s->seq_t0 = frac;
+        s->seq_tstart = pos;
+        s->seq_len = (odd ? (double)step + 1.0 : (double)step + 1.0 + sw) - pos;   /* up to the next step's start */
+        if (s->seq_len < 0.05) s->seq_len = 0.05;
         int oct = (int)(s->val[I_seq_oct] + 0.5f), list[64], nl = 0;
         if (oct < 1) oct = 1;
         if (oct > 3) oct = 3;
         for (int o = 0; o < oct; o++) for (int k = 0; k < nh && nl < 64; k++) list[nl++] = held[k] + 12 * o;
         long c = s->seq_count++;
-        float accent = (step % 4) == 0 ? 1.0f : 0.82f;   /* the beat a little stronger */
+        float accent = (step % 4) == 0 ? 1.0f : 1.0f - s->val[I_seq_accent] * 0.01f;   /* Accent: the beat stronger (18: as before) */
         switch (mode) {
         case 1: seq_play(s, list[c % nl], vel * accent); break;
         case 2: seq_play(s, list[nl - 1 - c % nl], vel * accent); break;
@@ -1961,7 +2017,7 @@ static void sequencer(oxz_t *s, int frames) {
                 break;
         }
     }
-    if (!s->seq_gated && frac >= s->seq_t0 + gate * (1.0 - s->seq_t0)) { seq_release(s); s->seq_gated = 1; }
+    if (!s->seq_gated && s->seq_last >= 0 && pos - s->seq_tstart >= gate * s->seq_len) { seq_release(s); s->seq_gated = 1; }
 }
 
 static void render(void *inst, int16_t *out, int frames) {
@@ -1977,10 +2033,10 @@ static void render(void *inst, int16_t *out, int frames) {
     /* nothing may ring on with no key down: the host's Stop lets go of everything, and a voice still marked held when
      * no key is (a note-off that never came) is let go too. Tails (release, reverb, echoes) still ring out. */
     {
-        int any = s->pedal_down;
+        int any = s->pedal_down || (s->latch_n && sync_ix(s->val[I_seq], NSEQ) && !s->stop_req);   /* Hold plays on */
         for (int n = 0; n < 128 && !any; n++) any = s->keys[n];
         if (s->stop_req || !any) {
-            if (s->stop_req) { memset(s->keys, 0, sizeof s->keys); s->pedal_down = 0; }
+            if (s->stop_req) { memset(s->keys, 0, sizeof s->keys); s->pedal_down = 0; memset(s->latch, 0, sizeof s->latch); s->latch_n = 0; s->latch_fresh = 1; }
             for (int k = 0; k < MAXV; k++) if (s->v[k].active && (s->v[k].held || s->v[k].pedal)) { s->v[k].held = 0; s->v[k].pedal = 0; }
             s->stop_req = 0;
         }
@@ -1989,6 +2045,7 @@ static void render(void *inst, int16_t *out, int frames) {
     read_slots(s);
     sequencer(s, frames);
     float rel_secs = 0.12f + 5.5f * powf(P(release), 1.6f);  /* Release: 0.12 s .. 5.6 s */
+    float sus = P(env_sustain), ds_k = expf(-dt / (0.05f * powf(200.0f, P(env_decay))));   /* FX 2: Decay 0.05 .. 10 s */
     float rel_mul = expf(-1.0f / (SR * rel_secs / 4.6f));     /* -40 dB over rel_secs */
     int held_any = 0;
 
@@ -2001,6 +2058,10 @@ static void render(void *inst, int16_t *out, int frames) {
         held_any |= v->held || v->pedal;
         if (sl->layer != L_ || sl->inst != v->inst) { v->held = 0; v->pedal = 0; }   /* the slot changed sound: let it go */
         float lgain = sl->layer == L_ ? sl->gain : 0.0f;
+        if (sus < 0.999f || v->ds < 0.999f) {   /* FX 2 Sustain below 100: the held note falls to it over Decay */
+            if (v->held || v->pedal) v->ds = sus + (v->ds - sus) * ds_k;
+            lgain *= v->ds;
+        }
         v->t += dt;
         float pm = s->bend;
         if (L_ == L_CHOIR || L_ == L_TEXTURE || L_ == L_STRINGS) {
@@ -2008,10 +2069,11 @@ static void render(void *inst, int16_t *out, int frames) {
             else v->drift += dt * (0.3f + 0.4f * motion + 3.0f * s->modwheel);
             pm += sinf(v->drift) * (0.06f * (0.3f + motion) + 0.22f * s->modwheel);   /* slow ensemble drift; wheel: wider and faster */
         } else if (L_ == L_WINDS || L_ == L_VOWELS || (L_ == L_SYNTH && v->inst == 1)) {
-            v->lfo += dt * 6.2831853f * (4.6f + 1.2f * motion);
+            v->lfo += dt * 6.2831853f * (4.6f + 1.2f * motion) * powf(4.0f, 2.0f * P(vib_rate) - 1.0f);   /* FX 2 Rate: x0.25 .. x4 */
             float onset = fminf(1.0f, fmaxf(0.0f, (v->t - 0.25f) / 0.6f));   /* vibrato grows after the attack */
             float depth = (L_ == L_WINDS ? sl->k1 * 0.35f + motion * 0.25f : 0.12f + 0.3f * motion) * 0.6f
                           ;   /* semitones peak (x0.25 below) */
+            depth = knob3(P(vib_depth), depth, fmaxf(depth, 1.2f));   /* FX 2 Depth: none .. as designed (50) .. deep */
             pm += sinf(v->lfo) * (depth * onset * 0.25f + s->modwheel * 0.5f);   /* wheel: up to half a semitone, at once */
         }
         float pmul = exp2f(pm / 12.0f);
@@ -2043,12 +2105,14 @@ static void render(void *inst, int16_t *out, int frames) {
     float dark = P(dark), air = P(air);
     float fc = 20000.0f * powf(0.045f, powf(dark, 1.5f)) * (0.64f + 0.36f * (1.0f - dark));   /* 20 kHz .. ~580 Hz */
     if (mph >= 0) s->flt_ph = 6.2831853f * (float)mph;
-    else s->flt_ph += frames / SR * 6.2831853f * (0.07f + 0.25f * motion);
+    else s->flt_ph += frames / SR * 6.2831853f * (0.07f + 0.25f * motion) * powf(4.0f, 2.0f * P(flt_rate) - 1.0f);
     if (s->flt_ph > 6.2831853f) s->flt_ph -= 6.2831853f;
-    fc *= exp2f(sinf(s->flt_ph) * 0.35f * motion * fminf(1.0f, dark * 4.0f));             /* drift: up to +-1/3 octave */
+    float fdep = 0.35f * motion * fminf(1.0f, dark * 4.0f);
+    fdep = knob3(P(flt_lfo), fdep, fmaxf(fdep, 1.5f * fminf(1.0f, dark * 4.0f)));             /* FX 2: up to +-1.5 octaves */
+    fc *= exp2f(sinf(s->flt_ph) * fdep);                                                    /* drift: +-1/3 octave as designed */
     if (s->flt_fc <= 0.0f) s->flt_fc = fc;
     s->flt_fc += (fc - s->flt_fc) * 0.35f;                                                   /* glide, no zipper */
-    svfc_t fcf = svf_coef(fminf(s->flt_fc, 0.45f * SR), 0.707f + 2.0f * dark * dark);       /* Q 0.7 .. 2.7 */
+    svfc_t fcf = svf_coef(fminf(s->flt_fc, 0.45f * SR), fminf(8.0f, (0.707f + 2.0f * dark * dark) * powf(3.0f, 2.0f * P(flt_res) - 1.0f)));   /* Q 0.7 .. 2.7; FX 2 Resonance x0.33 .. x3 */
     float comp = 1.0f / (1.0f + 0.35f * dark * dark);                                        /* the peak adds level: trim */
     float aa = 1.0f - expf(-2.0f * (float)M_PI * 5000.0f / SR);
     for (int f = 0; f < frames; f++) {
