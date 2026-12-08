@@ -339,7 +339,7 @@ FX_R, FX_VS, FX_BW = 56, 32, 116
 SYNC_BOXES = [("ds", "SYNC", (1036, 118, 1238, 150)), ("ms", "MOTION", (1036, 424, 1238, 456))]
 # FX 2 (0.8.3): the sound's built-in shaping, each knob at 50 = as designed. Same wells as FX; FX 1 | FX 2 on the top-left title row
 FX2 = [("env", "Envelope", [("env_decay", "Decay"), ("env_sustain", "Sustain")], 20, 100),
-       ("vib", "Vibrato", [("vib_depth", "Depth"), ("vib_rate", "Rate")], 650, 100),
+       ("vib", "Vibrato", [("vib_depth", "Depth"), ("vib_rate", "Rate"), ("at_depth", "Pressure")], 650, 100),   # Pressure: pad pressure
        ("flt", "Filter", [("flt_res", "Resonance"), ("flt_lfo", "LFO Depth"), ("flt_rate", "LFO Rate")], 20, 406),
        ("syn", "Synth", [("syn_detune", "Detune"), ("syn_sub", "Sub"), ("syn_fenv", "Filter Env")], 650, 406)]
 WAVE_BOX = ("wv", "WAVE", (900, 424, 1238, 456))   # the synth's Wave picker (AS DESIGNED is long)
