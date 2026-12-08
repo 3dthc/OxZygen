@@ -1313,7 +1313,7 @@ def write_layout():
     cols = []   # FX 2: one column per panel, as FX
     for p, name, ks, *_ in FX2:
         cols += ([k for k, _ in ks] + ["-"] * 4)[:4]
-    L.append('qlinks "%s" = ' % FX_PAGES[1] + ",".join(cols))
+    L.append('qlinks "%s" label="FX" = ' % FX_PAGES[1] + ",".join(cols))   # shown as FX too (its id stays FX 2)
     L.append("")
 
     # SEQ
