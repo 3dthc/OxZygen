@@ -195,9 +195,42 @@ ROW_BOX = (404, 182, 1240, 682)
 LIST_Y, LIST_TH, LIST_GAP = 228, 46, 8 # the first row's top, row height, gap (8 rows end at 228 + 8*46 + 7*8 = 652)
 CAT_LIST = (52, LIST_Y, 320)                # the category grid, centred in its panel below the CATEGORY caption (0.8.4)           # x, y, width: 1 column
 NCAT, CAT_COLS, NCAT_ROWS, CAT_TH, CAT_GAP = 16, 2, 8, LIST_TH, LIST_GAP   # ALL + 15 banks in two columns of 8, lined up with the preset rows
-CAT_TS = 23   # bank names: big; SOUNDSCAPES (the longest) is squeezed ~4% by MPC, too little to see (MPC squeezes a name that does not)   # ALL + 15 categories (PADS, WORLD, SEQUENCES, SCAPES: 0.8.3): two columns of 8
+CAT_TS = 28   # bank names: SEQUENCES and SOUNDSCAPES, too long for it, have their own smaller text (catb_1/2: CATB_TS)
+CATB_TS = (26, 24)   # SEQUENCES fits at 26; SOUNDSCAPES at 24 is narrowed ~8% by MPC (as the longest preset names), less jarring than 22
 CAT_CW = (CAT_LIST[2] - (CAT_COLS - 1) * CAT_GAP) // CAT_COLS   # a category tile: 2 columns of 6, so the names stay big  # ALL + 11 categories (NOIR, ASTRO, GEMS, KEYS in 0.7.6): two columns of 6 rows, ending at 228 + 6*56 + 5*10 = 614
-ROW_LIST = (416, LIST_Y, 812, 3)       # x, y, width, columns
+ROW_LIST = (416, LIST_Y, 812, 3)
+ROW_TS = (28, 27, 26)   # the rows' three text layers: row_N, rowb_N, rowc_N (the engine puts each name on the biggest it fits:
+                        # make_presets_h.py's PRESET_FIT, for ROW_ROOM = the rows' ttw)
+
+
+def brighter(hexc, k):
+    """hex colour mixed k of the way to white (Browse's text: easier to read standing over the MPC) -> "rrggbb"."""
+    h = hexc.lstrip("#")
+    r, g, b = (int(h[i:i + 2], 16) for i in (0, 2, 4))
+    return "%02x%02x%02x" % tuple(int(c + (255 - c) * k) for c in (r, g, b))
+
+
+def browse_layers(th, wh):
+    """Browse's smaller text over the lists: rows at 27 / 26 px (rowb_N / rowc_N, blank unless the name needs it) and
+    the two long bank names (catb_1 / catb_2). Same place and colour as the list's own text, left-aligned at its tx."""
+    out = []
+    x, y, w, cols = ROW_LIST
+    rc = (w - (cols - 1) * LIST_GAP) // cols
+    for layer, (pre, ts) in enumerate((("rowb", ROW_TS[1]), ("rowc", ROW_TS[2]))):
+        for c in range(cols):
+            for r in range(8):
+                x0, y0 = x + c * (rc + LIST_GAP) + 10, y + r * (LIST_TH + LIST_GAP)
+                out.append('readout cx=%d cy=%d w=%d h=%d label="" key=%s_%d box=0 tpad=0 tsize=%d tcolor=%s tweight=bold talign=left%s'
+                           % (x0 + (rc - 12) // 2, y0 + LIST_TH // 2, rc - 12, LIST_TH, pre, c * 8 + r + 1, ts,
+                              brighter(th["row_tx"], .55), wh))
+    cx_, cy_, cw_ = CAT_LIST
+    cell = (cw_ - CAT_GAP) // CAT_COLS
+    for k, ts in enumerate(CATB_TS):   # banks 15 and 16: the second column's last two tiles
+        c, r = divmod(14 + k, NCAT_ROWS)
+        x0, y0 = cx_ + c * (cell + CAT_GAP) + 10, cy_ + r * (CAT_TH + CAT_GAP)
+        out.append('readout cx=%d cy=%d w=%d h=%d label="" key=catb_%d box=0 tpad=0 tsize=%d tcolor=%s tweight=bold talign=left%s'
+                   % (x0 + (cell - 12) // 2, y0 + CAT_TH // 2, cell - 12, CAT_TH, k + 1, ts, brighter(th["txt"], .25), wh))
+    return out       # x, y, width, columns
 ROW_COL_GAP = LIST_GAP              # the list widget uses one gap both ways
 HEAD_Y = 132                          # the top bar's centre line (BROWSE, THEME)
 HEAD_DIV = 172                        # the divider after BROWSE; the star and filter follow it
@@ -205,7 +238,7 @@ STAR_X = HEAD_DIV + 16 + 30           # the star (BROWSE | star filter), 60 px w
 BTN_W, BTN_H = 60, 42                 # the star and filter buttons: rounded boxes
 PG_W, PG_H = 52, 30                    # page up / down pads, top right of the presets panel
 BR_R = 14                              # BROWSE's two small knobs (BANK under the categories, PRESET in the list header)
-HEAD_W = 330                           # the list heading ("SOUNDSCAPES   29 PRESETS" fits); the PRESET knob takes the room after it
+HEAD_W = 350                           # the list heading ("SOUNDSCAPES   29 PRESETS" fits at 26 px); the PRESET knob takes the room after it
 THEME_BOX = (950, 110, 1234, 154)      # the theme picker, right of the THEME heading (screen; bigger in 0.8.3)
 THEME_PAD = 44   # 58: 126 px x 128 frames = 16128 px; 59 hits the 16384 limit and drifts on the device
 
@@ -1159,14 +1192,14 @@ def write_layout():
     themed(lambda th, wh: [
         "art file=%s fit=stretch%s" % (art("bg_browse.png", th), wh),
         "list x=%d y=%d w=%d h=%d key=cat cols=%d rows=%d order=cols tap=no th=%d gap=%d tsize=%d tcolor=%s tweight=bold "
-        "talign=left tx=10 ttw=%d img=%s img_on=%s%s" % (cx_, cy_, cw_, NCAT_ROWS * CAT_TH + (NCAT_ROWS - 1) * CAT_GAP, CAT_COLS, NCAT_ROWS, CAT_TH, CAT_GAP, CAT_TS, th["txt"].lstrip("#"),
+        "talign=left tx=10 ttw=%d img=%s img_on=%s%s" % (cx_, cy_, cw_, NCAT_ROWS * CAT_TH + (NCAT_ROWS - 1) * CAT_GAP, CAT_COLS, NCAT_ROWS, CAT_TH, CAT_GAP, CAT_TS, brighter(th["txt"], .25),
                                                   (cw_ - CAT_GAP) // CAT_COLS - 12, art("cat_off.png", th), art("cat_on.png", th), wh),
-        "list x=%d y=%d w=%d h=%d key=row cols=%d rows=8 order=cols tap=no th=%d gap=%d tsize=25 tcolor=%s "
-        "tweight=semibold talign=left tx=10 ttw=%d img=%s img_on=%s%s" % (x, y, w, rows_h, cols, LIST_TH, LIST_GAP,
-                                                                  th["row_tx"].lstrip("#"), (w - (cols - 1) * LIST_GAP) // cols - 12, art("row_off.png", th),
+        "list x=%d y=%d w=%d h=%d key=row cols=%d rows=8 order=cols tap=no th=%d gap=%d tsize=%d tcolor=%s "
+        "tweight=bold talign=left tx=10 ttw=%d img=%s img_on=%s%s" % (x, y, w, rows_h, cols, LIST_TH, LIST_GAP, ROW_TS[0],
+                                                                  brighter(th["row_tx"], .55), (w - (cols - 1) * LIST_GAP) // cols - 12, art("row_off.png", th),
                                                                   art("row_on.png", th), wh),
-        'readout cx=%d cy=%d w=%d h=%d label="" key=b_head box=0 tsize=24 tcolor=%s tweight=bold talign=left%s'
-        % (ROW_BOX[0] + 18 + HEAD_W // 2, hy, HEAD_W, PG_H, th["txt_dim"].lstrip("#"), wh),
+        'readout cx=%d cy=%d w=%d h=%d label="" key=b_head box=0 tsize=26 tcolor=%s tweight=bold talign=left%s'
+        % (ROW_BOX[0] + 18 + HEAD_W // 2, hy, HEAD_W, PG_H, brighter(th["txt_dim"], .2), wh),
         # BANK and PRESET: invisible controls (a clear picture, no name, no value) over empty space. MPC only lets the data
         # wheel and the Q-Link screen follow a parameter that some control on the page shows, so these give the two
         # Q-Links (bank, preset) their controls; a tap on them only selects them.
@@ -1183,10 +1216,11 @@ def write_layout():
         # the filter, beside the star: lit when on, and the list shows only the starred presets
         'meter cx=%d cy=%d w=%d h=%d key=br_filter strip=%s frames=2%s'
         % (STAR_X + 66, HEAD_Y, BTN_W, BTN_H, art("filter_meter.png", th), wh),
-        'readout cx=%d cy=%d w=150 h=%d label="" key=b_page box=0 tsize=24 tcolor=%s tweight=bold talign=right%s'
-        % (px - 8 - 75, hy, PG_H, th["txt_dim"].lstrip("#"), wh),
+        'readout cx=%d cy=%d w=150 h=%d label="" key=b_page box=0 tsize=26 tcolor=%s tweight=bold talign=right%s'
+        % (px - 8 - 75, hy, PG_H, brighter(th["txt_dim"], .2), wh),
         'readout cx=%d cy=%d w=%d h=%d label="" key=th_name box=0 tsize=28 tcolor=%s tweight=bold%s'
         % ((tx0 + tx1) // 2, tcy, tx1 - tx0 - 2 * THEME_PAD, ty1 - ty0 - 4, th["txt"].lstrip("#"), wh)])
+    themed(browse_layers)   # the smaller text layers, over the lists (under the tap pads below)
     pad = "art/pad_%dx%d.png" % (BTN_W, BTN_H)   # the star's tap pad, over its tile (as the bank tiles have)
     L.append('button cx=%d cy=%d w=%d h=%d label="" key=stpick img=%s img_on=%s' % (STAR_X, HEAD_Y, BTN_W, BTN_H, pad, pad))
     L.append('button cx=%d cy=%d w=%d h=%d label="" key=ftpick img=%s img_on=%s' % (STAR_X + 66, HEAD_Y, BTN_W, BTN_H, pad, pad))
@@ -1307,6 +1341,7 @@ def check_keys():
             "th_prev", "th_next"] + ["%s_%s" % (p, x) for p, *_ in SYNC_BOXES for x in ("prev", "next", "name")] + \
            ["%s_%s" % (p, x) for p, *_ in SEQ_BOXES + [SEQ_HOLD, WAVE_BOX] for x in ("prev", "next", "name")] + \
            [k for k, *_ in SEQ_KNOBS + fx2_knobs()] + [v for v, _ in FX2_VIS.values()] + \
+           ["%s_%d" % (p, i) for p in ("rowb", "rowc") for i in range(1, 25)] + ["catb_1", "catb_2"] + \
            ["%s_%s" % (x, c.lower()) for x in "ab" for c in CATS[1:]] + \
            ["p_name", "p_prev", "p_next", "b_head", "b_page", "pg_prev", "pg_next"] + \
            ["cat_%d" % i for i in range(1, NCAT + 1)] + ["row_%d" % i for i in range(1, 25)] + \
