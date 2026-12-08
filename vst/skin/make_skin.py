@@ -164,6 +164,8 @@ def art(name, th=None):
     return "art/%s%s" % (d + "/" if d else "", name)
 
 VENT_LEVELS = 24                     # the vents' glow: 24 steps, cut from the PLAYER background (440 x 384 px each)
+SEQ_BOXES = [("sq", "SEQ", 54, (494, 610, 664, 642)), ("sr", "RATE", 66, (750, 610, 852, 642))]   # 0.8.3: the sequencer's pickers, under the gills
+MIST = False  # mist off the gills: tried in 0.8.3, read as a smudge (a still picture per level cannot drift), so left out
 VENT_BOX = (420, 236, 860, 620)       # x0, y0, x1, y1 (screen): between the wall panels, under the preset strip
 GILLS = 14
 
@@ -189,7 +191,7 @@ CAT_BOX = (40, 182, 300, 682)          # the LCD panels (screen)
 ROW_BOX = (320, 182, 1240, 682)
 LIST_Y, LIST_TH, LIST_GAP = 228, 46, 8 # the first row's top, row height, gap (8 rows end at 228 + 8*46 + 7*8 = 652)
 CAT_LIST = (52, 201, 236)                # the category grid, centred in its panel below the CATEGORY caption (0.8.4)           # x, y, width: 1 column
-NCAT, CAT_COLS, NCAT_ROWS, CAT_TH, CAT_GAP = 14, 2, 7, 42, 8   # ALL + 13 categories (PADS and WORLD: 0.8.3): two columns of 7
+NCAT, CAT_COLS, NCAT_ROWS, CAT_TH, CAT_GAP = 16, 2, 8, 42, 8   # ALL + 15 categories (PADS, WORLD, SEQUENCES, SCAPES: 0.8.3): two columns of 8
 CAT_CW = (236 - (CAT_COLS - 1) * CAT_GAP) // CAT_COLS   # a category tile: 2 columns of 6, so the names stay big  # ALL + 11 categories (NOIR, ASTRO, GEMS, KEYS in 0.7.6): two columns of 6 rows, ending at 228 + 6*56 + 5*10 = 614
 ROW_LIST = (332, LIST_Y, 896, 3)       # x, y, width, columns
 ROW_COL_GAP = LIST_GAP              # the list widget uses one gap both ways
@@ -206,19 +208,20 @@ THEME_PAD = 44   # 58: 126 px x 128 frames = 16128 px; 59 hits the 16384 limit a
 # SOUND page: slots A and B side by side, each a 610 x 600 panel
 # categories and their sounds (must match params.json); SOUNDS is the derived a_sound/b_sound list, in order
 CATS = ["Off", "Voices", "Winds", "Brass", "Strings", "Bells", "Synth", "Air", "Keys", "Mallets", "Pads", "World"]
-PER = {"Voices": ["Choir", "Vowels"], "Winds": ["Flute", "Ocarina", "Sax", "Clarinet", "Oboe"],
-       "Brass": ["Horn", "Mute Trumpet", "Trombone"], "Strings": ["Sustain", "Tremolo", "Guitar"],
-       "Bells": ["Church", "Tubular", "Vibes", "Bowed Vibes", "Glass"], "Synth": ["Pad", "Lead", "Brass", "Dark Pad"],
-       "Air": ["Wind", "Texture", "Harmonica"], "Keys": ["Piano", "E-Piano", "Harp"],
+PER = {"Voices": ["Choir", "Vowels"], "Winds": ["Flute", "Ocarina", "Sax", "Clarinet", "Oboe", "Bassoon", "Piccolo", "Recorder", "Tenor Sax"],
+       "Brass": ["Horn", "Mute Trumpet", "Trombone", "Tuba"], "Strings": ["Sustain", "Tremolo", "Guitar", "Fiddle", "Double Bass"],
+       "Bells": ["Church", "Tubular", "Vibes", "Bowed Vibes", "Glass", "Hand Bells"], "Synth": ["Pad", "Lead", "Brass"],
+       "Air": ["Wind", "Texture", "Harmonica"], "Keys": ["Piano", "E-Piano", "Harp", "Harpsichord", "Organ"],
        "Mallets": ["Glock", "Chimes", "Kalimba", "Marimba", "Mbira", "Dan Tranh"],
        "Pads": ["Pad Synth", "Pad Dark", "Pad Breath", "Pad Glass", "Pad Sustain"],
-       "World": ["Sitar", "Shehnai", "Balafon", "Frame Drum", "Gong"]}   # short names on the segments (Glockenspiel, Hand Chimes)
+       "World": ["Sitar", "Shehnai", "Balafon", "Frame Drum", "Gong", "Didgeridoo"]}   # short names on the segments (Glockenspiel, Hand Chimes)
 SOUNDS = ["Off", "Choir", "Vowels", "Flute", "Ocarina", "Sax", "Clarinet", "Oboe", "Horn", "Mute Trumpet", "Trombone",
           "Strings", "Tremolo", "Church Bells", "Tubular", "Vibes", "Bowed Vibes", "Glass", "Synth Pad", "Synth Lead",
           "Synth Brass", "Dark Pad", "Wind", "Texture", "Harmonica", "Piano", "E-Piano", "Harp", "Glockenspiel", "Hand Chimes", "Kalimba", "Marimba",
           "Mbira", "Dan Tranh",
           "Pad Synth", "Pad Dark", "Pad Breath", "Pad Glass", "Pad Sustain",
-          "Guitar", "Sitar", "Shehnai", "Balafon", "Frame Drum", "Gong"]
+          "Guitar", "Sitar", "Shehnai", "Balafon", "Frame Drum", "Gong",
+          "Bassoon", "Piccolo", "Recorder", "Tenor Sax", "Tuba", "Fiddle", "Double Bass", "Harpsichord", "Organ", "Hand Bells", "Didgeridoo"]
 WIND3 = ["Vibrato", "Breath", "Tone"]
 KNOB_LABELS = {"Off": ["", "", ""], "Choir": ["Vowel", "Spread", "Attack"], "Vowels": ["Morph", "Formant", "Attack"],
                "Flute": WIND3, "Ocarina": WIND3, "Sax": WIND3, "Clarinet": WIND3, "Oboe": WIND3,
@@ -232,8 +235,9 @@ KNOB_LABELS = {"Off": ["", "", ""], "Choir": ["Vowel", "Spread", "Attack"], "Vow
                "Wind": ["Density", "Drift", "Width"], "Texture": ["Grain", "Pitch", "Smear"],
                "Harmonica": ["Shape", "Breath", "Tone"],   # Shape and Breath are not wired to the harmonica yet (flagged)
                **{x: ["Decay", "Shimmer", "Tone"] for x in ("Piano", "E-Piano", "Harp", "Glockenspiel", "Hand Chimes", "Kalimba", "Marimba", "Mbira", "Dan Tranh",
-                                                            "Guitar", "Sitar", "Balafon", "Frame Drum", "Gong")},
-               "Shehnai": WIND3}   # must match engine.c
+                                                            "Guitar", "Sitar", "Balafon", "Frame Drum", "Gong", "Harpsichord", "Hand Bells")},
+               "Shehnai": WIND3, "Organ": ["Swell", "Shimmer", "Tone"],
+               **{x: WIND3 for x in ("Bassoon", "Piccolo", "Recorder", "Tenor Sax", "Tuba", "Fiddle", "Double Bass", "Didgeridoo")}}   # must match engine.c
 SLOTS = [("a", "Sound A", 20, 100), ("b", "Sound B", 650, 100)]
 CAT_SW, CAT_SH = 92, 40                # 6 x 2 grid of categories (11 of them: 6 in the top row, 5 below), 552 px wide
 SND_ROW, SND_H = 560, 42               # a category's sounds share one row this wide
@@ -246,8 +250,28 @@ LBL_W, LBL_H = 3 * SLOT_KNOB_DX, 32    # the label strip under knobs 1-3
 def slot_geom(x0, y0):
     cx = x0 + 305
     knobs = [(cx + int((i - 1.5) * SLOT_KNOB_DX), y0 + SLOT_KNOB_DY) for i in range(4)]
-    return {"cat": (cx, y0 + 98), "snd": (cx, y0 + 214), "oct": (x0 + 360, y0 + 282), "oct_label": (x0 + 24, y0 + 282),
+    return {"cat": (cx, y0 + 98), "snd": (cx, y0 + 228), "oct": (x0 + 360, y0 + 296), "oct_label": (x0 + 24, y0 + 296),
             "knobs": knobs}
+
+
+SND_H2 = 38   # a sound row's height when a category's sounds take two rows
+
+
+def snd_rows(names):
+    """1 when every name fits its segment at the selector's 21 px on one row, else 2 (the row splits, the first one longer)."""
+    from PIL import ImageFont
+    f = ImageFont.truetype(os.path.join(HERE, "fonts", "BarlowCondensed-Bold.ttf"), 21)
+    w = snd_sw(len(names)) - 12
+    return 1 if all(f.getlength(seg_name(x)) + 1.05 * len(seg_name(x)) <= w for x in names) else 2
+
+
+def snd_seg(names):
+    """-> (art kind, segment width, segment height, rows) for a category's sound selector."""
+    r = snd_rows(names)
+    if r == 1:
+        return "snd%d" % len(names), snd_sw(len(names)), SND_H, 1
+    per = (len(names) + 1) // 2
+    return "snd%dr2" % len(names), snd_sw(per), SND_H2, 2
 
 
 def snd_sw(n):
@@ -607,6 +631,27 @@ def bg_player(level=0.0):
                  "background:linear-gradient(180deg,#040506 0%%,rgba(%s,%.3f) 70%%,rgba(%s,%.3f) 100%%);"
                  "box-shadow:inset 0 2px 3px #000,0 1px 0 %s,0 0 %dpx rgba(%s,%.3f)'></div>"
                  % (gx0, y, gx1 - gx0, v, 0.05 + 0.9 * a, v, 0.02 + 0.6 * a, c["hi"], round(4 + 16 * a), v, 0.7 * a))
+    if MIST and a > 0.02:   # mist: soft plumes drifting up off the lit gills, thicker and higher with the sound
+        rnd = random.Random(7)
+        for k in range(GILLS):
+            y = Y(gy0) + round(k * pitch)
+            for j in range(3):
+                cx = gx0 + (gx1 - gx0) * (0.15 + 0.7 * rnd.random())
+                w_, h_ = 90 + 120 * rnd.random(), 26 + 22 * rnd.random()
+                rise = (6 + 26 * a) * (0.5 + rnd.random())
+                op = a ** 1.4 * (0.10 + 0.08 * rnd.random())
+                h.append("<div style='position:absolute;left:%dpx;top:%dpx;width:%dpx;height:%dpx;border-radius:50%%;"
+                         "background:radial-gradient(ellipse at 50%% 60%%,rgba(%s,%.3f),rgba(%s,0) 70%%);filter:blur(%dpx)'></div>"
+                         % (cx - w_ / 2, y - rise - h_ / 2, w_, h_, c["hi_rgb"] if "hi_rgb" in c else "235,242,250", op,
+                            c["hi_rgb"] if "hi_rgb" in c else "235,242,250", round(6 + 6 * a)))
+    # the sequencer's pickers (SEQ: the pattern, RATE: the step), small LCDs like the theme picker
+    for _, cap, cw_, (x0, y0, x1, y1) in SEQ_BOXES:
+        cy_ = (y0 + y1) // 2 - Y0
+        h.append("<div class='heading nl' style='left:%dpx;top:%dpx;width:%dpx;font-size:18px;justify-content:flex-end'>%s</div>"
+                 "<div class='lcd' style='left:%dpx;top:%dpx;width:%dpx;height:%dpx;border-radius:8px'></div>"
+                 "<div class='arrow' style='left:%dpx;top:%dpx;border-right:11px solid %s'></div>"
+                 "<div class='arrow' style='left:%dpx;top:%dpx;border-left:11px solid %s'></div>"
+                 % (x0 - cw_ - 8, cy_ - 11, cw_, cap, x0, y0 - Y0, x1 - x0, y1 - y0, x0 + 12, cy_ - 7, TH["txt"], x1 - 23, cy_ - 7, TH["txt"]))
     # the wall panels and their knobs
     for x0, y0, x1, y1 in PLAYER["panels"]:
         h.append("<div style='position:absolute;left:%dpx;top:%dpx;width:%dpx;height:%dpx;border-radius:12px;"
@@ -795,7 +840,7 @@ def render_art():
 
             # selector segments
             sizes = [("cat", CAT_SW, CAT_SH), ("oct", OCT_SW, OCT_SH)] + \
-                    [("snd%d" % n, snd_sw(n), SND_H) for n in sorted({len(v) for v in PER.values()})]
+                    sorted({snd_seg(v)[:3] for v in PER.values()})
             for kind, w, h in sizes:
                 for on in (0, 1):
                     pg.set_content("<style>body{margin:0;background:transparent}</style>" + seg_html(on, w, h))
@@ -898,7 +943,7 @@ def row_col_w():
 
 def pad_sizes():
     return {(STRIP_PAD, STRIP[3] - STRIP[1]), (CAT_CW, CAT_TH), (row_col_w(), LIST_TH), (PG_W, PG_H),
-            (THEME_PAD, THEME_BOX[3] - THEME_BOX[1])}
+            (THEME_PAD, THEME_BOX[3] - THEME_BOX[1])} | {(30, b[3] - b[1]) for *_, b in SEQ_BOXES}
 
 
 # --- layout.conf ----------------------------------------------------------------------------------------
@@ -933,6 +978,13 @@ def write_layout():
     for key, cx in (("p_prev", x0 + STRIP_PAD // 2), ("p_next", x1 - STRIP_PAD // 2)):
         pad = "art/pad_%dx%d.png" % (STRIP_PAD, ph)
         L.append('button cx=%d cy=%d w=%d h=%d label="" key=%s img=%s img_on=%s' % (cx, cy, STRIP_PAD, ph, key, pad, pad))
+    themed(lambda th, w: ['readout cx=%d cy=%d w=%d h=%d label="" key=%s_name box=0 tsize=22 tcolor=%s tweight=bold%s'
+                          % ((b[0] + b[2]) // 2, (b[1] + b[3]) // 2, b[2] - b[0] - 48, b[3] - b[1] - 4, p, th["txt"].lstrip("#"), w)
+                          for p, _, _, b in SEQ_BOXES])
+    for p, _, _, (x0_, y0_, x1_, y1_) in SEQ_BOXES:
+        pad = "art/pad_%dx%d.png" % (30, y1_ - y0_)
+        for key, bx in ((p + "_prev", x0_ + 15), (p + "_next", x1_ - 15)):
+            L.append('button cx=%d cy=%d w=%d h=%d label="" key=%s img=%s img_on=%s' % (bx, (y0_ + y1_) // 2, 30, y1_ - y0_, key, pad, pad))
     L.append('qlinks "PLAYER" = ' + ",".join(k for k, *_ in PLAYER["knobs"]))
     L.append("")
 
@@ -1013,11 +1065,11 @@ def write_layout():
             % (g["oct"][0], g["oct"][1], p, OCT_SW, OCT_SH, art("seg_oct_off.png", th), art("seg_oct_on.png", th), w)])
         for n, th in enumerate(THEMES):
             for ci, c in enumerate(CATS[1:], 1):   # only the chosen category's sounds are shown
-                k = len(PER[c])
-                L.append('enum_h cx=%d cy=%d label="" key=%s_%s options="%s" sw=%d sh=%d img=%s img_on=%s when=%s_look:%d'
-                         % (g["snd"][0], g["snd"][1], p, c.lower(),
-                            ",".join(seg_name(x) for x in PER[c]), snd_sw(k), SND_H,
-                            art("seg_snd%d_off.png" % k, th), art("seg_snd%d_on.png" % k, th), p, n * len(CATS) + ci))
+                kind, sw, sh, rows = snd_seg(PER[c])
+                L.append('enum_h cx=%d cy=%d label="" key=%s_%s options="%s"%s sw=%d sh=%d img=%s img_on=%s when=%s_look:%d'
+                         % (g["snd"][0], g["snd"][1] - ((sh + 2) // 2 if rows == 2 else 0), p, c.lower(),   # two rows: centred
+                            ",".join(seg_name(x) for x in PER[c]), " rows=2" if rows == 2 else "", sw, sh,
+                            art("seg_%s_off.png" % kind, th), art("seg_%s_on.png" % kind, th), p, n * len(CATS) + ci))
         (cx1, cy1) = g["knobs"][0]
         L.append('picture x=%d y=%d w=%d h=%d key=%s_lbl margin=0 files="%s"'
                  % (cx1 - SLOT_KNOB_DX // 2, label_top(cy1) - 3, LBL_W, LBL_H, p,
@@ -1053,6 +1105,7 @@ def check_keys():
     used = [k for k, *_ in PLAYER["knobs"]] + [k for k, *_ in slot_knobs()] + [k for k, *_ in fx_knobs()] + \
            ["orb", "a_cat", "b_cat", "a_oct", "b_oct", "a_look", "b_look", "a_lbl", "b_lbl", "theme", "th_name",
             "th_prev", "th_next"] + ["%s_%s" % (p, x) for p, *_ in SYNC_BOXES for x in ("prev", "next", "name")] + \
+           ["%s_%s" % (p, x) for p, *_ in SEQ_BOXES for x in ("prev", "next", "name")] + \
            ["%s_%s" % (x, c.lower()) for x in "ab" for c in CATS[1:]] + \
            ["p_name", "p_prev", "p_next", "b_head", "b_page", "pg_prev", "pg_next"] + \
            ["cat_%d" % i for i in range(1, NCAT + 1)] + ["row_%d" % i for i in range(1, 25)] + \
