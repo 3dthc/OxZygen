@@ -705,7 +705,10 @@ static int ui_text(oxz_t *s, int i, int on, char *b, int n) {
     else if (i == I_th_name) { int t = (int)(s->val[I_theme] + 0.5f); len = snprintf(b, n, "%s", THEME_NAME[t < 0 || t >= NTHEME ? 0 : t]); }
     else if (i == I_b_head) {
         int m[NPRESET];
-        len = snprintf(b, n, "%s   %d PRESETS", BCAT_NAME[s->view], members(s, m));
+        /* a trailing space while the loaded preset is starred: the heading reads the same, but its text changes with the
+         * star, and a changed text is what makes the wrapper ask MPC to redraw the page. MPC only redraws the star's
+         * picture then (an automate alone does not), as it does for the filter, whose tap changes the count. */
+        len = snprintf(b, n, "%s   %d PRESETS%s", BCAT_NAME[s->view], members(s, m), starred(s, cur_preset(s)) ? " " : "");
     } else if (i == I_b_page) {
         int m[NPRESET];
         len = snprintf(b, n, "PAGE %d/%d", s->page + 1, pages(members(s, m)));
