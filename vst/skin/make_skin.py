@@ -165,7 +165,9 @@ def art(name, th=None):
 
 VENT_LEVELS = 24                     # the vents' glow: 24 steps, cut from the PLAYER background (440 x 384 px each)
 SEQ_BOXES = [("sq", "PATTERN", (260, 257, 620, 305)), ("sr", "RATE", (860, 257, 1220, 305))]   # 0.8.3: the sequencer's pickers, on its own SEQ page
-SEQ_KNOBS = [("seq_gate", "Gate", 433, 566), ("seq_oct", "Octaves", 847, 566)]   # and its knobs, in the lower panel
+SEQ_KNOBS = [("seq_gate", "Gate", 268, 566), ("seq_oct", "Octaves", 516, 566), ("seq_swing", "Swing", 764, 566),
+             ("seq_accent", "Accent", 1012, 566)]   # and its knobs, in the lower panel
+SEQ_HOLD = ("hd", "HOLD", (1036, 118, 1238, 150))   # Hold (latch): on the Sequencer panel's title row, as FX's SYNC
 MIST = False  # mist off the gills: tried in 0.8.3, read as a smudge (a still picture per level cannot drift), so left out
 VENT_BOX = (420, 236, 860, 620)       # x0, y0, x1, y1 (screen): between the wall panels, under the preset strip
 GILLS = 14
@@ -301,7 +303,23 @@ FX = [("rv", "Reverb", ["Size", "Decay", "Mix"], 20, 100),
       ("sb", "Sub / Output", ["Level", "Tune", "Drop"], 650, 406)]
 FX_R, FX_VS, FX_BW = 56, 32, 116
 # the Sync pickers (0.7.6), on the title row of their panel: a small LCD with < > like the theme picker (screen coords)
-SYNC_BOXES = [("ds", "SYNC", (1036, 118, 1238, 150)), ("ms", "MOTION", (1036, 424, 1238, 456))]   # Motion: Sub / Output's row (Drive / Tuning's title is long)   # Sub / Output has 4 knobs 122 px apart
+SYNC_BOXES = [("ds", "SYNC", (1036, 118, 1238, 150)), ("ms", "MOTION", (1036, 424, 1238, 456))]
+# FX 2 (0.8.3): the sound's built-in shaping, each knob at 50 = as designed. Same wells as FX; FX 1 | FX 2 on the top-left title row
+FX2 = [("env", "Envelope", [("env_decay", "Decay"), ("env_sustain", "Sustain")], 20, 100),
+       ("vib", "Vibrato", [("vib_depth", "Depth"), ("vib_rate", "Rate")], 650, 100),
+       ("flt", "Filter", [("flt_res", "Resonance"), ("flt_lfo", "LFO Depth"), ("flt_rate", "LFO Rate")], 20, 406),
+       ("syn", "Synth", [("syn_detune", "Detune"), ("syn_sub", "Sub"), ("syn_fenv", "Filter Env")], 650, 406)]
+WAVE_BOX = ("wv", "WAVE", (900, 424, 1238, 456))   # the synth's Wave picker (AS DESIGNED is long)
+FXP_PILLS = [("fxp_1", "FX 1", 0, (448, 118, 532, 150)), ("fxp_2", "FX 2", 1, (540, 118, 624, 150))]
+
+
+def fx2_knobs():
+    out = []
+    for p, name, ks, x0, y0 in FX2:
+        step = 610 // (len(ks) + 1)
+        for i, (k, lab) in enumerate(ks):
+            out.append((k, lab, x0 + step * (i + 1), y0 + 160))
+    return out   # Motion: Sub / Output's row (Drive / Tuning's title is long)   # Sub / Output has 4 knobs 122 px apart
 
 
 def fx_knobs():
@@ -749,6 +767,43 @@ def bg_sound():  # noqa: E302
     return "".join(h)
 
 
+def picker_html(cap, box, capw=180):
+    x0, y0, x1, y1 = box
+    cy = (y0 + y1) // 2 - Y0
+    return ("<div class='synccap' style='left:%dpx;top:%dpx;width:%dpx'>%s</div>"
+            "<div class='lcd' style='left:%dpx;top:%dpx;width:%dpx;height:%dpx;border-radius:8px'></div>"
+            "<div class='arrow' style='left:%dpx;top:%dpx;border-right:11px solid %s'></div>"
+            "<div class='arrow' style='left:%dpx;top:%dpx;border-left:11px solid %s'></div>"
+            % (x0 - capw - 16, cy - 11, capw, cap, x0, y0 - Y0, x1 - x0, y1 - y0, x0 + 14, cy - 7, TH["txt"], x1 - 25, cy - 7, TH["txt"]))
+
+
+def pills_html(page):
+    """FX 1 | FX 2: the page shown is lit (the accent), the other a dark LCD (both are tap pads)."""
+    h = []
+    for _, cap, pg, (x0, y0, x1, y1) in FXP_PILLS:
+        on = pg == page
+        h.append("<div class='%s' style='left:%dpx;top:%dpx;width:%dpx;height:%dpx;border-radius:8px;display:flex;"
+                 "align-items:center;justify-content:center;font-family:BC;font-weight:700;font-size:19px;line-height:1;letter-spacing:.12em;"
+                 "color:%s;%s'>%s</div>"
+                 % ("lcd", x0, y0 - Y0, x1 - x0, y1 - y0, "#ffffff" if on else TH["txt"],
+                    "background:linear-gradient(180deg,%s,%s 55%%,%s);box-shadow:inset 0 1px 0 rgba(255,255,255,.45)"
+                    % (TH["acc_hi"], TH["acc"], TH["acc_lo"]) if on else "", cap))
+    return "".join(h)
+
+
+def bg_fx2():
+    h = ["<div class='grain'></div>"]
+    for p, name, ks, x0, y0 in FX2:
+        h.append("<div class='well' style='left:%dpx;top:%dpx;width:610px;height:296px'></div>" % (x0, y0 - Y0))
+        h.append("<div class='title' style='left:%dpx;top:%dpx'>%s</div>" % (x0 + 22, y0 - Y0 + 18, name))
+        h.append("<div class='rule' style='left:%dpx;top:%dpx;width:566px'></div>" % (x0 + 22, y0 - Y0 + 66))
+    for key, label, cx, cy in fx2_knobs():
+        h.append(knob_block(key, label, cx, cy, FX_R, FX_VS, 96, 23))
+    h.append(picker_html(WAVE_BOX[1], WAVE_BOX[2]))
+    h.append(pills_html(1))
+    return "".join(h)
+
+
 def bg_fx():
     h = ["<div class='grain'></div>"]
     for p, name, ks, x0, y0 in FX:
@@ -765,6 +820,7 @@ def bg_fx():
                  "<div class='arrow' style='left:%dpx;top:%dpx;border-left:11px solid %s'></div>"
                  % (x0 - 196, cy - 11, 180, cap, x0, y0 - Y0, x1 - x0, y1 - y0, x0 + 14, cy - 7, TH["txt"],
                     x1 - 25, cy - 7, TH["txt"]))
+    h.append(pills_html(0))   # last: over the Reverb panel's title row
     return "".join(h)
 
 
@@ -777,6 +833,7 @@ def bg_seq():
         h.append("<div class='rule' style='left:42px;top:%dpx;width:1196px'></div>" % (y0 - Y0 + 66))
     for key, label, cx, cy in SEQ_KNOBS:
         h.append(knob_block(key, label, cx, cy, FX_R, FX_VS, 96, 23))
+    h.append(picker_html(SEQ_HOLD[1], SEQ_HOLD[2]))
     for _, cap, (x0, y0, x1, y1) in SEQ_BOXES:
         cy = (y0 + y1) // 2 - Y0
         h.append("<div class='synccap' style='left:%dpx;top:%dpx;width:%dpx'>%s</div>"
@@ -820,7 +877,7 @@ def render_art():
                 pg.wait_for_timeout(150)
 
             # backgrounds
-            for name, fn in (("player", bg_player), ("browse", bg_browse), ("sound", bg_sound), ("fx", bg_fx), ("seq", bg_seq)):
+            for name, fn in (("player", bg_player), ("browse", bg_browse), ("sound", bg_sound), ("fx", bg_fx), ("fx2", bg_fx2), ("seq", bg_seq)):
                 page(fn())
                 Image.open(io.BytesIO(pg.screenshot())).convert("RGB").save(os.path.join(out, "bg_%s.png" % name), optimize=True)
 
@@ -976,7 +1033,8 @@ def row_col_w():
 
 def pad_sizes():
     return {(STRIP_PAD, STRIP[3] - STRIP[1]), (CAT_CW, CAT_TH), (row_col_w(), LIST_TH), (PG_W, PG_H),
-            (THEME_PAD, THEME_BOX[3] - THEME_BOX[1]), (BTN_W, BTN_H)} | {(THEME_PAD, b[3] - b[1]) for *_, b in SEQ_BOXES}
+            (THEME_PAD, THEME_BOX[3] - THEME_BOX[1]), (BTN_W, BTN_H)} | {(THEME_PAD, b[3] - b[1]) for *_, b in SEQ_BOXES + [SEQ_HOLD, WAVE_BOX] + SYNC_BOXES} | \
+           {(b[2] - b[0], b[3] - b[1]) for *_, b in FXP_PILLS}
 
 
 # --- layout.conf ----------------------------------------------------------------------------------------
@@ -1107,18 +1165,37 @@ def write_layout():
     L.append('qlinks "SOUND" = ' + ",".join(k for k, *_ in slot_knobs()))
     L.append("")
 
-    # FX
+    # FX: two pages, FX 1 (the effects) and FX 2 (the sound's shaping), switched by the FX 1 | FX 2 pads; the engine's
+    # fx_look (theme x page) picks each theme's page
     L.append("[tab FX]")
-    themed(lambda th, w: ["art file=%s fit=stretch%s" % (art("bg_fx.png", th), w)] +
-                         [knob(th, w, key, label, cx, cy_, FX_R, FX_VS, FX_BW) for key, label, cx, cy_ in fx_knobs()] +
-                         ['readout cx=%d cy=%d w=%d h=%d label="" key=%s_name box=0 tsize=24 tcolor=%s tweight=bold%s'
-                          % ((b[0] + b[2]) // 2, (b[1] + b[3]) // 2, b[2] - b[0] - 2 * THEME_PAD, b[3] - b[1] - 4, p,
-                             th["txt"].lstrip("#"), w) for p, _, b in SYNC_BOXES])
-    for p, _, (x0, y0, x1, y1) in SYNC_BOXES:
-        pad = "art/pad_%dx%d.png" % (THEME_PAD, y1 - y0)
-        for key, bx in ((p + "_prev", x0 + THEME_PAD // 2), (p + "_next", x1 - THEME_PAD // 2)):
-            L.append('button cx=%d cy=%d w=%d h=%d label="" key=%s img=%s img_on=%s'
-                     % (bx, (y0 + y1) // 2, THEME_PAD, y1 - y0, key, pad, pad))
+
+    def picker_lines(th, w, boxes, tsize):
+        return ['readout cx=%d cy=%d w=%d h=%d label="" key=%s_name box=0 tsize=%d tcolor=%s tweight=bold%s'
+                % ((b[0] + b[2]) // 2, (b[1] + b[3]) // 2, b[2] - b[0] - 2 * THEME_PAD, b[3] - b[1] - 4, p, tsize,
+                   th["txt"].lstrip("#"), w) for p, _, b in boxes]
+
+    def picker_pads(boxes, w=""):
+        out = []
+        for p, _, (x0, y0, x1, y1) in boxes:
+            pad = "art/pad_%dx%d.png" % (THEME_PAD, y1 - y0)
+            for key, bx in ((p + "_prev", x0 + THEME_PAD // 2), (p + "_next", x1 - THEME_PAD // 2)):
+                out.append('button cx=%d cy=%d w=%d h=%d label="" key=%s img=%s img_on=%s%s'
+                           % (bx, (y0 + y1) // 2, THEME_PAD, y1 - y0, key, pad, pad, w))
+        return out
+
+    for n, th in enumerate(THEMES):
+        w1, w2 = " when=fx_look:%d" % (2 * n), " when=fx_look:%d" % (2 * n + 1)
+        L.append("art file=%s fit=stretch%s" % (art("bg_fx.png", th), w1))
+        L.extend(knob(th, w1, key, label, cx, cy_, FX_R, FX_VS, FX_BW) for key, label, cx, cy_ in fx_knobs())
+        L.extend(picker_lines(th, w1, SYNC_BOXES, 24))
+        L.extend(picker_pads(SYNC_BOXES, w1))
+        L.append("art file=%s fit=stretch%s" % (art("bg_fx2.png", th), w2))
+        L.extend(knob(th, w2, key, label, cx, cy_, FX_R, FX_VS, FX_BW) for key, label, cx, cy_ in fx2_knobs())
+        L.extend(picker_lines(th, w2, [WAVE_BOX], 24))
+        L.extend(picker_pads([WAVE_BOX], w2))
+    for key, _, _, (x0, y0, x1, y1) in FXP_PILLS:   # the page switch: on both pages, at the same spot
+        pad = "art/pad_%dx%d.png" % (x1 - x0, y1 - y0)
+        L.append('button cx=%d cy=%d w=%d h=%d label="" key=%s img=%s img_on=%s' % ((x0 + x1) // 2, (y0 + y1) // 2, x1 - x0, y1 - y0, key, pad, pad))
     # one Q-Link column (4 knobs, one press of the Q-Link button) per panel, top to bottom; "-" pads a 3-knob panel
     cols = []
     for p, *_ in FX:
@@ -1133,7 +1210,8 @@ def write_layout():
                          [knob(th, w, key, label, cx, cy_, FX_R, FX_VS, FX_BW) for key, label, cx, cy_ in SEQ_KNOBS] +
                          ['readout cx=%d cy=%d w=%d h=%d label="" key=%s_name box=0 tsize=28 tcolor=%s tweight=bold%s'
                           % ((b[0] + b[2]) // 2, (b[1] + b[3]) // 2, b[2] - b[0] - 2 * THEME_PAD, b[3] - b[1] - 4, p,
-                             th["txt"].lstrip("#"), w) for p, _, b in SEQ_BOXES])
+                             th["txt"].lstrip("#"), w) for p, _, b in SEQ_BOXES] + picker_lines(th, w, [SEQ_HOLD], 24))
+    L.extend(picker_pads([SEQ_HOLD]))
     for p, _, (x0, y0, x1, y1) in SEQ_BOXES:
         pad = "art/pad_%dx%d.png" % (THEME_PAD, y1 - y0)
         for key, bx in ((p + "_prev", x0 + THEME_PAD // 2), (p + "_next", x1 - THEME_PAD // 2)):
@@ -1149,7 +1227,8 @@ def check_keys():
     used = [k for k, *_ in PLAYER["knobs"]] + [k for k, *_ in slot_knobs()] + [k for k, *_ in fx_knobs()] + \
            ["orb", "a_cat", "b_cat", "a_oct", "b_oct", "a_look", "b_look", "a_lbl", "b_lbl", "theme", "th_name",
             "th_prev", "th_next"] + ["%s_%s" % (p, x) for p, *_ in SYNC_BOXES for x in ("prev", "next", "name")] + \
-           ["%s_%s" % (p, x) for p, *_ in SEQ_BOXES for x in ("prev", "next", "name")] + \
+           ["%s_%s" % (p, x) for p, *_ in SEQ_BOXES + [SEQ_HOLD, WAVE_BOX] for x in ("prev", "next", "name")] + \
+           [k for k, *_ in SEQ_KNOBS + fx2_knobs()] + [k for k, *_ in FXP_PILLS] + ["fx_look"] + \
            ["%s_%s" % (x, c.lower()) for x in "ab" for c in CATS[1:]] + \
            ["p_name", "p_prev", "p_next", "b_head", "b_page", "pg_prev", "pg_next"] + \
            ["cat_%d" % i for i in range(1, NCAT + 1)] + ["row_%d" % i for i in range(1, 25)] + \
