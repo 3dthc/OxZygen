@@ -18,7 +18,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PARAMS = json.load(open(os.path.join(HERE, "params.json")))["params"]
 SKIP = {"orb", "a_sound", "b_sound"}   # engine-driven
 import re
-UI = re.compile(r"^(br_|cat_|row_|cpick_|rpick_|p_|th_|ds_|ms_|fav_|b_head$|b_page$|theme$|preset$|[ab]_look$|[ab]_lbl$)")   # the browser and
+UI = re.compile(r"^(br_|cat_|row_|cpick_|rpick_|p_|th_|ds_|ms_|sq_|sr_|fav_|b_head$|b_page$|theme$|preset$|[ab]_look$|[ab]_lbl$)")   # the browser and
 # the theme: never in a preset (loading one must not change the theme or the browser's rows)
 
 
@@ -39,7 +39,11 @@ SOUND = {"Choir": ("Voices", "Choir"), "Vowels": ("Voices", "Vowels"),
         "Pad Synth": ("Pads", "Pad Synth"), "Pad Dark": ("Pads", "Pad Dark"), "Pad Breath": ("Pads", "Pad Breath"),
         "Pad Glass": ("Pads", "Pad Glass"), "Pad Sustain": ("Pads", "Pad Sustain"),
         "Guitar": ("Strings", "Guitar"), "Sitar": ("World", "Sitar"), "Shehnai": ("World", "Shehnai"),
-        "Balafon": ("World", "Balafon"), "Frame Drum": ("World", "Frame Drum"), "Gong": ("World", "Gong")}
+        "Balafon": ("World", "Balafon"), "Frame Drum": ("World", "Frame Drum"), "Gong": ("World", "Gong"),
+        "Bassoon": ("Winds", "Bassoon"), "Piccolo": ("Winds", "Piccolo"), "Recorder": ("Winds", "Recorder"), "Tenor Sax": ("Winds", "Tenor Sax"),
+        "Tuba": ("Brass", "Tuba"), "Fiddle": ("Strings", "Fiddle"), "Double Bass": ("Strings", "Double Bass"),
+        "Harpsichord": ("Keys", "Harpsichord"), "Organ": ("Keys", "Organ"), "Hand Bells": ("Bells", "Hand Bells"),
+        "Didgeridoo": ("World", "Didgeridoo")}
 
 
 def slot(x, sound, oct="Mid", k1=50, k2=50, k3=50, level=75):
@@ -633,8 +637,8 @@ NEW_083 = [
         attack=55, release=60, air=50, dark=40, motion=35, space=70, rv_mix=36)),
     ("Dark Matter Bed", dict(**A("Pad Dark", oct="-1", k1=25, k2=60, k3=55, level=100), **B("Texture", k1=30, k2=14, k3=70, level=29), _cat="PADS",
         attack=60, release=65, air=30, dark=55, motion=25, space=75, rv_mix=38, sb_level=21)),
-    ("Breathing Room", dict(**A("Pad Breath", k1=50, k2=55, k3=60, level=95), **OFF, _cat="PADS",
-        attack=50, release=60, air=65, dark=30, motion=40, mo_sync="2 BARS", space=70, rv_mix=34)),
+    ("Breathing Room", dict(**A("Pad Breath", k1=50, k2=60, k3=60, level=90), **B("Wind", k1=40, k2=55, k3=60, level=35), _cat="PADS",
+        attack=50, release=60, air=65, dark=30, motion=45, mo_sync="2 BARS", space=70, rv_mix=34)),
     ("Frosted Pane", dict(**A("Pad Glass", oct="+1", k1=30, k2=55, k3=65, level=100), **B("Choir", k1=30, k2=40, k3=75, level=38), _cat="PADS",
         attack=45, release=60, air=70, dark=20, motion=20, space=75, rv_mix=38)),
     ("Slow Tide Strings", dict(**A("Pad Sustain", k1=70, k2=80, k3=40, level=90), **B("Pad Dark", oct="-1", k1=20, k2=70, k3=40, level=39), _cat="PADS",
@@ -658,10 +662,10 @@ NEW_083 = [
     ("Polar Night", dict(**A("Pad Dark", oct="-1", k1=30, k2=65, k3=50, level=100), **B("Pad Glass", oct="+1", k1=50, k2=60, k3=55, level=47), _cat="PADS",
         attack=60, release=70, air=45, dark=25, motion=30, dr_mix=20, dr_amount=30, space=80, rv_mix=40)),
     # --- WORLD: sitar, shehnai, balafon, frame drum and gong, with OxZygen's mbira and dan tranh ---
-    ("Raga At Dusk", dict(**A("Sitar", k1=85, k2=30, k3=55, level=100), **B("Pad Dark", oct="-1", k1=20, k2=60, k3=40, level=29), _cat="WORLD",
-        attack=0, release=50, air=45, dark=40, motion=15, space=65, rv_mix=32)),
-    ("Sitar Mirage", dict(**A("Sitar", k1=70, k2=55, k3=65, level=100), **B("Vowels", k1=40, k2=50, k3=30, level=31), _cat="WORLD",
-        attack=0, release=50, air=55, dark=30, motion=20, space=70, rv_mix=34, dl_mix=28, dl_feedback=45, dl_sync="1/8D")),
+    ("Raga At Dusk", dict(**A("Sitar", k1=90, k2=25, k3=50, level=100), **B("Didgeridoo", "-1", k1=10, k2=40, k3=35, level=30), _cat="WORLD",
+        attack=0, release=50, air=40, dark=40, motion=10, space=55, rv_mix=24)),
+    ("Sitar Mirage", dict(**A("Sitar", oct="+1", k1=60, k2=70, k3=70, level=95), **B("Glass", oct="+1", k1=20, k2=60, k3=60, level=30), _cat="WORLD",
+        attack=0, release=60, air=65, dark=15, motion=40, space=85, rv_mix=42, dl_mix=38, dl_feedback=60, dl_sync="1/4D")),
     ("Temple Shehnai", dict(**A("Shehnai", k1=35, k2=45, k3=55, level=100), **OFF, _cat="WORLD",
         attack=5, release=40, air=50, dark=30, motion=15, space=70, rv_mix=34)),
     ("Desert Reed Lead", dict(**A("Shehnai", k1=30, k2=55, k3=40, level=100), **B("Wind", k1=40, k2=50, k3=60, level=29), _cat="WORLD",
@@ -682,8 +686,8 @@ NEW_083 = [
         attack=0, release=50, air=55, dark=25, motion=20, dr_mix=15, space=70, rv_mix=34, dl_mix=22, dl_feedback=40, dl_sync="1/4")),
     ("River Zither", dict(**A("Dan Tranh", k1=100, k2=35, k3=50, level=100), **B("Wind", k1=30, k2=45, k3=60, level=24), _cat="WORLD",
         attack=0, release=50, air=50, dark=35, motion=15, space=70, rv_mix=34)),
-    ("Spice Route", dict(**A("Sitar", k1=75, k2=35, k3=55, level=100), **B("Shehnai", oct="+1", k1=30, k2=40, k3=50, level=38), _cat="WORLD",
-        attack=0, release=45, air=50, dark=35, motion=15, space=65, rv_mix=30)),
+    ("Spice Route", dict(**A("Shehnai", k1=35, k2=45, k3=55, level=90), **B("Balafon", k1=85, k2=20, k3=55, level=45), _cat="WORLD",
+        attack=0, release=40, air=50, dark=30, motion=15, space=60, rv_mix=26)),
     ("Distant Caravan", dict(**A("Shehnai", oct="-1", k1=40, k2=60, k3=35, level=85), **B("Texture", k1=40, k2=29, k3=70, level=32), _cat="WORLD",
         attack=10, release=55, air=45, dark=50, motion=25, space=80, rv_mix=40, dl_mix=24, dl_feedback=45, dl_sync="1/4D")),
     # --- STRINGS: the steel-string guitar against a voice, glass or texture ---
@@ -700,6 +704,178 @@ NEW_083 = [
     ("Hymn Guitar", dict(**A("Guitar", oct="-1", k1=95, k2=20, k3=40, level=58), **B("Pad Sustain", k1=70, k2=85, k3=35, level=32), _cat="Strings",
         attack=0, release=65, air=40, dark=50, motion=15, space=75, rv_mix=36)),
 ]
+
+# 0.8.3, the second round: SEQUENCES and SCAPES, gothic horror spread through the banks, and the classical, woodwind,
+# older-string and world instruments (bassoon, piccolo, recorder, tenor sax, tuba, fiddle, double bass, harpsichord,
+# organ, hand bells, didgeridoo) given main-voice roles. Compact form: S(sound, oct, k1, k2, k3, level).
+def S(snd, oct="Mid", k1=50, k2=50, k3=50, level=80): return (snd, oct, k1, k2, k3, level)
+def D(name, cat, a, b=None, **fx):
+    v = dict(**A(a[0], oct=a[1], k1=a[2], k2=a[3], k3=a[4], level=a[5]))
+    v.update(B(b[0], oct=b[1], k1=b[2], k2=b[3], k3=b[4], level=b[5]) if b else OFF)
+    v["_cat"] = cat
+    v.update(fx)
+    return (name, v)
+SEQ = lambda mode, rate="1/16", gate=55, oct=1: dict(seq=mode, seq_rate=rate, seq_gate=gate, seq_oct=oct)
+NEW_083B = [
+    # --- SEQUENCES: hold a chord, the pattern plays it in time (locked to MPC's tempo) ---
+    D("Clockwork Harpsi", "SEQUENCES", S("Harpsichord", k1=70, k2=20, k3=60, level=85), None, attack=0, release=30, air=50, dark=30, space=50, rv_mix=22, **SEQ("Up", "1/16", 50, 2)),
+    D("Gaslight Arp", "SEQUENCES", S("Harpsichord", k1=60, k2=40, k3=40, level=80), S("Bowed Vibes", k1=30, k2=40, k3=40, level=25), attack=0, release=40, air=40, dark=50, space=65, rv_mix=30, dl_mix=22, dl_feedback=40, dl_sync="1/8D", **SEQ("Up-Down", "1/16", 45, 2)),
+    D("Music Box Spiral", "SEQUENCES", S("Glockenspiel", "+1", k1=60, k2=30, k3=55, level=100), None, attack=0, release=45, air=55, dark=25, lofi=18, space=65, rv_mix=30, dl_mix=25, dl_feedback=45, dl_sync="1/4D", **SEQ("Down", "1/16", 40, 2)),
+    D("Neon Ladder", "SEQUENCES", S("Synth Lead", k1=55, k2=0, k3=60, level=100), None, attack=0, release=25, air=55, dark=20, space=55, rv_mix=24, dl_mix=28, dl_feedback=45, dl_sync="1/8D", **SEQ("Up", "1/16", 40, 2)),
+    D("Pulse Of The Night", "SEQUENCES", S("Harp", k1=70, k2=30, k3=55, level=58), S("Synth Brass", k1=40, k2=20, k3=50, level=33), attack=0, release=30, air=45, dark=40, space=60, rv_mix=28, **SEQ("Pulse", "1/16", 70, 1)),
+    D("Marimba Cascade", "SEQUENCES", S("Marimba", k1=80, k2=20, k3=60, level=85), None, attack=0, release=35, air=50, dark=25, space=55, rv_mix=24, **SEQ("Down", "1/16", 60, 3)),
+    D("Kalimba Rain Seq", "SEQUENCES", S("Kalimba", k1=80, k2=40, k3=55, level=51), S("Glass", "+1", k1=15, k2=40, k3=55, level=12), attack=0, release=40, air=55, dark=25, space=65, rv_mix=30, dl_mix=24, dl_feedback=45, dl_sync="1/8", **SEQ("Random", "1/16", 50, 2)),
+    D("Steel String Motor", "SEQUENCES", S("Guitar", k1=70, k2=20, k3=55, level=85), None, attack=0, release=30, air=45, dark=35, space=50, rv_mix=22, dl_mix=20, dl_feedback=35, dl_sync="1/8", **SEQ("Broken", "1/8", 60, 1)),
+    D("Tidal Balafon", "SEQUENCES", S("Balafon", k1=85, k2=20, k3=60, level=85), None, attack=0, release=30, air=50, dark=25, space=55, rv_mix=24, **SEQ("Up-Down", "1/8T", 55, 2)),
+    D("Sitar Raga Seq", "SEQUENCES", S("Sitar", k1=75, k2=30, k3=55, level=100), S("Didgeridoo", "-1", k1=20, k2=40, k3=40, level=24), attack=0, release=40, air=45, dark=35, space=60, rv_mix=26, **SEQ("Up", "1/8", 60, 1)),
+    D("Bell Ostinato", "SEQUENCES", S("Vibes", k1=60, k2=50, k3=55, level=100), None, attack=0, release=45, air=55, dark=30, motion=20, space=65, rv_mix=30, dl_mix=22, dl_feedback=40, dl_sync="1/4", **SEQ("Broken", "1/8", 55, 1)),
+    D("Hourglass Pluck", "SEQUENCES", S("Harp", k1=80, k2=20, k3=65, level=80), S("Choir", k1=30, k2=40, k3=70, level=20), attack=0, release=40, air=55, dark=25, space=65, rv_mix=30, **SEQ("Up-Down", "1/16", 50, 2)),
+    D("Phantom Organ Seq", "SEQUENCES", S("Organ", k1=10, k2=40, k3=45, level=80), None, attack=0, release=35, air=35, dark=50, space=70, rv_mix=34, **SEQ("Chord", "1/8", 45, 1)),
+    D("Stalker Strings", "SEQUENCES", S("Tremolo", "-1", k1=40, k2=10, k3=40, level=85), None, attack=0, release=30, air=35, dark=55, space=60, rv_mix=26, **SEQ("Pulse", "1/16", 70, 1)),
+    D("Piccolo Flurry", "SEQUENCES", S("Piccolo", k1=20, k2=40, k3=60, level=100), S("Glockenspiel", "+1", k1=50, k2=20, k3=55, level=85), attack=0, release=25, air=60, dark=20, space=60, rv_mix=26, dl_mix=22, dl_feedback=40, dl_sync="1/16", **SEQ("Random", "1/16T", 75, 1)),
+    D("Recorder Round", "SEQUENCES", S("Recorder", k1=15, k2=40, k3=55, level=85), None, attack=0, release=30, air=55, dark=25, space=55, rv_mix=24, dl_mix=26, dl_feedback=45, dl_sync="1/4D", **SEQ("Up", "1/8", 60, 2)),
+    D("Bass Walk Seq", "SEQUENCES", S("Double Bass", k1=20, k2=40, k3=45, level=100), S("Strings", "-1", k1=40, k2=10, k3=40, level=100), attack=0, release=25, air=30, dark=45, space=45, rv_mix=18, dr_mix=25, dr_amount=35, **SEQ("Up", "1/8", 85, 1)),
+    D("Glass Cog", "SEQUENCES", S("Glass", "+1", k1=5, k2=50, k3=60, level=100), S("Synth Lead", "+1", k1=50, k2=0, k3=50, level=40), attack=0, release=35, air=60, dark=20, space=70, rv_mix=32, dl_mix=26, dl_feedback=45, dl_sync="1/8D", **SEQ("Down", "1/16", 35, 2)),
+    D("Chapel Keys Seq", "SEQUENCES", S("Piano", k1=70, k2=10, k3=40, level=59), S("Choir", k1=40, k2=40, k3=70, level=18), attack=0, release=45, air=45, dark=40, space=70, rv_mix=32, **SEQ("Broken", "1/8T", 60, 1)),
+    D("Mbira Engine", "SEQUENCES", S("Mbira", k1=85, k2=30, k3=55, level=100), None, attack=0, release=35, air=50, dark=30, space=55, rv_mix=24, dl_mix=20, dl_feedback=35, dl_sync="1/8D", **SEQ("Up-Down", "1/16", 55, 2)),
+    D("Brass Gallop", "SEQUENCES", S("Synth Brass", k1=55, k2=30, k3=60, level=100), None, attack=0, release=25, air=45, dark=35, space=50, rv_mix=22, **SEQ("Pulse", "1/16", 55, 1)),
+    D("Night Train Pulse", "SEQUENCES", S("Synth Brass", "-1", k1=35, k2=20, k3=55, level=85), S("Double Bass", "-1", k1=20, k2=40, k3=40, level=45), attack=0, release=30, air=35, dark=50, space=55, rv_mix=24, dr_mix=20, dr_amount=30, **SEQ("Chord", "1/16", 55, 1)),
+    D("E-Piano Ripple", "SEQUENCES", S("E-Piano", k1=75, k2=30, k3=55, level=80), None, attack=0, release=40, air=50, dark=30, motion=15, space=60, rv_mix=26, dl_mix=24, dl_feedback=40, dl_sync="1/8D", **SEQ("Up", "1/16T", 50, 2)),
+    D("Hand Bell Peal", "SEQUENCES", S("Hand Bells", k1=80, k2=50, k3=55, level=100), None, attack=0, release=55, air=55, dark=30, space=75, rv_mix=36, **SEQ("Down", "1/8", 50, 2)),
+    # --- SCAPES: textures, soundscapes and FX ---
+    D("Catacomb Air", "SCAPES", S("Wind", k1=60, k2=50, k3=70, level=85), S("Choir", "-1", k1=20, k2=60, k3=80, level=20), attack=70, release=75, air=40, dark=60, motion=40, space=85, rv_mix=42),
+    D("Fog Machine", "SCAPES", S("Texture", k1=70, k2=43, k3=80, level=85), None, attack=60, release=70, air=50, dark=45, motion=55, mo_sync="2 BARS", space=80, rv_mix=40),
+    D("Haunted Nursery", "SCAPES", S("Glockenspiel", "+1", k1=40, k2=60, k3=40, level=70), S("Texture", k1=50, k2=29, k3=70, level=40), attack=0, release=60, air=40, dark=50, lofi=35, space=80, rv_mix=40, dl_mix=30, dl_feedback=55, dl_sync="1/4D"),
+    D("Rising Dread", "SCAPES", S("Tremolo", "-1", k1=60, k2=90, k3=30, level=100), S("Texture", k1=40, k2=14, k3=60, level=41), attack=85, release=60, air=35, dark=55, motion=50, space=75, rv_mix=38, dr_mix=20, dr_amount=40),
+    D("Abyss Drone", "SCAPES", S("Didgeridoo", "-1", k1=10, k2=50, k3=30, level=85), S("Pad Dark", "-1", k1=20, k2=70, k3=40, level=40), attack=60, release=75, air=30, dark=70, motion=30, space=85, rv_mix=42),
+    D("Gong Impact", "SCAPES", S("Gong", "-1", k1=100, k2=60, k3=50, level=90), S("Frame Drum", "-2", k1=100, k2=10, k3=30, level=50), attack=0, release=80, air=40, dark=50, space=90, rv_mix=46, dr_mix=20, dr_amount=40),
+    D("Bell Tower Storm", "SCAPES", S("Bells", "-1", k1=80, k2=80, k3=45, level=46), S("Gong", "-1", k1=100, k2=60, k3=40, level=28), attack=0, release=85, air=35, dark=55, motion=55, space=90, rv_mix=46, dl_mix=28, dl_feedback=55, dl_sync="1/2", dr_mix=15, dr_amount=30),
+    D("Lost Radio Static", "SCAPES", S("Texture", k1=90, k2=57, k3=40, level=80), S("Vowels", k1=40, k2=50, k3=30, level=30), attack=30, release=55, air=50, dark=40, lofi=70, motion=40, space=60, rv_mix=30),
+    D("Glass Harmonics", "SCAPES", S("Glass", "+1", k1=40, k2=80, k3=70, level=80), S("Bowed Vibes", "+1", k1=50, k2=60, k3=60, level=40), attack=60, release=75, air=60, dark=20, motion=40, space=85, rv_mix=44),
+    D("Underworld Choir", "SCAPES", S("Choir", "-2", k1=20, k2=70, k3=90, level=100), S("Texture", k1=40, k2=0, k3=80, level=44), attack=75, release=80, air=30, dark=70, motion=35, space=90, rv_mix=46),
+    D("Whale Song Deep", "SCAPES", S("Bowed Vibes", "-1", k1=60, k2=60, k3=30, level=100), S("Wind", k1=40, k2=40, k3=60, level=38), attack=70, release=80, air=35, dark=60, motion=55, space=90, rv_mix=46, dl_mix=25, dl_feedback=55, dl_sync="1/2"),
+    D("Ritual Fire", "SCAPES", S("Frame Drum", "-1", k1=100, k2=40, k3=40, level=80), S("Didgeridoo", k1=30, k2=60, k3=50, level=40), attack=0, release=60, air=40, dark=55, motion=20, space=80, rv_mix=40, dr_mix=25, dr_amount=35),
+    D("Snowblind", "SCAPES", S("Wind", k1=90, k2=70, k3=90, level=56), S("Glass", "+2", k1=40, k2=70, k3=70, level=16), attack=60, release=75, air=70, dark=20, motion=60, space=85, rv_mix=44),
+    D("Engine Room", "SCAPES", S("Texture", "-1", k1=80, k2=14, k3=50, level=85), S("Tuba", "-1", k1=10, k2=50, k3=30, level=30), attack=40, release=60, air=30, dark=65, lofi=30, motion=45, mo_sync="1 BAR", space=65, rv_mix=32, dr_mix=30, dr_amount=45),
+    D("Siren Of The Deep", "SCAPES", S("Vowels", "-1", k1=70, k2=30, k3=60, level=50), S("Bowed Vibes", "-1", k1=40, k2=50, k3=40, level=22), attack=65, release=75, air=40, dark=60, motion=55, space=90, rv_mix=46, dl_mix=28, dl_feedback=60, dl_sync="1/2"),
+    D("Clock Tower", "SCAPES", S("Tubular", "-1", k1=80, k2=50, k3=40, level=80), S("Texture", k1=40, k2=43, k3=50, level=30), attack=0, release=70, air=40, dark=55, motion=20, space=85, rv_mix=42, dl_mix=30, dl_feedback=60, dl_sync="1/2"),
+    D("Cosmic Hum", "SCAPES", S("Pad Breath", "-1", k1=30, k2=70, k3=60, level=100), S("Hand Bells", "+1", k1=80, k2=70, k3=50, level=31), attack=70, release=80, air=50, dark=40, motion=50, space=90, rv_mix=46),
+    D("Downlifter", "SCAPES", S("Texture", "+1", k1=60, k2=100, k3=70, level=33), S("Wind", k1=70, k2=80, k3=70, level=15), attack=20, release=85, air=55, dark=30, motion=70, space=85, rv_mix=44, dl_mix=30, dl_feedback=60, dl_sync="1/4D"),
+    D("Haunted Hallway", "SCAPES", S("Organ", "-1", k1=60, k2=60, k3=30, level=45), S("Wind", k1=50, k2=60, k3=70, level=24), attack=60, release=75, air=35, dark=65, lofi=20, motion=35, space=90, rv_mix=46),
+    D("Rain On Iron", "SCAPES", S("Hand Bells", "-1", k1=70, k2=90, k3=35, level=75), S("Texture", k1=90, k2=57, k3=40, level=50), attack=0, release=70, air=40, dark=50, lofi=35, motion=50, space=80, rv_mix=40),
+    D("Desert Night Air", "SCAPES", S("Shehnai", "-1", k1=40, k2=80, k3=30, level=60), S("Wind", k1=60, k2=50, k3=70, level=55), attack=60, release=75, air=50, dark=50, motion=45, space=85, rv_mix=44),
+    D("Static Ghosts", "SCAPES", S("Vowels", "+1", k1=50, k2=60, k3=40, level=35), S("Texture", k1=80, k2=71, k3=60, level=23), attack=40, release=70, air=45, dark=45, lofi=55, motion=60, space=80, rv_mix=40),
+    D("Hollow Earth", "SCAPES", S("Double Bass", "-1", k1=20, k2=70, k3=30, level=80), S("Texture", "-1", k1=40, k2=14, k3=70, level=35), attack=70, release=75, air=30, dark=70, motion=40, space=85, rv_mix=44),
+    D("Starlight Shimmer", "SCAPES", S("Glass", "+2", k1=30, k2=90, k3=80, level=100), S("Pad Glass", "+1", k1=40, k2=80, k3=70, level=57), attack=60, release=80, air=70, dark=10, motion=55, space=90, rv_mix=46),
+    D("Ancient Tomb", "SCAPES", S("Gong", "-2", k1=100, k2=30, k3=30, level=80), S("Choir", "-2", k1=30, k2=50, k3=90, level=30), attack=10, release=85, air=30, dark=70, space=95, rv_mix=48),
+    D("Wind Chime Garden", "SCAPES", S("Hand Chimes", "+1", k1=80, k2=60, k3=60, level=70), S("Wind", k1=60, k2=50, k3=80, level=40), attack=0, release=70, air=60, dark=20, motion=40, space=85, rv_mix=42, dl_mix=24, dl_feedback=45, dl_sync="1/4D"),
+    # --- gothic horror, spread through the banks ---
+    D("Requiem Choir", "Voices", S("Choir", "-1", k1=30, k2=60, k3=60, level=49), S("Organ", "-1", k1=40, k2=40, k3=35, level=17), attack=40, release=70, air=40, dark=55, motion=25, space=85, rv_mix=44),
+    D("Crypt Chant", "Voices", S("Vowels", "-1", k1=20, k2=35, k3=40, level=41), S("Didgeridoo", "-1", k1=20, k2=40, k3=40, level=12), attack=30, release=60, air=35, dark=60, motion=20, space=80, rv_mix=40),
+    D("Vampire Ball", "Keys", S("Harpsichord", k1=65, k2=35, k3=50, level=80), S("Organ", "-1", k1=30, k2=40, k3=35, level=40), attack=0, release=50, air=40, dark=45, space=75, rv_mix=36),
+    D("Cathedral Organ", "Keys", S("Organ", k1=20, k2=50, k3=55, level=85), None, attack=10, release=60, air=45, dark=40, space=90, rv_mix=46),
+    D("Phantom Toccata", "Keys", S("Organ", k1=5, k2=30, k3=70, level=44), S("Choir", k1=30, k2=50, k3=60, level=13), attack=0, release=50, air=50, dark=30, space=85, rv_mix=42),
+    D("Candlelit Harpsi", "Keys", S("Harpsichord", "-1", k1=85, k2=50, k3=25, level=90), S("Bowed Vibes", k1=40, k2=50, k3=40, level=35), attack=0, release=60, air=35, dark=55, space=80, rv_mix=40),
+    D("Midnight Sonata", "Keys", S("Piano", k1=90, k2=10, k3=30, level=85), S("Tremolo", "-1", k1=40, k2=60, k3=30, level=25), attack=0, release=55, air=35, dark=55, space=75, rv_mix=36),
+    D("Widow's Lament", "Strings", S("Fiddle", k1=45, k2=50, k3=40, level=85), S("Strings", "-1", k1=50, k2=70, k3=35, level=30), attack=20, release=60, air=40, dark=50, motion=15, space=75, rv_mix=36),
+    D("Asylum Strings", "Strings", S("Tremolo", k1=80, k2=30, k3=60, level=59), S("Glass", "+1", k1=20, k2=80, k3=50, level=17), attack=10, release=55, air=45, dark=45, motion=40, space=75, rv_mix=36, dr_mix=15, dr_amount=30),
+    D("Gallows Bass", "Strings", S("Double Bass", "-1", k1=20, k2=50, k3=30, level=100), S("Choir", "-1", k1=20, k2=50, k3=80, level=24), attack=20, release=55, air=30, dark=65, space=70, rv_mix=34),
+    D("Funeral Bells", "Bells", S("Bells", "-1", k1=60, k2=80, k3=40, level=51), S("Organ", "-1", k1=40, k2=40, k3=30, level=15), attack=0, release=80, air=35, dark=60, space=90, rv_mix=46),
+    D("Seance Bells", "Bells", S("Hand Bells", "-1", k1=90, k2=70, k3=30, level=61), S("Texture", k1=50, k2=29, k3=60, level=25), attack=0, release=70, air=35, dark=55, lofi=30, motion=30, space=85, rv_mix=44, dl_mix=24, dl_feedback=50, dl_sync="1/4D"),
+    D("Raven Wing", "NOIR", S("Bowed Vibes", "-1", k1=40, k2=60, k3=30, level=100), S("Fiddle", k1=50, k2=40, k3=35, level=44), attack=40, release=65, air=35, dark=60, motion=30, space=80, rv_mix=40),
+    D("Black Lace", "NOIR", S("Harpsichord", "-1", k1=70, k2=40, k3=30, level=85), S("Choir", "-1", k1=30, k2=50, k3=70, level=25), attack=0, release=50, air=30, dark=60, lofi=15, space=75, rv_mix=36),
+    D("Grave Robber", "NOIR", S("Tuba", "-1", k1=10, k2=50, k3=30, level=80), S("Tremolo", "-1", k1=50, k2=40, k3=35, level=35), attack=10, release=50, air=30, dark=65, space=70, rv_mix=34, dr_mix=20, dr_amount=35),
+    D("Dread Procession", "Brass", S("Tuba", "-1", k1=15, k2=40, k3=40, level=85), S("Frame Drum", "-2", k1=100, k2=20, k3=35, level=60), attack=0, release=55, air=30, dark=55, space=80, rv_mix=40, dl_mix=26, dl_feedback=45, dl_sync="1/4"),
+    D("Possessed Recorder", "Winds", S("Recorder", k1=60, k2=60, k3=40, level=80), S("Texture", k1=40, k2=43, k3=60, level=30), attack=0, release=50, air=45, dark=45, lofi=30, motion=40, space=75, rv_mix=36, dl_mix=24, dl_feedback=50, dl_sync="1/4D"),
+    D("Ghost Waltz", "Keys", S("Organ", "+1", k1=20, k2=60, k3=50, level=70), S("Glockenspiel", "+1", k1=50, k2=40, k3=40, level=35), attack=0, release=55, air=45, dark=40, lofi=25, motion=30, space=80, rv_mix=40),
+    # --- woodwinds: real recordings, main-voice roles ---
+    D("Bassoon Fable", "Winds", S("Bassoon", k1=30, k2=45, k3=55, level=100), None, attack=0, release=40, air=45, dark=35, space=60, rv_mix=26),
+    D("Grumpy Bassoon", "Winds", S("Bassoon", "-1", k1=20, k2=60, k3=40, level=100), None, attack=0, release=30, air=35, dark=45, space=45, rv_mix=18),
+    D("Bassoon Choir", "Winds", S("Bassoon", k1=40, k2=50, k3=50, level=80), S("Choir", "-1", k1=30, k2=50, k3=60, level=30), attack=10, release=55, air=45, dark=40, space=75, rv_mix=36),
+    D("Piccolo Lark", "Winds", S("Piccolo", k1=30, k2=35, k3=60, level=80), None, attack=0, release=35, air=60, dark=15, space=60, rv_mix=26),
+    D("Piccolo Over Snow", "Winds", S("Piccolo", k1=40, k2=50, k3=50, level=75), S("Glass", "+1", k1=20, k2=50, k3=55, level=25), attack=0, release=45, air=60, dark=20, space=75, rv_mix=36),
+    D("Baroque Recorder", "Winds", S("Recorder", k1=20, k2=40, k3=55, level=85), None, attack=0, release=35, air=55, dark=25, space=55, rv_mix=24),
+    D("Shepherd's Recorder", "Winds", S("Recorder", "-1", k1=40, k2=60, k3=45, level=100), S("Wind", k1=30, k2=40, k3=60, level=24), attack=0, release=45, air=55, dark=30, space=70, rv_mix=32),
+    D("Smoky Tenor", "Winds", S("Tenor Sax", k1=35, k2=55, k3=45, level=100), None, attack=0, release=40, air=45, dark=40, space=55, rv_mix=24, dr_mix=10, dr_amount=25),
+    D("Tenor Sax Ballad", "Winds", S("Tenor Sax", k1=50, k2=45, k3=50, level=85), S("Pad Synth", k1=35, k2=40, k3=70, level=25), attack=0, release=50, air=45, dark=35, space=70, rv_mix=32),
+    D("Late Train Tenor", "NOIR", S("Tenor Sax", "-1", k1=30, k2=65, k3=35, level=85), None, attack=0, release=50, air=35, dark=55, lofi=20, space=70, rv_mix=34, dl_mix=22, dl_feedback=40, dl_sync="1/4"),
+    D("Woodwind Quartet", "Winds", S("Bassoon", k1=30, k2=40, k3=50, level=70), S("Oboe", "+1", k1=30, k2=40, k3=55, level=55), attack=0, release=45, air=50, dark=30, space=65, rv_mix=28),
+    D("Pastoral Morning", "Winds", S("Recorder", "+1", k1=25, k2=35, k3=60, level=45), S("Harp", k1=80, k2=20, k3=60, level=21), attack=0, release=45, air=55, dark=20, space=65, rv_mix=28),
+    D("Reed Fog", "Winds", S("Clarinet", "-1", k1=30, k2=60, k3=40, level=100), S("Bassoon", "-1", k1=30, k2=50, k3=40, level=50), attack=20, release=55, air=40, dark=50, motion=25, space=75, rv_mix=36),
+    D("Golden Tenor Lead", "Winds", S("Tenor Sax", "+1", k1=40, k2=50, k3=60, level=100), S("Synth Lead", k1=45, k2=20, k3=55, level=31), attack=0, release=40, air=50, dark=30, space=60, rv_mix=26, dl_mix=20, dl_feedback=35, dl_sync="1/8D"),
+    # --- brass ---
+    D("Tuba Fanfare", "Brass", S("Tuba", k1=20, k2=40, k3=55, level=85), S("Horn", k1=20, k2=40, k3=55, level=40), attack=0, release=35, air=45, dark=35, space=65, rv_mix=28),
+    D("Low Brass Abyss", "Brass", S("Tuba", "-1", k1=10, k2=60, k3=30, level=85), None, attack=10, release=55, air=30, dark=60, space=75, rv_mix=36),
+    D("Oompah Tuba", "Brass", S("Tuba", k1=10, k2=30, k3=60, level=85), None, attack=0, release=25, air=45, dark=30, space=40, rv_mix=16),
+    D("Heroic Horns", "Brass", S("Horn", k1=30, k2=50, k3=60, level=85), S("Tuba", "-1", k1=20, k2=40, k3=45, level=35), attack=10, release=50, air=50, dark=30, space=80, rv_mix=40),
+    D("Brass Elegy", "Brass", S("Trombone", k1=30, k2=50, k3=40, level=55), S("Choir", "-1", k1=30, k2=50, k3=60, level=17), attack=20, release=60, air=40, dark=50, space=80, rv_mix=40),
+    # --- strings: fiddle, double bass and older styles ---
+    D("Parlour Fiddle", "Strings", S("Fiddle", k1=50, k2=45, k3=55, level=85), None, attack=0, release=40, air=50, dark=30, space=55, rv_mix=24),
+    D("Gypsy Fiddle", "Strings", S("Fiddle", k1=70, k2=60, k3=50, level=85), S("Guitar", "-1", k1=70, k2=20, k3=45, level=30), attack=0, release=40, air=45, dark=35, space=55, rv_mix=24),
+    D("Solo Violin Ache", "Strings", S("Fiddle", "+1", k1=60, k2=50, k3=45, level=80), S("Pad Sustain", k1=50, k2=70, k3=35, level=25), attack=10, release=60, air=45, dark=40, motion=15, space=80, rv_mix=40),
+    D("Victorian Salon", "Strings", S("Fiddle", k1=45, k2=40, k3=55, level=75), S("Harpsichord", k1=70, k2=20, k3=50, level=40), attack=0, release=45, air=50, dark=30, space=60, rv_mix=28),
+    D("Bowed Double Bass", "Strings", S("Double Bass", k1=30, k2=50, k3=40, level=85), None, attack=10, release=45, air=35, dark=50, space=60, rv_mix=26),
+    D("Cello Bass Duo", "Strings", S("Double Bass", k1=30, k2=40, k3=45, level=75), S("Strings", k1=50, k2=60, k3=40, level=40), attack=15, release=55, air=40, dark=45, space=70, rv_mix=32),
+    D("Jazz Bass Bow", "Strings", S("Double Bass", "+1", k1=50, k2=35, k3=55, level=80), None, attack=0, release=35, air=40, dark=40, space=50, rv_mix=22),
+    D("Epic Unison", "Strings", S("Strings", k1=70, k2=40, k3=60, level=80), S("Double Bass", "-1", k1=30, k2=40, k3=45, level=40), attack=10, release=55, air=45, dark=35, space=80, rv_mix=40),
+    D("Fiddle And Drone", "Strings", S("Fiddle", "-1", k1=55, k2=60, k3=35, level=80), S("Didgeridoo", "-1", k1=20, k2=50, k3=35, level=50), attack=0, release=50, air=35, dark=55, space=65, rv_mix=28, dr_mix=25, dr_amount=40),
+    D("Sitar Strings", "Strings", S("Strings", k1=50, k2=50, k3=50, level=83), S("Sitar", k1=70, k2=30, k3=55, level=83), attack=10, release=55, air=45, dark=35, space=70, rv_mix=34),
+    # --- keys: harpsichord and organ ---
+    D("Bach's Study", "Keys", S("Harpsichord", k1=75, k2=10, k3=55, level=85), None, attack=0, release=35, air=50, dark=25, space=45, rv_mix=18),
+    D("Harpsichord Hall", "Keys", S("Harpsichord", k1=85, k2=30, k3=50, level=80), None, attack=0, release=50, air=45, dark=30, space=80, rv_mix=40),
+    D("Lute Harpsichord", "Keys", S("Harpsichord", k1=55, k2=10, k3=30, level=85), None, attack=0, release=35, air=35, dark=50, space=50, rv_mix=22),
+    D("Chapel Organ", "Keys", S("Organ", k1=30, k2=30, k3=40, level=40), None, attack=10, release=50, air=40, dark=45, space=75, rv_mix=38),
+    D("Organ And Choir", "Keys", S("Organ", k1=30, k2=40, k3=45, level=42), S("Choir", k1=40, k2=50, k3=60, level=25), attack=10, release=60, air=45, dark=40, space=85, rv_mix=44),
+    D("Soft Reed Organ", "Keys", S("Organ", "+1", k1=50, k2=20, k3=30, level=80), None, attack=20, release=50, air=35, dark=55, lofi=15, space=60, rv_mix=26),
+    D("Harpsi Pad Duet", "Keys", S("Harpsichord", k1=80, k2=30, k3=45, level=75), S("Pad Dark", k1=30, k2=50, k3=50, level=35), attack=0, release=55, air=40, dark=40, space=70, rv_mix=34),
+    D("Hymnal Organ", "Keys", S("Organ", "-1", k1=40, k2=40, k3=35, level=80), S("Bells", k1=40, k2=60, k3=40, level=20), attack=10, release=60, air=40, dark=45, space=85, rv_mix=44),
+    # --- bells and mallets ---
+    D("Temple Bells", "Bells", S("Hand Bells", k1=90, k2=60, k3=50, level=85), None, attack=0, release=65, air=50, dark=35, space=80, rv_mix=40),
+    D("Prayer Bowls", "Bells", S("Hand Bells", "-1", k1=100, k2=80, k3=40, level=80), S("Pad Breath", k1=30, k2=50, k3=50, level=25), attack=0, release=75, air=45, dark=40, motion=30, space=85, rv_mix=44),
+    D("Brass Bell Choir", "Bells", S("Hand Bells", k1=80, k2=50, k3=55, level=75), S("Tubular", k1=60, k2=40, k3=50, level=40), attack=0, release=65, air=50, dark=30, space=80, rv_mix=40),
+    D("Bells Of Prague", "Bells", S("Tubular", k1=80, k2=60, k3=50, level=50), S("Organ", k1=40, k2=40, k3=40, level=16), attack=0, release=70, air=45, dark=40, space=85, rv_mix=44),
+    # --- world ---
+    D("Outback Drone", "WORLD", S("Didgeridoo", k1=20, k2=50, k3=40, level=100), None, attack=10, release=55, air=40, dark=45, motion=25, space=65, rv_mix=30),
+    D("Didgeridoo Pulse", "WORLD", S("Didgeridoo", k1=40, k2=70, k3=50, level=85), S("Frame Drum", k1=90, k2=20, k3=45, level=40), attack=0, release=45, air=40, dark=45, space=60, rv_mix=26, dl_mix=24, dl_feedback=45, dl_sync="1/8D"),
+    D("Silk Road Duet", "WORLD", S("Shehnai", k1=40, k2=45, k3=50, level=75), S("Fiddle", k1=50, k2=40, k3=45, level=45), attack=0, release=45, air=45, dark=40, space=70, rv_mix=32),
+    D("Village Dance", "WORLD", S("Recorder", k1=30, k2=40, k3=60, level=100), S("Frame Drum", k1=80, k2=20, k3=50, level=60), attack=0, release=35, air=50, dark=30, space=55, rv_mix=22),
+    D("Highland Air", "WORLD", S("Piccolo", "-1", k1=30, k2=50, k3=50, level=75), S("Didgeridoo", k1=20, k2=40, k3=40, level=30), attack=0, release=45, air=50, dark=35, space=70, rv_mix=32),
+    D("Monsoon Balafon", "WORLD", S("Balafon", "-1", k1=90, k2=30, k3=45, level=100), S("Wind", k1=50, k2=50, k3=60, level=29), attack=0, release=45, air=45, dark=40, space=70, rv_mix=32),
+    D("Gong And Sitar", "WORLD", S("Sitar", k1=80, k2=40, k3=50, level=75), S("Gong", "-1", k1=100, k2=40, k3=40, level=35), attack=0, release=60, air=45, dark=40, space=80, rv_mix=40),
+    D("Nomad Fiddle", "WORLD", S("Fiddle", "-1", k1=60, k2=60, k3=40, level=85), S("Frame Drum", "-1", k1=90, k2=10, k3=40, level=30), attack=0, release=45, air=40, dark=50, space=65, rv_mix=28),
+    # --- pads, voices, ASTRO, GEMS, NOIR: the new instruments as colour ---
+    D("Organ Pad Halo", "PADS", S("Organ", k1=60, k2=60, k3=40, level=70), S("Pad Synth", k1=40, k2=50, k3=70, level=45), attack=50, release=70, air=50, dark=40, motion=30, space=80, rv_mix=40),
+    D("Reed Pad Dusk", "PADS", S("Pad Dark", k1=35, k2=55, k3=50, level=75), S("Bassoon", k1=30, k2=60, k3=40, level=35), attack=45, release=65, air=40, dark=50, motion=25, space=75, rv_mix=36),
+    D("Bowed Pad Ember", "PADS", S("Pad Sustain", k1=60, k2=70, k3=40, level=75), S("Fiddle", k1=40, k2=50, k3=40, level=30), attack=50, release=65, air=45, dark=45, motion=25, space=80, rv_mix=40),
+    D("Breath Of Bells", "PADS", S("Pad Breath", k1=50, k2=50, k3=60, level=75), S("Hand Bells", "+1", k1=80, k2=60, k3=50, level=30), attack=40, release=70, air=55, dark=30, motion=30, space=85, rv_mix=42),
+    D("Velvet Organ Pad", "PADS", S("Pad Synth", "-1", k1=40, k2=40, k3=60, level=70), S("Organ", "-1", k1=50, k2=50, k3=35, level=40), attack=55, release=70, air=40, dark=50, space=80, rv_mix=40),
+    D("Monk Hum", "Voices", S("Choir", "-1", k1=20, k2=40, k3=70, level=59), S("Didgeridoo", "-1", k1=20, k2=30, k3=40, level=19), attack=40, release=65, air=40, dark=55, space=80, rv_mix=40),
+    D("Vox And Recorder", "Voices", S("Vowels", k1=50, k2=50, k3=30, level=75), S("Recorder", k1=20, k2=40, k3=55, level=35), attack=0, release=45, air=55, dark=25, space=65, rv_mix=28),
+    D("Chamber Voices", "Voices", S("Choir", k1=50, k2=40, k3=50, level=80), S("Harpsichord", k1=70, k2=20, k3=50, level=25), attack=10, release=55, air=50, dark=30, space=75, rv_mix=36),
+    D("Orbit Piccolo", "ASTRO", S("Piccolo", k1=30, k2=50, k3=55, level=75), S("Synth Pad", k1=30, k2=50, k3=80, level=35), attack=0, release=50, air=55, dark=30, motion=30, space=85, rv_mix=40, dl_mix=28, dl_feedback=55, dl_sync="1/4D"),
+    D("Nebula Organ", "ASTRO", S("Organ", "+1", k1=50, k2=70, k3=45, level=70), S("Texture", k1=40, k2=71, k3=70, level=35), attack=40, release=75, air=55, dark=35, motion=45, space=90, rv_mix=46),
+    D("Comet Tenor", "ASTRO", S("Tenor Sax", k1=40, k2=45, k3=55, level=80), S("Glass", "+1", k1=20, k2=60, k3=55, level=25), attack=0, release=50, air=50, dark=35, motion=20, space=80, rv_mix=40, dl_mix=28, dl_feedback=50, dl_sync="1/4"),
+    D("Moon Fiddle", "ASTRO", S("Fiddle", "+1", k1=50, k2=50, k3=50, level=75), S("Pad Breath", k1=40, k2=50, k3=60, level=35), attack=10, release=60, air=55, dark=30, motion=25, space=85, rv_mix=42, dl_mix=24, dl_feedback=50, dl_sync="1/4D"),
+    D("Crown Jewels", "GEMS", S("Hand Bells", "+1", k1=80, k2=50, k3=60, level=75), S("Vibes", "+1", k1=60, k2=40, k3=60, level=40), attack=0, release=55, air=60, dark=15, space=75, rv_mix=36, dl_mix=22, dl_feedback=40, dl_sync="1/8D"),
+    D("Silver Harpsi", "GEMS", S("Harpsichord", "+1", k1=70, k2=40, k3=65, level=91), S("Glass", "+1", k1=15, k2=50, k3=60, level=36), attack=0, release=50, air=60, dark=15, space=75, rv_mix=36, dl_mix=22, dl_feedback=40, dl_sync="1/8D"),
+    D("Pearl Recorder", "GEMS", S("Recorder", "+1", k1=25, k2=35, k3=65, level=38), S("Glockenspiel", "+1", k1=60, k2=20, k3=60, level=15), attack=0, release=45, air=60, dark=15, space=70, rv_mix=32),
+    D("Lonely Bassoon", "NOIR", S("Bassoon", k1=35, k2=55, k3=40, level=85), S("Bowed Vibes", k1=30, k2=40, k3=40, level=25), attack=0, release=55, air=35, dark=55, lofi=12, space=75, rv_mix=36),
+    D("Faded Fiddle", "NOIR", S("Fiddle", k1=40, k2=50, k3=35, level=80), None, attack=10, release=55, air=35, dark=55, lofi=25, space=75, rv_mix=36, dl_mix=22, dl_feedback=40, dl_sync="1/4"),
+    D("Rainy Harpsichord", "NOIR", S("Harpsichord", k1=70, k2=30, k3=35, level=80), S("Wind", k1=40, k2=40, k3=60, level=20), attack=0, release=50, air=35, dark=55, lofi=20, space=70, rv_mix=34),
+    # --- the last eleven: more sequences, scapes, and classical colour ---
+    D("Cinema Ostinato", "SEQUENCES", S("Strings", k1=60, k2=10, k3=55, level=100), S("Tuba", "-1", k1=10, k2=40, k3=45, level=70), attack=0, release=30, air=45, dark=40, space=65, rv_mix=28, dr_mix=15, dr_amount=30, **SEQ("Pulse", "1/8", 85, 1)),
+    D("Organ Toccata Seq", "SEQUENCES", S("Organ", k1=5, k2=30, k3=65, level=100), None, attack=0, release=30, air=45, dark=35, space=80, rv_mix=38, **SEQ("Up-Down", "1/16", 60, 2)),
+    D("Harp Of Glass Seq", "SEQUENCES", S("Harp", "+1", k1=70, k2=40, k3=65, level=75), S("Glass", "+1", k1=10, k2=60, k3=60, level=30), attack=0, release=45, air=60, dark=15, space=75, rv_mix=34, dl_mix=24, dl_feedback=45, dl_sync="1/8D", **SEQ("Random", "1/8T", 50, 2)),
+    D("Abandoned Carousel", "SCAPES", S("Glockenspiel", "-1", k1=50, k2=60, k3=35, level=75), S("Organ", k1=60, k2=70, k3=30, level=35), attack=0, release=65, air=35, dark=55, lofi=60, motion=55, space=85, rv_mix=42),
+    D("Storm Front", "SCAPES", S("Frame Drum", "-2", k1=100, k2=50, k3=30, level=85), S("Wind", k1=90, k2=70, k3=80, level=50), attack=0, release=80, air=40, dark=55, motion=40, space=90, rv_mix=46, dr_mix=25, dr_amount=40),
+    D("Alien Market", "SCAPES", S("Balafon", k1=80, k2=60, k3=50, level=55), S("Texture", "+1", k1=70, k2=71, k3=60, level=29), attack=0, release=60, air=50, dark=35, motion=50, space=80, rv_mix=40, dl_mix=30, dl_feedback=55, dl_sync="1/8D"),
+    D("Concerto Grosso", "Strings", S("Strings", k1=60, k2=40, k3=55, level=75), S("Harpsichord", k1=75, k2=20, k3=55, level=40), attack=10, release=50, air=50, dark=30, space=75, rv_mix=36),
+    D("Forest Recorder Trio", "Winds", S("Recorder", k1=25, k2=40, k3=55, level=70), S("Piccolo", k1=25, k2=40, k3=55, level=40), attack=0, release=40, air=55, dark=25, space=65, rv_mix=28),
+    D("Tuba Choir", "Brass", S("Tuba", k1=20, k2=50, k3=45, level=80), S("Choir", "-1", k1=30, k2=50, k3=60, level=35), attack=15, release=60, air=40, dark=45, space=80, rv_mix=40),
+    D("Baroque Organ Lead", "Keys", S("Organ", "+1", k1=5, k2=20, k3=75, level=80), None, attack=0, release=35, air=55, dark=20, space=65, rv_mix=28),
+    D("Sanctum Vowels", "Voices", S("Vowels", k1=40, k2=50, k3=35, level=51), S("Hand Bells", k1=80, k2=60, k3=50, level=21), attack=10, release=60, air=50, dark=35, space=80, rv_mix=40),
+]
+
 
 # Leads that drifted or swelled in (measured): a melody needs them to speak at once and stay in tune. Pads are left
 # as they were (measured: their waver comes from the choir recording's vibrato, which no setting removes).
@@ -740,7 +916,7 @@ FIRST_076 = "Golden Hour Lead"   # the first design added in 0.7.6
 FIRST_081 = NEW_081[0][0]   # the first design added in 0.8.1
 FIRST_083 = NEW_083[0][0]   # the first design added in 0.8.3
 TAG = {"Voices": "VOX", "Winds": "WND", "Brass": "BRS", "Strings": "STR", "Bells": "BEL", "Synth": "SYN", "Air": "AIR",
-       "NOIR": "NOIR", "ASTRO": "ASTRO", "GEMS": "GEMS", "Keys": "KEY", "Mallets": "KEY", "PADS": "PAD", "WORLD": "WLD"}   # NOIR and ASTRO: picked by a design's _cat, not its slot A
+       "NOIR": "NOIR", "ASTRO": "ASTRO", "GEMS": "GEMS", "Keys": "KEY", "Mallets": "KEY", "PADS": "PAD", "WORLD": "WLD", "SEQUENCES": "SEQ", "SCAPES": "SCP"}   # NOIR and ASTRO: picked by a design's _cat, not its slot A
 ORDER = list(TAG)
 
 
@@ -748,7 +924,7 @@ def tagged():
     """Init first, then every preset grouped by slot A's category, its name tagged (VOX, WND...) for the MPC list."""
     out = [d for d in DESIGNS if d[0] == "Init"]
     designs = []
-    for n, v in DESIGNS + NEW_081 + NEW_083:
+    for n, v in DESIGNS + NEW_081 + NEW_083 + NEW_083B:
         if n in REPLACE_081:                    # same place, same bank, new sound
             nn, nv = REPLACE_081[n]
             n, v = nn, dict(nv, _cat=v.get("_cat", v.get("a_cat")))
