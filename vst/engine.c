@@ -304,11 +304,11 @@ static const int CAT_SOUNDS[NCATS][CAT_MAX] = {
     {S_OFF}, {S_CHOIR, S_VOWELS}, {S_FLUTE, S_OCARINA, S_SAX, S_CLARINET, S_OBOE, S_BASSOON, S_PICCOLO, S_RECORDER, S_TENORSAX},
     {S_HORN, S_MTRUMPET, S_TROMBONE, S_TUBA},
     {S_STRINGS, S_TREMOLO, S_GUITAR, S_FIDDLE, S_DBASS}, {S_CHURCH, S_TUBULAR, S_VIBES, S_BOWEDVIBES, S_GLASS, S_HANDBELLS},
-    {S_SYNPAD, S_SYNLEAD, S_SYNBRASS, S_DARKPAD}, {S_WIND, S_TEXTURE, S_HARMONICA}, {S_PIANO, S_EPIANO, S_HARP, S_HARPSI, S_ORGAN},
+    {S_SYNPAD, S_SYNLEAD, S_SYNBRASS}, {S_WIND, S_TEXTURE, S_HARMONICA},   /* the dark pad lives in Pads (0.8.3) */ {S_PIANO, S_EPIANO, S_HARP, S_HARPSI, S_ORGAN},
     {S_GLOCK, S_CHIMES, S_KALIMBA, S_MARIMBA, S_MBIRA, S_DANTRANH},
     {S_PAD_SYNTH, S_PAD_DARK, S_PAD_BREATH, S_PAD_GLASS, S_PAD_SUSTAIN},
     {S_SITAR, S_SHANAI, S_BALAFON, S_FRAMEDRUM, S_GONG, S_DIDGE}};
-static const int CAT_COUNT[NCATS] = {1, 2, 9, 4, 5, 6, 4, 3, 5, 6, 5, 6};
+static const int CAT_COUNT[NCATS] = {1, 2, 9, 4, 5, 6, 3, 3, 5, 6, 5, 6};
 typedef struct { int type, layer, inst, oct; float k1, k2, k3, gain; } slot_t;   /* type: the sound (S_*) */
 
 typedef struct {
@@ -319,6 +319,13 @@ typedef struct {
     int pedal_down;
     float bend, modwheel;
     unsigned char keys[128];          /* held keys, for the sub */
+    float kvel[128];                  /* the velocity each held key went down with (the sequencer plays them back) */
+    /* the sequencer (0.8.3): held keys feed a tempo-synced pattern instead of sounding directly */
+    double seq_free;                  /* steps counted while the host is stopped */
+    long seq_last, seq_count;         /* the step last played; steps played since the keys went down */
+    int seq_notes[64], seq_n, seq_gated, seq_mode_was;
+    double seq_t0;                    /* where in its step the last step started (a key pressed mid-step) */
+    unsigned seq_rnd;
     svf_t flt[2]; float flt_fc, flt_ph, air_l, air_r;   /* Filter and Air */
     reverb_t *rv;
     chorus_t *ch[2];
@@ -361,18 +368,19 @@ static int I_master, I_velocity, I_breath, I_attack, I_release, I_air, I_dark, I
     I_sb_level, I_sb_tune, I_sb_drop, I_orb, I_a4;
 static int I_cat[2], I_sel[2][NCATS], I_sound[2], I_oct[2], I_k1[2], I_k2[2], I_k3[2], I_level[2];
 static int I_dl_sync, I_mo_sync, I_ds_prev, I_ds_next, I_ds_name, I_ms_prev, I_ms_next, I_ms_name;
+static int I_seq, I_seq_rate, I_seq_gate, I_seq_oct, I_sq_prev, I_sq_next, I_sq_name, I_sr_prev, I_sr_next, I_sr_name;
 static int I_theme, I_th_prev, I_th_next, I_th_name, I_look[2], I_lbl[2];
 #define NTHEME 9
 static const char *THEME_NAME[NTHEME] = {"ALUMINUM", "GREEN", "NAVY", "GRAPHITE", "NEBULA", "GOLD", "VIOLET", "CRIMSON", "AMBER"};
-#define NBCAT 13                        /* the browser's categories, after ALL: the 13 preset categories (PADS, WORLD: 0.8.3) */
+#define NBCAT 15                        /* the browser's categories, after ALL: 15 (PADS, WORLD, SEQUENCES, SCAPES: 0.8.3) */
 #define FAV_BITS 19
-#define NFAV 14
+#define NFAV 22
 static int I_br_cat, I_br_preset, I_br_none;   /* BROWSE Q-Links: a category, a preset, one click per step */
 static int I_br_star, I_br_filter, I_fav[NFAV], I_cat13, I_cat14;   /* cat_13 and cat_14: the empty cells of the category grid */
 static int I_preset, I_p_name, I_p_prev, I_p_next, I_b_head, I_b_page, I_pg_prev, I_pg_next, I_cat1, I_row1, I_cpick1, I_rpick1, I_catk[NBCAT + 1], I_cpk[NBCAT + 1];
 static int PRESET_IDX[NPRESET_KEYS];   /* PRESET_KEYS as parameter indices */
 #define ROWS 24                        /* presets on one page of the list: 3 columns of 8 */
-static const char *BCAT_NAME[NBCAT + 1] = {"ALL", "VOICES", "WINDS", "BRASS", "STRINGS", "BELLS", "SYNTH", "AIR", "NOIR", "ASTRO", "GEMS", "KEYS", "PADS", "WORLD"};
+static const char *BCAT_NAME[NBCAT + 1] = {"ALL", "VOICES", "WINDS", "BRASS", "STRINGS", "BELLS", "SYNTH", "AIR", "NOIR", "ASTRO", "GEMS", "KEYS", "PADS", "WORLD", "SEQUENCES", "SCAPES"};
 static int g_idx_done;
 static void init_idx(void) {
     if (g_idx_done) return;
@@ -382,6 +390,7 @@ static void init_idx(void) {
     X(sb_level); X(sb_tune); X(sb_drop); X(orb); X(a4);
     X(theme); X(th_prev); X(th_next); X(th_name);
     X(dl_sync); X(mo_sync); X(ds_prev); X(ds_next); X(ds_name); X(ms_prev); X(ms_next); X(ms_name);
+    X(seq); X(seq_rate); X(seq_gate); X(seq_oct); X(sq_prev); X(sq_next); X(sq_name); X(sr_prev); X(sr_next); X(sr_name);
     I_look[0] = idx_of("a_look"); I_look[1] = idx_of("b_look"); I_lbl[0] = idx_of("a_lbl"); I_lbl[1] = idx_of("b_lbl");
     X(br_cat); X(br_preset); X(br_none);
     X(preset); X(p_name); X(p_prev); X(p_next); X(b_head); X(b_page); X(pg_prev); X(pg_next);
@@ -432,7 +441,8 @@ static const float SOUND_GAIN[NSOUNDS] = {0, 0.98f, 1.79f, 1.40f, 1.25f, 0.92f, 
     1.64f, 1.38f, 0.86f, 0.64f, 1.03f, 2.02f, 0.64f, 1.1f, 1.1f,   /* mbira, dan tranh: 0.4 left them ~15 dB under the other mallets (0.8.3 re-measure, chord peaks under 0 dBFS) */
     1.19f, 1.0f, 1.0f, 1.75f, 1.53f,
     1.46f, 0.95f, 1.06f, 0.7f, 1.5f, 1.69f,
-    1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f};   /* 0.8.3 guitar, sitar, shehnai, balafon, frame drum, gong: measured offline (4-note chords
+    0.68f, 2.0f, 2.2f, 0.8f, 0.28f, 0.56f, 0.31f, 1.33f, 1.43f, 2.7f, 1.2f};   /* bassoon .. didgeridoo: measured offline, 4-note
+                                               * chords near the flute, horn and piano (about -21 dB RMS), chord peaks under 0 dBFS */   /* 0.8.3 guitar, sitar, shehnai, balafon, frame drum, gong: measured offline (4-note chords
                                                * near the piano and harp, chord peaks kept under 0 dBFS); to re-check by ear */   /* pad glass raised: it measured 4 dB under the other pads */   /* measured: 4-note chords level; 0.8.3 harmonica 0.7, mbira and dan tranh 0.4: matched to the flute's single-note peak (about -21 dBFS), to re-check by ear */
 
 static void read_slots(oxz_t *s) {
@@ -539,6 +549,12 @@ static const double DSYNC_BEATS[NDSYNC] = {0, 0.25, 1.0 / 3, 0.5, 0.75, 2.0 / 3,
 #define NMSYNC 6
 static const char *MSYNC_NAME[NMSYNC] = {"FREE", "4 BARS", "2 BARS", "1 BAR", "1/2 BAR", "1/4"};
 static const double MSYNC_BEATS[NMSYNC] = {0, 16, 8, 4, 2, 1};
+/* the sequencer: its patterns and step lengths (in beats) */
+#define NSEQ 8
+static const char *SEQ_NAME[NSEQ] = {"OFF", "UP", "DOWN", "UP-DOWN", "RANDOM", "CHORD", "PULSE", "BROKEN"};
+#define NSRATE 6
+static const char *SRATE_NAME[NSRATE] = {"1/4", "1/8", "1/8T", "1/16", "1/16T", "1/32"};
+static const double SRATE_BEATS[NSRATE] = {1, 0.5, 1.0 / 3, 0.25, 1.0 / 6, 0.125};
 static int sync_ix(float v, int n) { int i = (int)(v + 0.5f); return i < 0 ? 0 : i >= n ? n - 1 : i; }
 static double tempo(const oxz_t *s) { return s->bpm > 1 ? s->bpm : 120.0; }
 static void song_pos(void *inst, double ppq, double bpm, int playing, int frames) {
@@ -565,7 +581,8 @@ static int is_cat_pad(int i) { return cat_pad(i) >= 0; }
 static int is_row_pad(int i) { return i >= I_rpick1 && i < I_rpick1 + ROWS; }
 static int is_pad(int i) { return is_cat_pad(i) || is_row_pad(i); }
 static int is_ui(int i) {   /* the browser's own controls and texts: never part of a sound, never saved */
-    return i == I_th_prev || i == I_th_next || i == I_th_name || i == I_ds_prev || i == I_ds_next || i == I_ds_name ||
+    return i == I_sq_prev || i == I_sq_next || i == I_sq_name || i == I_sr_prev || i == I_sr_next || i == I_sr_name ||
+           i == I_th_prev || i == I_th_next || i == I_th_name || i == I_ds_prev || i == I_ds_next || i == I_ds_name ||
            i == I_ms_prev || i == I_ms_next || i == I_ms_name || i == I_look[0] || i == I_look[1] || i == I_lbl[0] ||
            i == I_lbl[1] || i == I_p_name || i == I_p_prev || i == I_p_next || i == I_b_head || i == I_b_page || i == I_pg_prev ||
            i == I_pg_next || i == I_br_cat || i == I_br_preset || i == I_br_none || i == I_br_star || i == I_br_filter || i == I_cat13 || i == I_cat14 || cat_row(i) >= 0 || (i >= I_row1 && i < I_row1 + ROWS) || is_pad(i);
@@ -722,6 +739,8 @@ static int ui_text(oxz_t *s, int i, int on, char *b, int n) {
     if (i == I_p_name) len = snprintf(b, n, "%s", PRESET_NAME[cur]);
     else if (i == I_ds_name) len = snprintf(b, n, "%s", DSYNC_NAME[sync_ix(s->val[I_dl_sync], NDSYNC)]);
     else if (i == I_ms_name) len = snprintf(b, n, "%s", MSYNC_NAME[sync_ix(s->val[I_mo_sync], NMSYNC)]);
+    else if (i == I_sq_name) len = snprintf(b, n, "%s", SEQ_NAME[sync_ix(s->val[I_seq], NSEQ)]);
+    else if (i == I_sr_name) len = snprintf(b, n, "%s", SRATE_NAME[sync_ix(s->val[I_seq_rate], NSRATE)]);
     else if (i == I_th_name) { int t = (int)(s->val[I_theme] + 0.5f); len = snprintf(b, n, "%s", THEME_NAME[t < 0 || t >= NTHEME ? 0 : t]); }
     else if (i == I_b_head) {
         int m[NPRESET];
@@ -750,6 +769,7 @@ static void *create(const char *data_dir) {
     init_idx();
     oxz_t *s = calloc(1, sizeof *s);
     if (!s) return NULL;
+    s->seq_last = -1;
     s->rv = calloc(1, sizeof *s->rv);
     s->ch[0] = calloc(1, sizeof(chorus_t));
     s->ch[1] = calloc(1, sizeof(chorus_t));
@@ -1059,8 +1079,9 @@ static void midi(void *inst, const uint8_t *m, int n) {
     if (st == 0x90 && m[2] > 0) {
         int was = lowest_key(s);
         s->keys[m[1]] = 1;
+        s->kvel[m[1]] = m[2] / 127.0f;
         s->key_time[m[1]] = ++s->clock;
-        note_on(s, m[1], m[2] / 127.0f);
+        if (!sync_ix(s->val[I_seq], NSEQ)) note_on(s, m[1], m[2] / 127.0f);   /* sequencer on: the pattern plays it */
         int low = lowest_key(s);
         if (low != was || was < 0) {                 /* the sub follows the lowest held note, dropping in */
             s->sub_target = low;
@@ -1069,7 +1090,7 @@ static void midi(void *inst, const uint8_t *m, int n) {
         }
     } else if (st == 0x80 || st == 0x90) {
         if (!s->pedal_down) s->keys[m[1]] = 0; else s->keys[m[1]] = 2;   /* 2: held by the pedal */
-        note_off(s, m[1]);
+        if (!sync_ix(s->val[I_seq], NSEQ)) note_off(s, m[1]);
         int low = lowest_key(s);
         if (low >= 0) s->sub_target = low;
     } else if (st == 0xB0) {
@@ -1156,9 +1177,17 @@ static void set_param(void *inst, const char *key, const char *val) {
         return;
     }   /* BROWSE's empty Q-Link slots: a turn there does nothing */
     if (i == I_p_prev || i == I_p_next || i == I_pg_prev || i == I_pg_next || i == I_th_prev || i == I_th_next ||
-        i == I_ds_prev || i == I_ds_next || i == I_ms_prev || i == I_ms_next) {
+        i == I_ds_prev || i == I_ds_next || i == I_ms_prev || i == I_ms_next ||
+        i == I_sq_prev || i == I_sq_next || i == I_sr_prev || i == I_sr_next) {
         s->val[i] = x;
         if (x < 0.5f) return;                  /* the release (the wrapper debounces the press) */
+        if (i == I_sq_prev || i == I_sq_next || i == I_sr_prev || i == I_sr_next) {   /* the sequencer's pickers on PLAYER */
+            int q = i == I_sq_prev || i == I_sq_next, k = q ? I_seq : I_seq_rate, n = q ? NSEQ : NSRATE;
+            int up = i == I_sq_next || i == I_sr_next;
+            s->val[k] = (float)((sync_ix(s->val[k], n) + (up ? 1 : -1) + n) % n);
+            s->rev++;
+            return;
+        }
         if (i == I_ds_prev || i == I_ds_next || i == I_ms_prev || i == I_ms_next) {   /* the Sync pickers on FX */
             int d = i == I_ds_prev || i == I_ds_next, k = d ? I_dl_sync : I_mo_sync, n = d ? NDSYNC : NMSYNC;
             int up = i == I_ds_next || i == I_ms_next;
@@ -1523,7 +1552,7 @@ static void render_synth(oxz_t *s, voice_t *v, float *bl, float *br, int frames,
     float tau = inst == 1 ? 0.002f + 0.45f * sl->k2 * sl->k2 : 0.0f;
     v->glide = tau > 0.0025f ? v->note + (v->glide - v->note) * expf(-dt / tau) : (float)v->note;
     float f0 = note_hz(v->glide) * pmul;
-    float d0 = f0 / SR, d1 = f0 * (inst == 1 ? 1.0015f : (inst == 3 || inst == 4) ? 1.006f : 1.0048f) / SR, dsub = f0 * 0.5f / SR;
+    float d0 = f0 / SR, d1 = f0 * (inst == 1 ? 1.0015f : inst == 3 ? 1.011f : inst == 4 ? 1.006f : 1.0048f) / SR, dsub = f0 * 0.5f / SR;   /* dark pad: wider */
     /* filter: Cutoff knob, key tracking, velocity, and the filter envelope */
     int padlike = inst == 0 || inst == 3 || inst == 4;   /* the synth pad and the dark drift pad share the pad envelopes */
     float bloom = inst == 2 ? sl->k2 : 0.0f;
@@ -1535,10 +1564,11 @@ static void render_synth(oxz_t *s, voice_t *v, float *bl, float *br, int frames,
     else v->fenv = fsus + (v->fenv - fsus) * expf(-dt / fdec);
     float base = 55.0f * exp2f(fminf(1.0f, sl->k1 + (v->inst != 1 ? s->modwheel * 0.5f : 0.0f)) * 8.5f)   /* wheel opens pad/brass */ * exp2f((v->glide - 60.0f) / 24.0f) * exp2f(v->vel * 1.2f - 0.6f);
     float fc = base * exp2f(env_oct * v->fenv);
-    svfc_t c = svf_coef(fc, inst == 1 ? 1.6f : padlike ? 0.62f : 0.8f);
+    if (inst == 3) fc *= 0.28f * exp2f(1.5f * sinf(v->pwm_ph * 0.55f));   /* dark pad: much lower, and it breathes open and shut (~3 s) */
+    svfc_t c = svf_coef(fc, inst == 1 ? 1.6f : inst == 3 ? 1.15f : padlike ? 0.62f : 0.8f);
     /* oscillator mix */
     float shape = inst == 0 ? sl->k2 : inst == 1 ? 0.45f : 0.0f;
-    float sub = inst == 3 ? 0.35f : inst == 0 ? 0.3f : inst == 1 ? 0.4f : 0.25f;
+    float sub = inst == 3 ? 0.55f : inst == 0 ? 0.3f : inst == 1 ? 0.4f : 0.25f;
     v->pwm_ph += dt * 6.2831853f * 0.55f;
     float pw = 0.5f + 0.38f * sinf(v->pwm_ph) * (inst == 0 ? 1.0f : 0.0f);
     float amp = v->vg * lg * 0.22f;
@@ -1729,6 +1759,67 @@ static void sub_block(oxz_t *s, float *L, float *R, int frames) {
     s->sub_note = s->sub_glide;
 }
 
+/* The sequencer, once per block: the held keys (lowest first, spread over Octaves) play the pattern, one step per Rate,
+ * locked to the song position while the host plays and free at its tempo when stopped. Gate is how much of a step a
+ * note lasts. A key going down starts the pattern at once; letting every key go stops it. */
+static void seq_release(oxz_t *s) {   /* the step's notes let go (directly: the mono lead must not glide to a held key) */
+    for (int k = 0; k < s->seq_n; k++)
+        for (int j = 0; j < MAXV; j++)
+            if (s->v[j].active && s->v[j].held && s->v[j].key == s->seq_notes[k]) { s->v[j].held = 0; s->v[j].pedal = 0; }
+    s->seq_n = 0;
+}
+static void seq_play(oxz_t *s, int note, float vel) {
+    if (note < 0 || note > 127 || s->seq_n >= 64) return;
+    note_on(s, note, vel);
+    s->seq_notes[s->seq_n++] = note;
+}
+static void sequencer(oxz_t *s, int frames) {
+    int mode = sync_ix(s->val[I_seq], NSEQ);
+    if (!mode) {
+        if (s->seq_mode_was) seq_release(s);
+        s->seq_mode_was = 0;
+        return;
+    }
+    s->seq_mode_was = mode;
+    int held[128], nh = 0;
+    float vsum = 0;
+    for (int k = 0; k < 128; k++) if (s->keys[k]) { held[nh++] = k; vsum += s->kvel[k]; }
+    if (!nh) { seq_release(s); s->seq_free = 0; s->seq_last = -1; s->seq_count = 0; return; }
+    double beats = SRATE_BEATS[sync_ix(s->val[I_seq_rate], NSRATE)];
+    double pos;
+    if (s->playing && s->ppq >= 0) pos = s->ppq / beats;
+    else { pos = s->seq_free; s->seq_free += frames / SR * tempo(s) / 60.0 / beats; }
+    long step = (long)floor(pos);
+    double frac = pos - step;
+    float gate = s->val[I_seq_gate] * 0.01f, vel = vsum / nh;
+    if (step != s->seq_last) {
+        seq_release(s);
+        s->seq_last = step;
+        s->seq_gated = 0;
+        s->seq_t0 = frac;
+        int oct = (int)(s->val[I_seq_oct] + 0.5f), list[64], nl = 0;
+        if (oct < 1) oct = 1;
+        if (oct > 3) oct = 3;
+        for (int o = 0; o < oct; o++) for (int k = 0; k < nh && nl < 64; k++) list[nl++] = held[k] + 12 * o;
+        long c = s->seq_count++;
+        float accent = (step % 4) == 0 ? 1.0f : 0.82f;   /* the beat a little stronger */
+        switch (mode) {
+        case 1: seq_play(s, list[c % nl], vel * accent); break;
+        case 2: seq_play(s, list[nl - 1 - c % nl], vel * accent); break;
+        case 3: { int per = nl > 1 ? 2 * nl - 2 : 1; int i = (int)(c % per); seq_play(s, list[i < nl ? i : per - i], vel * accent); } break;
+        case 4: { s->seq_rnd = s->seq_rnd * 1664525u + 1013904223u; seq_play(s, list[(s->seq_rnd >> 8) % (unsigned)nl], vel * accent); } break;
+        case 5: for (int k = 0; k < nl; k++) seq_play(s, list[k], vel * accent); break;
+        case 6: { static const unsigned char PULSE[16] = {1,0,0,1, 0,0,1,0, 1,0,0,1, 0,0,1,0};   /* a 3-3-2 pulse */
+                  if (PULSE[((step % 16) + 16) % 16]) for (int k = 0; k < nl; k++) seq_play(s, list[k], vel * accent); } break;
+        case 7: if (c % 2 == 0) seq_play(s, list[0], vel * accent);   /* the bass, then the rest of the chord */
+                else for (int k = 1; k < nl; k++) seq_play(s, list[k], vel * 0.85f);
+                if (nl == 1 && c % 2) seq_play(s, list[0] + 12, vel * 0.85f);
+                break;
+        }
+    }
+    if (!s->seq_gated && frac >= s->seq_t0 + gate * (1.0 - s->seq_t0)) { seq_release(s); s->seq_gated = 1; }
+}
+
 static void render(void *inst, int16_t *out, int frames) {
     oxz_t *s = inst;
     set_tune(s->val[I_a4]);
@@ -1751,6 +1842,7 @@ static void render(void *inst, int16_t *out, int frames) {
         }
     }
     read_slots(s);
+    sequencer(s, frames);
     float rel_secs = 0.12f + 5.5f * powf(P(release), 1.6f);  /* Release: 0.12 s .. 5.6 s */
     float rel_mul = expf(-1.0f / (SR * rel_secs / 4.6f));     /* -40 dB over rel_secs */
     int held_any = 0;
