@@ -21,8 +21,8 @@ atmospheric strings, bells, Juno-style synths, soundscapes and textures, inside 
 - 400 presets tagged by category (VOX, WND, BRS, STR, BEL, SYN, AIR, NOIR, ASTRO, GEMS, KEY, PAD, WLD, SEQ, SCP): beds and textures, up-front leads, keys,
   plucks, basses and stabs that carry a track alone, NOIR (sad keys, crying leads, muffled pads), ASTRO (dark flutes,
   far-off bells, spacey leads), GEMS (soft warm bells, sparkling keys, high reed-and-synth leads), PADS (the five pad
-  sounds as the main voice), WORLD (sitar, shehnai, balafon, frame drum, gong, didgeridoo, mbira, dan tranh), SEQS
-  (tempo-synced patterns) and SCAPES (textures, soundscapes, FX); gothic horror and classical colours throughout
+  sounds as the main voice), WORLD (sitar, shehnai, balafon, frame drum, gong, didgeridoo, mbira, dan tranh), SEQUENCES
+  (tempo-synced patterns) and SOUNDSCAPES (textures, soundscapes, FX); gothic horror and classical colours throughout
 - Sequencer: SEQ (Up, Down, Up-Down, Random, Chord, Pulse, Broken) and RATE pickers under the vents on PLAYER, locked to
   MPC's tempo
 - Favourites: the ★ beside BROWSE stars the loaded preset; the filter beside it lists only starred presets
