@@ -22,13 +22,13 @@ on:
 
 jobs:
   vst:
-    uses: 3dthc/mpc-vst-plugins/.github/workflows/vst-release.yml@16f0367ac9c7d8494f29d74b795ca4744d729368
+    uses: 3dthc/mpc-vst-plugins/.github/workflows/vst-release.yml@edc8eb92dd51c5e7d7d68a8d2bee3f6e209cf8b8
     permissions: { contents: write }
     secrets: inherit   # optional Apple signing/notarization (mpc-vst-plugins docs/DESKTOP_VST3.md)
     with:
       tag: oxzygen-v${{ inputs.version }}
       version: ${{ inputs.version }}
-      tools_ref: 16f0367ac9c7d8494f29d74b795ca4744d729368
+      tools_ref: edc8eb92dd51c5e7d7d68a8d2bee3f6e209cf8b8
       user_data: user          # the shared stars (user/favorites.txt): an upgrade keeps them
       vst_dir: vst
       build: '"$MPC_VST/tools/build_port.sh" vst/vst.json all'
