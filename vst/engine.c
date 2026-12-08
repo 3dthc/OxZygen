@@ -435,6 +435,7 @@ static int I_dl_sync, I_mo_sync, I_ds_prev, I_ds_next, I_ds_name, I_ms_prev, I_m
 static int I_seq, I_seq_rate, I_seq_gate, I_seq_oct, I_sq_prev, I_sq_next, I_sq_name, I_sr_prev, I_sr_next, I_sr_name;
 static int I_seq_hold, I_seq_swing, I_seq_accent, I_hd_prev, I_hd_next, I_hd_name;   /* SEQ: hold (latch), swing, accent */
 static int I_env_decay, I_env_sustain, I_vib_depth, I_vib_rate, I_flt_res, I_flt_lfo, I_flt_rate;   /* FX 2 */
+static int I_env_view, I_vib_view, I_flt_view, I_wave_view;   /* FX 2's pictures: the knobs, quantised */
 static int I_syn_wave, I_syn_detune, I_syn_sub, I_syn_fenv, I_wv_prev, I_wv_next, I_wv_name, I_fxp_1, I_fxp_2, I_fx_look;
 static int I_theme, I_th_prev, I_th_next, I_th_name, I_look[2], I_lbl[2];
 #define NTHEME 9
@@ -447,6 +448,7 @@ static int I_br_star, I_br_filter, I_fav[NFAV], I_cat13, I_cat14, I_star1, I_stp
 static int I_preset, I_p_name, I_p_prev, I_p_next, I_b_head, I_b_page, I_pg_prev, I_pg_next, I_cat1, I_row1, I_cpick1, I_rpick1, I_catk[NBCAT + 1], I_cpk[NBCAT + 1];
 static int PRESET_IDX[NPRESET_KEYS];   /* PRESET_KEYS as parameter indices */
 #define ROWS 24                        /* presets on one page of the list: 3 columns of 8 */
+#define ROWKEYS 24                     /* row_N / rpick_N params there are (append-only: 17-24 stay, unused) */
 static const char *BCAT_NAME[NBCAT + 1] = {"ALL", "VOICES", "WINDS", "BRASS", "STRINGS", "BELLS", "SYNTH", "AIR", "NOIR", "ASTRO", "GEMS", "KEYS", "PADS", "WORLD", "SEQUENCES", "SOUNDSCAPES"};
 static int g_idx_done;
 static void init_idx(void) {
@@ -461,6 +463,7 @@ static void init_idx(void) {
     X(seq_hold); X(seq_swing); X(seq_accent); X(hd_prev); X(hd_next); X(hd_name);
     X(env_decay); X(env_sustain); X(vib_depth); X(vib_rate); X(flt_res); X(flt_lfo); X(flt_rate);
     X(syn_wave); X(syn_detune); X(syn_sub); X(syn_fenv); X(wv_prev); X(wv_next); X(wv_name); X(fxp_1); X(fxp_2); X(fx_look);
+    X(env_view); X(vib_view); X(flt_view); X(wave_view);
     I_look[0] = idx_of("a_look"); I_look[1] = idx_of("b_look"); I_lbl[0] = idx_of("a_lbl"); I_lbl[1] = idx_of("b_lbl");
     X(br_cat); X(br_preset); X(br_none);
     X(preset); X(p_name); X(p_prev); X(p_next); X(b_head); X(b_page); X(pg_prev); X(pg_next);
@@ -515,6 +518,7 @@ static const float SOUND_GAIN[NSOUNDS] = {0, 0.98f, 1.79f, 1.40f, 1.25f, 0.92f, 
                                                * chords near the flute, horn and piano (about -21 dB RMS), chord peaks under 0 dBFS */   /* 0.8.3 guitar, sitar, shehnai, balafon, frame drum, gong: measured offline (4-note chords
                                                * near the piano and harp, chord peaks kept under 0 dBFS); to re-check by ear */   /* pad glass raised: it measured 4 dB under the other pads */   /* measured: 4-note chords level; 0.8.3 harmonica 0.7, mbira and dan tranh 0.4: matched to the flute's single-note peak (about -21 dBFS), to re-check by ear */
 
+static int sync_ix(float v, int n);
 static void read_slots(oxz_t *s) {
     for (int i = 0; i < 2; i++) {
         slot_t *x = &s->slot[i];
@@ -546,6 +550,14 @@ static void read_slots(oxz_t *s) {
     if (th < 0 || th >= NTHEME) th = 0;
     float fl = (float)(th * 2 + (s->fx_page ? 1 : 0));
     if (I_fx_look >= 0 && s->val[I_fx_look] != fl) { s->val[I_fx_look] = fl; s->rev++; }
+    /* FX 2's pictures (filmstrip meters): Decay x Sustain in 6 x 6 steps, Depth x Rate in 5 x 5, the Wave */
+#define Q(v, n) ((int)((v) * 0.01f * ((n) - 1) + 0.5f))
+    float views[4] = {(float)(Q(s->val[I_env_decay], 6) * 6 + Q(s->val[I_env_sustain], 6)),
+                      (float)(Q(s->val[I_vib_depth], 5) * 5 + Q(s->val[I_vib_rate], 5)),
+                      (float)(Q(s->val[I_flt_lfo], 5) * 5 + Q(s->val[I_flt_rate], 5)), (float)sync_ix(s->val[I_syn_wave], NWAVE)};
+#undef Q
+    int vi[4] = {I_env_view, I_vib_view, I_flt_view, I_wave_view};
+    for (int k = 0; k < 4; k++) if (vi[k] >= 0 && s->val[vi[k]] != views[k]) { s->val[vi[k]] = views[k]; s->rev++; }
 }
 
 /* what the three knobs mean for each sound, for MPC's parameter names (the skin's labels match) */
@@ -652,16 +664,16 @@ static double motion_phase(oxz_t *s, int frames) {
 static int cat_row(int i) { for (int c = 0; c <= NBCAT; c++) if (I_catk[c] == i) return c; return -1; }
 static int cat_pad(int i) { for (int c = 0; c <= NBCAT; c++) if (I_cpk[c] == i) return c; return -1; }
 static int is_cat_pad(int i) { return cat_pad(i) >= 0; }
-static int is_row_pad(int i) { return i >= I_rpick1 && i < I_rpick1 + ROWS; }
+static int is_row_pad(int i) { return i >= I_rpick1 && i < I_rpick1 + ROWKEYS; }
 static int is_pad(int i) { return is_cat_pad(i) || is_row_pad(i) || (i >= 0 && (i == I_stpick || i == I_ftpick)); }
 static int is_ui(int i) {   /* the browser's own controls and texts: never part of a sound, never saved */
     return i == I_sq_prev || i == I_sq_next || i == I_sq_name || i == I_sr_prev || i == I_sr_next || i == I_sr_name ||
            i == I_hd_prev || i == I_hd_next || i == I_hd_name || i == I_wv_prev || i == I_wv_next || i == I_wv_name ||
-           i == I_fxp_1 || i == I_fxp_2 || i == I_fx_look ||
+           i == I_fxp_1 || i == I_fxp_2 || i == I_fx_look || i == I_env_view || i == I_vib_view || i == I_flt_view || i == I_wave_view ||
            i == I_th_prev || i == I_th_next || i == I_th_name || i == I_ds_prev || i == I_ds_next || i == I_ds_name ||
            i == I_ms_prev || i == I_ms_next || i == I_ms_name || i == I_look[0] || i == I_look[1] || i == I_lbl[0] ||
            i == I_lbl[1] || i == I_p_name || i == I_p_prev || i == I_p_next || i == I_b_head || i == I_b_page || i == I_pg_prev ||
-           i == I_pg_next || i == I_br_cat || i == I_br_preset || i == I_br_none || i == I_br_star || i == I_br_filter || i == I_cat13 || i == I_cat14 || i == I_star1 || cat_row(i) >= 0 || (i >= I_row1 && i < I_row1 + ROWS) || is_pad(i);
+           i == I_pg_next || i == I_br_cat || i == I_br_preset || i == I_br_none || i == I_br_star || i == I_br_filter || i == I_cat13 || i == I_cat14 || i == I_star1 || cat_row(i) >= 0 || (i >= I_row1 && i < I_row1 + ROWKEYS) || is_pad(i);
 }
 static int cur_preset(const oxz_t *s) {
     int p = (int)(s->val[I_preset] + 0.5f);
@@ -916,7 +928,7 @@ static int ui_text(oxz_t *s, int i, int on, char *b, int n) {
     } else if (cat_row(i) >= 0) {
         if (on) return snprintf(b, n, "%d", cat_row(i) == s->view);
         len = snprintf(b, n, "%s", BCAT_NAME[cat_row(i)]);
-    } else if (i >= I_row1 && i < I_row1 + ROWS) {
+    } else if (i >= I_row1 && i < I_row1 + ROWKEYS) {
         int pr = row_preset(s, i - I_row1);
         if (on) return snprintf(b, n, "%d", pr >= 0 && pr == cur);
         if (pr < 0) return snprintf(b, n, " ");

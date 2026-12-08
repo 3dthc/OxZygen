@@ -3637,6 +3637,38 @@
    ],
    "default": "F0",
    "live": true
+  },
+  {
+   "key": "env_view",
+   "name": "Envelope View",
+   "min": 0,
+   "max": 35,
+   "default": 0,
+   "live": true
+  },
+  {
+   "key": "vib_view",
+   "name": "Vibrato View",
+   "min": 0,
+   "max": 24,
+   "default": 0,
+   "live": true
+  },
+  {
+   "key": "flt_view",
+   "name": "Filter LFO View",
+   "min": 0,
+   "max": 24,
+   "default": 0,
+   "live": true
+  },
+  {
+   "key": "wave_view",
+   "name": "Wave View",
+   "min": 0,
+   "max": 3,
+   "default": 0,
+   "live": true
   }
  ],
  "sections": [
