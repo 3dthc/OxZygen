@@ -64,7 +64,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -131,7 +144,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -198,7 +224,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -265,7 +304,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -332,7 +384,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -399,7 +464,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -466,7 +544,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -533,7 +624,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -600,7 +704,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -667,7 +784,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -734,7 +864,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -801,7 +944,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -868,7 +1024,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -935,7 +1104,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -1002,7 +1184,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -1069,7 +1264,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -1136,7 +1344,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -1203,7 +1424,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -1270,7 +1504,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -1337,7 +1584,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -1404,7 +1664,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -1471,7 +1744,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -1538,7 +1824,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -1605,7 +1904,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -1672,7 +1984,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -1739,7 +2064,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -1806,7 +2144,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -1873,7 +2224,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -1940,7 +2304,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -2007,7 +2384,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -2074,7 +2464,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -2141,7 +2544,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -2208,7 +2624,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -2275,7 +2704,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -2342,7 +2784,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -2409,7 +2864,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -2476,7 +2944,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -2543,7 +3024,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -2610,7 +3104,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -2677,7 +3184,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -2744,7 +3264,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -2811,7 +3344,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -2878,7 +3424,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -2945,7 +3504,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -3012,7 +3584,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -3079,7 +3664,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -3146,7 +3744,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -3213,7 +3824,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -3280,7 +3904,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -3347,7 +3984,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -3414,7 +4064,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -3481,7 +4144,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -3548,7 +4224,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -3615,7 +4304,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -3682,7 +4384,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -3749,7 +4464,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -3816,7 +4544,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -3883,7 +4624,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -3950,7 +4704,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -4017,7 +4784,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -4084,7 +4864,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -4151,7 +4944,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -4218,7 +5024,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -4285,7 +5104,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -4352,7 +5184,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -4419,7 +5264,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -4486,7 +5344,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -4553,7 +5424,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -4620,7 +5504,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -4687,7 +5584,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -4754,7 +5664,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -4821,7 +5744,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -4888,7 +5824,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -4955,7 +5904,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -5022,7 +5984,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -5089,7 +6064,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -5156,7 +6144,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -5223,7 +6224,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -5290,7 +6304,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -5357,7 +6384,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -5424,7 +6464,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -5491,7 +6544,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -5558,7 +6624,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -5625,7 +6704,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -5692,7 +6784,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -5759,7 +6864,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -5826,7 +6944,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -5893,7 +7024,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -5960,7 +7104,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -6027,7 +7184,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -6094,7 +7264,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -6161,7 +7344,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -6228,7 +7424,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -6295,7 +7504,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -6362,7 +7584,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -6429,7 +7664,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -6496,7 +7744,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -6563,7 +7824,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -6630,7 +7904,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -6697,7 +7984,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -6764,7 +8064,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -6831,7 +8144,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -6898,7 +8224,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -6965,7 +8304,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -7032,7 +8384,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -7099,7 +8464,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -7166,7 +8544,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -7233,7 +8624,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -7300,7 +8704,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -7367,7 +8784,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -7434,7 +8864,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -7501,7 +8944,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -7568,7 +9024,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -7635,7 +9104,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -7702,7 +9184,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -7769,7 +9264,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -7836,7 +9344,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -7903,7 +9424,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -7970,7 +9504,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -8037,7 +9584,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -8104,7 +9664,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -8171,7 +9744,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -8238,7 +9824,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -8305,7 +9904,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -8372,7 +9984,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -8439,7 +10064,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -8506,7 +10144,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -8573,7 +10224,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -8640,7 +10304,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -8707,7 +10384,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -8774,7 +10464,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -8841,7 +10544,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -8908,7 +10624,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -8975,7 +10704,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -9042,7 +10784,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -9109,7 +10864,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -9176,7 +10944,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -9243,7 +11024,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -9310,7 +11104,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -9377,7 +11184,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -9444,7 +11264,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -9511,7 +11344,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -9578,7 +11424,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -9645,7 +11504,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -9712,7 +11584,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -9779,7 +11664,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -9846,7 +11744,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -9913,7 +11824,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -9980,7 +11904,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -10047,7 +11984,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -10114,7 +12064,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -10181,7 +12144,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -10248,7 +12224,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -10315,7 +12304,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -10382,7 +12384,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -10449,7 +12464,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -10516,7 +12544,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -10583,7 +12624,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -10650,7 +12704,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -10717,7 +12784,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -10784,7 +12864,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -10851,7 +12944,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -10918,7 +13024,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -10985,7 +13104,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -11052,7 +13184,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -11119,7 +13264,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -11186,7 +13344,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -11253,7 +13424,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -11320,7 +13504,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -11387,7 +13584,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -11454,7 +13664,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -11521,7 +13744,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -11588,7 +13824,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -11655,7 +13904,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -11722,7 +13984,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -11789,7 +14064,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -11856,7 +14144,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -11923,7 +14224,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -11990,7 +14304,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -12057,7 +14384,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -12124,7 +14464,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -12191,7 +14544,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -12258,7 +14624,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -12325,7 +14704,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -12392,7 +14784,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -12459,7 +14864,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -12526,7 +14944,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -12593,7 +15024,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -12660,7 +15104,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -12727,7 +15184,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -12794,7 +15264,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -12861,7 +15344,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -12928,7 +15424,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -12995,7 +15504,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -13062,7 +15584,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -13129,7 +15664,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -13196,7 +15744,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -13263,7 +15824,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -13330,7 +15904,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -13397,7 +15984,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -13464,7 +16064,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -13531,7 +16144,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -13598,7 +16224,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -13665,7 +16304,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -13732,7 +16384,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -13799,7 +16464,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -13866,7 +16544,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -13933,7 +16624,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -14000,7 +16704,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -14067,7 +16784,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -14134,7 +16864,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -14201,7 +16944,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -14268,7 +17024,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -14335,7 +17104,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -14402,7 +17184,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -14469,7 +17264,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -14536,7 +17344,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -14603,7 +17424,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -14670,7 +17504,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -14737,7 +17584,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -14804,7 +17664,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -14871,7 +17744,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -14938,7 +17824,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -15005,7 +17904,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -15072,7 +17984,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -15139,7 +18064,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -15206,7 +18144,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -15273,7 +18224,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -15340,7 +18304,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -15407,7 +18384,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -15474,7 +18464,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -15541,7 +18544,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -15608,7 +18624,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -15675,7 +18704,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -15742,7 +18784,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -15809,7 +18864,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -15876,7 +18944,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -15943,7 +19024,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -16010,7 +19104,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -16077,7 +19184,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -16144,7 +19264,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -16211,7 +19344,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -16278,7 +19424,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -16345,7 +19504,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -16412,7 +19584,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -16479,7 +19664,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -16546,7 +19744,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -16613,7 +19824,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -16680,7 +19904,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -16747,7 +19984,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -16814,7 +20064,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -16881,7 +20144,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -16948,7 +20224,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -17015,7 +20304,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -17082,7 +20384,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -17149,7 +20464,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -17216,7 +20544,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -17283,7 +20624,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -17350,7 +20704,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -17417,7 +20784,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -17484,7 +20864,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -17551,7 +20944,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -17618,7 +21024,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -17685,7 +21104,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -17752,7 +21184,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -17819,7 +21264,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -17886,7 +21344,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -17953,7 +21424,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -18020,7 +21504,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -18087,7 +21584,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -18154,7 +21664,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -18221,7 +21744,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -18288,7 +21824,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -18355,7 +21904,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -18422,7 +21984,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -18489,7 +22064,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -18556,7 +22144,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -18623,7 +22224,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -18690,7 +22304,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -18757,7 +22384,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -18824,7 +22464,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -18891,7 +22544,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -18958,7 +22624,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -19025,7 +22704,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -19092,7 +22784,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -19159,7 +22864,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -19226,7 +22944,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -19293,7 +23024,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -19360,7 +23104,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -19427,7 +23184,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -19494,7 +23264,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -19561,7 +23344,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -19628,7 +23424,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -19695,7 +23504,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -19762,7 +23584,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -19829,7 +23664,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -19896,7 +23744,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -19963,7 +23824,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -20030,7 +23904,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -20097,7 +23984,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -20164,7 +24064,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -20231,7 +24144,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -20298,7 +24224,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -20365,7 +24304,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -20432,7 +24384,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -20499,7 +24464,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -20566,7 +24544,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -20633,7 +24624,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -20700,7 +24704,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -20767,7 +24784,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -20834,7 +24864,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -20901,7 +24944,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -20968,7 +25024,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -21035,7 +25104,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -21102,7 +25184,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -21169,7 +25264,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -21236,7 +25344,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -21303,7 +25424,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -21370,7 +25504,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -21437,7 +25584,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -21504,7 +25664,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -21571,7 +25744,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -21638,7 +25824,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -21705,7 +25904,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -21772,7 +25984,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -21839,7 +26064,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -21906,7 +26144,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -21973,7 +26224,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -22040,7 +26304,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -22107,7 +26384,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -22174,7 +26464,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -22241,7 +26544,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -22308,7 +26624,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -22375,7 +26704,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -22442,7 +26784,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -22509,7 +26864,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -22576,7 +26944,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -22643,7 +27024,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -22710,7 +27104,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -22777,7 +27184,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -22844,7 +27264,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -22911,7 +27344,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -22978,7 +27424,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -23045,7 +27504,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -23112,7 +27584,20 @@
     "seq": "Up",
     "seq_rate": "1/16",
     "seq_gate": 50,
-    "seq_oct": 2
+    "seq_oct": 2,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -23179,7 +27664,20 @@
     "seq": "Up-Down",
     "seq_rate": "1/16",
     "seq_gate": 45,
-    "seq_oct": 2
+    "seq_oct": 2,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -23246,7 +27744,20 @@
     "seq": "Down",
     "seq_rate": "1/16",
     "seq_gate": 40,
-    "seq_oct": 2
+    "seq_oct": 2,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -23313,7 +27824,20 @@
     "seq": "Up",
     "seq_rate": "1/16",
     "seq_gate": 40,
-    "seq_oct": 2
+    "seq_oct": 2,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -23380,7 +27904,20 @@
     "seq": "Pulse",
     "seq_rate": "1/16",
     "seq_gate": 70,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -23447,7 +27984,20 @@
     "seq": "Down",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 3
+    "seq_oct": 3,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -23514,7 +28064,20 @@
     "seq": "Random",
     "seq_rate": "1/16",
     "seq_gate": 50,
-    "seq_oct": 2
+    "seq_oct": 2,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -23581,7 +28144,20 @@
     "seq": "Broken",
     "seq_rate": "1/8",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -23648,7 +28224,20 @@
     "seq": "Up-Down",
     "seq_rate": "1/8T",
     "seq_gate": 55,
-    "seq_oct": 2
+    "seq_oct": 2,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -23715,7 +28304,20 @@
     "seq": "Up",
     "seq_rate": "1/8",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -23782,7 +28384,20 @@
     "seq": "Broken",
     "seq_rate": "1/8",
     "seq_gate": 55,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -23849,7 +28464,20 @@
     "seq": "Up-Down",
     "seq_rate": "1/16",
     "seq_gate": 50,
-    "seq_oct": 2
+    "seq_oct": 2,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -23916,7 +28544,20 @@
     "seq": "Chord",
     "seq_rate": "1/8",
     "seq_gate": 45,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -23983,7 +28624,20 @@
     "seq": "Pulse",
     "seq_rate": "1/16",
     "seq_gate": 70,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -24050,7 +28704,20 @@
     "seq": "Random",
     "seq_rate": "1/16T",
     "seq_gate": 75,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -24117,7 +28784,20 @@
     "seq": "Up",
     "seq_rate": "1/8",
     "seq_gate": 60,
-    "seq_oct": 2
+    "seq_oct": 2,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -24184,7 +28864,20 @@
     "seq": "Up",
     "seq_rate": "1/8",
     "seq_gate": 85,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -24251,7 +28944,20 @@
     "seq": "Down",
     "seq_rate": "1/16",
     "seq_gate": 35,
-    "seq_oct": 2
+    "seq_oct": 2,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -24318,7 +29024,20 @@
     "seq": "Broken",
     "seq_rate": "1/8T",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -24385,7 +29104,20 @@
     "seq": "Up-Down",
     "seq_rate": "1/16",
     "seq_gate": 55,
-    "seq_oct": 2
+    "seq_oct": 2,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -24452,7 +29184,20 @@
     "seq": "Pulse",
     "seq_rate": "1/16",
     "seq_gate": 55,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -24519,7 +29264,20 @@
     "seq": "Chord",
     "seq_rate": "1/16",
     "seq_gate": 55,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -24586,7 +29344,20 @@
     "seq": "Up",
     "seq_rate": "1/16T",
     "seq_gate": 50,
-    "seq_oct": 2
+    "seq_oct": 2,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -24653,7 +29424,20 @@
     "seq": "Down",
     "seq_rate": "1/8",
     "seq_gate": 50,
-    "seq_oct": 2
+    "seq_oct": 2,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -24720,7 +29504,20 @@
     "seq": "Pulse",
     "seq_rate": "1/8",
     "seq_gate": 85,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -24787,7 +29584,20 @@
     "seq": "Up-Down",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 2
+    "seq_oct": 2,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -24854,7 +29664,20 @@
     "seq": "Random",
     "seq_rate": "1/8T",
     "seq_gate": 50,
-    "seq_oct": 2
+    "seq_oct": 2,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -24921,7 +29744,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -24988,7 +29824,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -25055,7 +29904,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -25122,7 +29984,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -25189,7 +30064,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -25256,7 +30144,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -25323,7 +30224,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -25390,7 +30304,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -25457,7 +30384,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -25524,7 +30464,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -25591,7 +30544,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -25658,7 +30624,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -25725,7 +30704,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -25792,7 +30784,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -25859,7 +30864,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -25926,7 +30944,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -25993,7 +31024,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -26060,7 +31104,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -26127,7 +31184,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -26194,7 +31264,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -26261,7 +31344,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -26328,7 +31424,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -26395,7 +31504,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -26462,7 +31584,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -26529,7 +31664,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -26596,7 +31744,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -26663,7 +31824,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -26730,7 +31904,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   },
   {
@@ -26797,7 +31984,20 @@
     "seq": "Off",
     "seq_rate": "1/16",
     "seq_gate": 60,
-    "seq_oct": 1
+    "seq_oct": 1,
+    "seq_swing": 0,
+    "seq_accent": 18,
+    "env_decay": 50,
+    "env_sustain": 100,
+    "vib_depth": 50,
+    "vib_rate": 50,
+    "flt_res": 50,
+    "flt_lfo": 50,
+    "flt_rate": 50,
+    "syn_wave": "As designed",
+    "syn_detune": 50,
+    "syn_sub": 50,
+    "syn_fenv": 50
    }
   }
  ]
