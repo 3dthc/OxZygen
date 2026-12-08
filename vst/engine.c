@@ -35,6 +35,17 @@
 #include <strings.h>
 #include <sys/stat.h>
 #include "engine.h"
+/* the samples ship as FLAC (lossless, half the size of WAV): decoded once, on the loader thread */
+#define DR_FLAC_IMPLEMENTATION
+#define DR_FLAC_NO_OGG
+#if defined(__GNUC__)
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wunused-function"
+#endif
+#include "dr_flac.h"
+#if defined(__GNUC__)
+#pragma GCC diagnostic pop
+#endif
 #include "params.h"
 #include "presets_tab.h"
 
@@ -81,6 +92,17 @@ static bank_t *g_bank;           /* set (atomically) once loaded */
 static char g_dir[512];
 
 static int16_t *load_wav(const char *path, int *frames) {
+    size_t pl = strlen(path);
+    if (pl > 5 && !strcmp(path + pl - 5, ".flac")) {   /* mono 16-bit FLAC: the samples as shipped */
+        unsigned ch = 0, sr = 0;
+        drflac_uint64 n = 0;
+        drflac_int16 *d = drflac_open_file_and_read_pcm_frames_s16(path, &ch, &sr, &n, NULL);
+        if (!d || ch != 1 || n == 0 || n > 0x7ffffff0) { drflac_free(d, NULL); return NULL; }
+        int16_t *pcm = malloc(((size_t)n + 2) * sizeof *pcm);   /* two zero frames past the end, as the WAV path gives */
+        if (pcm) { memcpy(pcm, d, (size_t)n * sizeof *pcm); pcm[n] = pcm[n + 1] = 0; *frames = (int)n; }
+        drflac_free(d, NULL);
+        return pcm;
+    }
     FILE *f = fopen(path, "rb");
     if (!f) return NULL;
     unsigned char h[12];
@@ -107,9 +129,12 @@ static int cmp_zone(const void *a, const void *b) {
     return (d > 0) - (d < 0);
 }
 
-static void *loader(void *arg) {
-    (void)arg;
-    /* Load samples so the loader never preempts the audio thread: SCHED_IDLE, with a soft nice fallback. */
+/* One manifest line to decode. The loader reads the manifest, then several threads decode the files (FLAC decoding is
+ * most of the load time; MPC has 4 cores, all idle-priority here), and the zones are filed in manifest order. */
+typedef struct { int gi, root, ls, le, got; float cents; char file[256]; int16_t *pcm; } job_t;
+static job_t *g_jobs;
+static int g_njobs, g_next;
+static void idle_prio(void) {   /* never preempt the audio thread: SCHED_IDLE, with a soft nice fallback */
 #ifdef SCHED_IDLE   /* Linux (MPC); macOS and Windows have no SCHED_IDLE */
     struct sched_param sp = {0};
     pthread_setschedparam(pthread_self(), SCHED_IDLE, &sp);
@@ -117,26 +142,54 @@ static void *loader(void *arg) {
 #ifndef _WIN32
     setpriority(PRIO_PROCESS, 0, 19);
 #endif
+}
+static void *decoder(void *arg) {
+    if (arg) idle_prio();
+    char path[1024];
+    for (;;) {
+        int k = __atomic_fetch_add(&g_next, 1, __ATOMIC_RELAXED);
+        if (k >= g_njobs) break;
+        snprintf(path, sizeof path, "%s/%s", g_dir, g_jobs[k].file);
+        g_jobs[k].pcm = load_wav(path, &g_jobs[k].got);
+    }
+    return NULL;
+}
+#define DECODERS 3   /* helper threads, besides the loader itself */
+
+static void *loader(void *arg) {
+    (void)arg;
+    idle_prio();
     bank_t *b = calloc(1, sizeof *b);
     char path[1024], line[512];
     snprintf(path, sizeof path, "%s/manifest.txt", g_dir);
     FILE *m = fopen(path, "r");
     if (!m) { snprintf(b->err, sizeof b->err, "samples not found"); __atomic_store_n(&g_bank, b, __ATOMIC_RELEASE); return NULL; }
-    int cap[NGROUPS] = {0};
+    int cap[NGROUPS] = {0}, jcap = 0;
+    g_jobs = NULL; g_njobs = 0; g_next = 0;
     while (fgets(line, sizeof line, m)) {
-        char inst[32], var[32], file[256];
-        int root, ls, le, frames;
-        float cents;
-        if (line[0] == '#' || sscanf(line, "%31s %31s %d %f %d %d %d %255s", inst, var, &root, &cents, &ls, &le, &frames, file) != 8)
+        job_t j = {0};
+        char inst[32], var[32];
+        int frames;
+        if (line[0] == '#' || sscanf(line, "%31s %31s %d %f %d %d %d %255s", inst, var, &j.root, &j.cents, &j.ls, &j.le, &frames, j.file) != 8)
             continue;
         char gname[80];
         snprintf(gname, sizeof gname, "%s/%s", inst, var);
-        int gi = -1;
-        for (int i = 0; i < NGROUPS; i++) if (!strcmp(GROUP_NAMES[i], gname)) gi = i;
-        if (gi < 0) continue;
-        snprintf(path, sizeof path, "%s/%s", g_dir, file);
-        int got = 0;
-        int16_t *pcm = load_wav(path, &got);
+        j.gi = -1;
+        for (int i = 0; i < NGROUPS; i++) if (!strcmp(GROUP_NAMES[i], gname)) j.gi = i;
+        if (j.gi < 0) continue;
+        if (g_njobs == jcap) { jcap = jcap ? jcap * 2 : 256; job_t *nj = realloc(g_jobs, jcap * sizeof *nj); if (!nj) break; g_jobs = nj; }
+        g_jobs[g_njobs++] = j;
+    }
+    fclose(m);
+    pthread_t th[DECODERS];
+    int nth = 0;
+    for (int i = 0; i < DECODERS; i++) if (pthread_create(&th[nth], NULL, decoder, (void *)1) == 0) nth++;
+    decoder(NULL);
+    for (int i = 0; i < nth; i++) pthread_join(th[i], NULL);
+    for (int k = 0; k < g_njobs; k++) {
+        job_t *j = &g_jobs[k];
+        int16_t *pcm = j->pcm;
+        int got = j->got, ls = j->ls, le = j->le, gi = j->gi;
         if (!pcm) continue;
         if (le > got) le = got;
         int oneshot = ls >= le;                          /* manifest: loop_start == loop_end for struck sounds */
@@ -144,10 +197,10 @@ static void *loader(void *arg) {
         else pcm[le] = pcm[ls], pcm[le + 1] = pcm[ls + 1];   /* the interpolator reads 2 past the loop end: continue the loop */
         group_t *g = &b->g[gi];
         if (g->n == cap[gi]) { cap[gi] = cap[gi] ? cap[gi] * 2 : 16; g->z = realloc(g->z, cap[gi] * sizeof *g->z); }
-        g->z[g->n++] = (zone_t){root + cents / 100.0f, ls, le, got, oneshot, pcm};
+        g->z[g->n++] = (zone_t){j->root + j->cents / 100.0f, ls, le, got, oneshot, pcm};
         b->bytes += (long)got * 2;
     }
-    fclose(m);
+    free(g_jobs); g_jobs = NULL; g_njobs = 0;
     for (int i = 0; i < NGROUPS; i++) {
         if (b->g[i].n) qsort(b->g[i].z, b->g[i].n, sizeof(zone_t), cmp_zone);
         b->glo[i] = b->g[i].n ? b->g[i].z[0].pitch : 999;

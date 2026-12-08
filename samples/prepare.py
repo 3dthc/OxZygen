@@ -17,7 +17,7 @@ For every sample:
     short fade; their manifest line has loop_start = loop_end = frames (no loop)
   - each instrument group is levelled to one loudness, keeping soft/loud layers apart
 
-Writes <out>/<inst>/*.wav and <out>/manifest.txt, one zone per line:
+Writes <out>/<inst>/*.flac (lossless, 16-bit mono; ffmpeg encodes them) and <out>/manifest.txt, one zone per line:
   inst var root cents loop_start loop_end frames file
 Needs numpy and scipy.
 """
@@ -297,15 +297,15 @@ def main():
         os.makedirs(os.path.join(OUT, inst), exist_ok=True)
         for var, root, cents, y, ls, le, p in prepared:
             y = np.clip(y * gain, -1, 1)
-            fn = "%s/%s_%d.wav" % (inst, var, root)
+            fn = "%s/%s_%d.flac" % (inst, var, root)
             k = 2
             while os.path.exists(os.path.join(OUT, fn)) and any(r[-1] == fn for r in rows):
-                fn = "%s/%s_%d_%d.wav" % (inst, var, root, k)
+                fn = "%s/%s_%d_%d.flac" % (inst, var, root, k)
                 k += 1
-            w = wave.open(os.path.join(OUT, fn), "wb")
-            w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
-            w.writeframes((y * 32767).astype("<i2").tobytes())
-            w.close()
+            # FLAC: lossless, about half the size of WAV (the plugin decodes it when it loads)
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "s16le", "-ar", str(SR), "-ac", "1", "-i", "-",
+                            "-c:a", "flac", "-compression_level", "12", os.path.join(OUT, fn)],
+                           input=(y * 32767).astype("<i2").tobytes(), check=True)
             total += len(y) * 2
             rows.append((inst, var, root, cents, ls, le, len(y), fn))
     if ONLY:   # keep the other instruments' lines as they are
