@@ -23,9 +23,9 @@ atmospheric strings, bells, Juno-style synths, soundscapes and textures, inside 
   far-off bells, spacey leads), GEMS (soft warm bells, sparkling keys, high reed-and-synth leads), PADS (the five pad
   sounds as the main voice), WORLD (sitar, shehnai, balafon, frame drum, gong, didgeridoo, mbira, dan tranh), SEQUENCES
   (tempo-synced patterns) and SOUNDSCAPES (textures, soundscapes, FX); gothic horror and classical colours throughout
-- Sequencer: SEQ (Up, Down, Up-Down, Random, Chord, Pulse, Broken) and RATE pickers under the vents on PLAYER, locked to
+- Sequencer, on its own SEQ page: PATTERN (Up, Down, Up-Down, Random, Chord, Pulse, Broken), RATE, GATE and OCTAVES, locked to
   MPC's tempo
-- Favourites: the ★ beside BROWSE stars the loaded preset; the filter beside it lists only starred presets
+- Favourites: the ★ beside BROWSE stars the loaded preset; the filter beside it lists only starred presets; stars are shared by every OxZygen on the device (`user/favorites.txt`, kept on upgrade)
 - Browse page Q-Links: Q-Link 1 steps through the categories, Q-Link 2 through that category's presets (one click per step)
 - Tempo sync: the delay in note values and Motion locked to the bar (FX page)
 - Gen1 (MPC OS 3.x and 2.x) and Gen2; all samples CC0 ([CREDITS.md](CREDITS.md)), code MIT ([LICENSE](LICENSE))
