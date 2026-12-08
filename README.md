@@ -43,7 +43,8 @@ atmospheric strings, bells, Juno-style synths, soundscapes and textures, inside 
 2. Install it with your MPC plugin manager, or unzip it and follow `INSTALL.md` inside.
 3. On the MPC, add a plugin track and pick **OxZygen**. Presets are in the PRESET menu, grouped by tag.
 
-Needs about 169 MB free on the internal drive; OxZygen uses about 169 MB of RAM once loaded. Tested on an MPC Live II
+Needs about 125 MB free on the internal drive; OxZygen uses about 275 MB of RAM once loaded (the samples are stored
+as lossless FLAC and decoded when it loads). Tested on an MPC Live II
 (MPC OS 3.10). The OS 2.x and Gen2 builds haven't been tried on those units yet, so reports are welcome in Issues.
 
 ## Pages
@@ -109,7 +110,7 @@ The skin artwork is pre-rendered and committed. To change the design, edit `vst/
 ## Layout
 - `vst/`: the plugin: `engine.c` (two sound slots and the effects), `make_presets.py` (writes `presets.json`), `params.json` (parameter order is fixed; saved
   projects depend on it; new parameters go at the end), `skin/make_skin.py` (all skin artwork and `layout.conf`)
-- `vst/data/`: the prepared samples the plugin ships with (169 MB, CC0; made by `samples/prepare.py`)
+- `vst/data/`: the prepared samples the plugin ships with (125 MB of lossless FLAC, CC0; made by `samples/prepare.py`)
 - `tests/sdtest/`: SD card access test plugin
 - `samples/`: fetch the CC0 sources, trim them (`trim.sh`) and prepare them for the engine (`prepare.py`: pitch,
   seamless loops, levels)
