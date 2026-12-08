@@ -34,7 +34,7 @@ jobs:
       build: '"$MPC_VST/tools/build_port.sh" vst/vst.json all'
       host_test: '"$MPC_VST/tools/test_port.sh" vst/vst.json'
       extra: vst/data:samples
-      about: 'OxZygen: two sound slots (voices, winds, brass, strings, bells, synth, air), filter, lo-fi, drive, delay, reverb, sub, sequencer; 400 presets'
+      about: 'OxZygen: two sound slots (voices, winds, brass, strings, bells, keys, pads, world, synth, air), filter, lo-fi, drive, delay, reverb, sub, sequencer, pad pressure; 400 presets'
       plugin_id: oxzygen
       license: MIT
       dry_run: ${{ inputs.dry_run }}
