@@ -932,13 +932,17 @@ def render_art():
             _box(folder, "star_on.png", _star_icon, True, _hex_rgb(th_["acc"]))
             _box(folder, "filter_off.png", _funnel_icon, None, head)
             _box(folder, "filter_on.png", _funnel_icon, True, _hex_rgb(th_["acc"]))
-            # the star is a one-cell tile (it lights the way a bank tile does); MPC flattens a tile's picture onto a solid
-            # colour, so its pictures carry the top bar they sit on
+            # the star is a 2-frame meter (off, lit) over a tap pad, as Sonix's favourite star: MPC redraws a meter by itself,
+            # so it lights on the tap. Its frames carry the top bar they sit on (MPC flattens pictures)
             bar = Image.open(os.path.join(folder, "bg_browse.png")).convert("RGBA").crop(
                 (STAR_X - BTN_W // 2, HEAD_Y - Y0 - BTN_H // 2, STAR_X + BTN_W // 2, HEAD_Y - Y0 + BTN_H // 2))
             for st in ("off", "on"):
                 t = bar.copy(); t.alpha_composite(Image.open(os.path.join(folder, "star_%s.png" % st)).convert("RGBA"))
                 t.convert("RGB").save(os.path.join(folder, "star_tile_%s.png" % st))
+            strip = Image.new("RGB", (BTN_W, 2 * BTN_H))
+            for k, st in enumerate(("off", "on")):
+                strip.paste(Image.open(os.path.join(folder, "star_tile_%s.png" % st)), (0, k * BTN_H))
+            strip.save(os.path.join(folder, "star_meter.png"))
         b.close()
     os.remove(tmp)
 
@@ -1027,9 +1031,8 @@ def write_layout():
         'knob cx=%d cy=%d r=%d label="-" key=br_none strip=art/clear%d.png ns=0 vs=0 bw=%d%s'
         % (ROW_BOX[0] + 18 + 40, hy, BR_R, BR_R, 2 * BR_R + 10, wh),
         # the star: a tap toggles the loaded preset in or out of STARRED; lit when it is starred
-        'list x=%d y=%d w=%d h=%d key=star cols=1 rows=1 tap=no th=%d gap=0 tsize=10 tcolor=%s img=%s img_on=%s%s'
-        % (STAR_X - BTN_W // 2, HEAD_Y - BTN_H // 2, BTN_W, BTN_H, BTN_H, th["txt"].lstrip("#"),
-           art("star_tile_off.png", th), art("star_tile_on.png", th), wh),
+        'meter cx=%d cy=%d w=%d h=%d key=br_star strip=%s frames=2%s'
+        % (STAR_X, HEAD_Y, BTN_W, BTN_H, art("star_meter.png", th), wh),
         # the filter, beside the star: lit when on, and the list shows only the starred presets
         'button cx=%d cy=%d w=%d h=%d label="" key=br_filter img=%s img_on=%s%s'
         % (STAR_X + 66, HEAD_Y, BTN_W, BTN_H, art("filter_off.png", th), art("filter_on.png", th), wh),
@@ -1119,7 +1122,7 @@ def check_keys():
            ["%s_%s" % (x, c.lower()) for x in "ab" for c in CATS[1:]] + \
            ["p_name", "p_prev", "p_next", "b_head", "b_page", "pg_prev", "pg_next"] + \
            ["cat_%d" % i for i in range(1, NCAT + 1)] + ["row_%d" % i for i in range(1, 25)] + \
-           ["cpick_%d" % i for i in range(1, NCAT + 1)] + ["star_1", "stpick"] + ["rpick_%d" % i for i in range(1, 25)]
+           ["cpick_%d" % i for i in range(1, NCAT + 1)] + ["stpick"] + ["rpick_%d" % i for i in range(1, 25)]
     missing = [k for k in used if k not in keys]
     if missing:
         raise SystemExit("make_skin: keys not in params.json: %s" % ", ".join(missing))
