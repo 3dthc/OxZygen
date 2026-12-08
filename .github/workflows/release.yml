@@ -29,11 +29,12 @@ jobs:
       tag: oxzygen-v${{ inputs.version }}
       version: ${{ inputs.version }}
       tools_ref: c4bef5d35b009f0603cf2326c4ab425932628483
+      user_data: user          # the shared stars (user/favorites.txt): an upgrade keeps them
       vst_dir: vst
       build: '"$MPC_VST/tools/build_port.sh" vst/vst.json all'
       host_test: '"$MPC_VST/tools/test_port.sh" vst/vst.json'
       extra: vst/data:samples
-      about: 'OxZygen: two sound slots (voices, winds, brass, strings, bells, synth, air), filter, lo-fi, drive, delay, reverb, sub; 220 presets'
+      about: 'OxZygen: two sound slots (voices, winds, brass, strings, bells, synth, air), filter, lo-fi, drive, delay, reverb, sub, sequencer; 400 presets'
       plugin_id: oxzygen
       license: MIT
       dry_run: ${{ inputs.dry_run }}

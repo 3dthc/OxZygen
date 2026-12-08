@@ -32,6 +32,8 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <strings.h>
+#include <sys/stat.h>
 #include "engine.h"
 #include "params.h"
 #include "presets_tab.h"
@@ -345,6 +347,7 @@ typedef struct {
     float energy, orb_t;
     int orb_phase, orb_frame;
     unsigned rev;
+    int fav_gen;                     /* the shared stars' g_fav_gen this instance last mirrored */
     /* presets and the BROWSE page */
     int view;                 /* the category listed: 0 = ALL, 1..NBCAT = PRESET_CAT + 1 */
     int page;                 /* the page of that list shown */
@@ -395,7 +398,7 @@ static void init_idx(void) {
     X(br_cat); X(br_preset); X(br_none);
     X(preset); X(p_name); X(p_prev); X(p_next); X(b_head); X(b_page); X(pg_prev); X(pg_next);
 #undef X
-    for (int c = 0; c <= NBCAT; c++) { char k[16]; snprintf(k, sizeof k, c < 14 ? "cat_%d" : "catw_%d", c < 14 ? c + 1 : c - 13); I_catk[c] = idx_of(k);   /* SEQUENCES and SOUNDSCAPES: full-width tiles */
+    for (int c = 0; c <= NBCAT; c++) { char k[16]; snprintf(k, sizeof k, "cat_%d", c + 1); I_catk[c] = idx_of(k);   /* SEQUENCES and SOUNDSCAPES: full-width tiles */
         snprintf(k, sizeof k, "cpick_%d", c + 1); I_cpk[c] = idx_of(k); }
     I_cat13 = idx_of("cat_13"); I_cat14 = idx_of("cat_14"); I_br_star = idx_of("br_star"); I_star1 = idx_of("star_1"); I_stpick = idx_of("stpick"); I_ftpick = idx_of("ftpick"); I_br_filter = idx_of("br_filter"); for (int k = 0; k < NFAV; k++) { char fk[12]; snprintf(fk, sizeof fk, "fav_%d", k); I_fav[k] = idx_of(fk); }
     I_cat1 = I_catk[0]; I_row1 = idx_of("row_1"); I_cpick1 = idx_of("cpick_1"); I_rpick1 = idx_of("rpick_1");
@@ -597,12 +600,71 @@ static int starred(const oxz_t *s, int p) {   /* the star of preset p: its bit i
     if (w < 0 || w >= NFAV || I_fav[w] < 0) return 0;
     return ((int)(s->val[I_fav[w]] + 0.5f) >> b) & 1;
 }
+/* Stars belong to the MPC, not to one project (as in Sonix): every OxZygen shares one list, kept in
+ * <plugin folder>/user/favorites.txt (one preset name a line; the release declares user/ as user data, so an upgrade
+ * keeps it). The fav_N parameters mirror the list into each project; a project saved before the shared list adds its
+ * stars to it once (no favorites.txt yet), after that the list wins. */
+static pthread_mutex_t g_fav_mx = PTHREAD_MUTEX_INITIALIZER;
+static unsigned char g_fav[NPRESET];
+static int g_fav_loaded, g_fav_migrate;
+static volatile int g_fav_gen = 1;                /* bumped on every change, so open instances refresh */
+static char g_fav_path[1100];
+
+static void fav_save_locked(void) {
+    char tmp[1110], dir[1100];
+    snprintf(tmp, sizeof tmp, "%s.new", g_fav_path);
+    snprintf(dir, sizeof dir, "%s", g_fav_path);
+    char *slash = strrchr(dir, '/');
+    if (slash) { *slash = 0; mkdir(dir, 0755); }   /* user/ on first use */
+    FILE *f = fopen(tmp, "w");
+    if (!f) return;                                /* a read-only place: the list still lives in memory and projects */
+    int ok = 1;
+    for (int i = 0; i < NPRESET; i++) if (g_fav[i] && fprintf(f, "%s\n", PRESET_NAME[i]) < 0) ok = 0;
+    if (fclose(f) != 0) ok = 0;
+    if (ok) rename(tmp, g_fav_path); else remove(tmp);
+}
+static void fav_load(const char *data_dir) {
+    pthread_mutex_lock(&g_fav_mx);
+    if (!g_fav_loaded) {
+        g_fav_loaded = 1;
+        snprintf(g_fav_path, sizeof g_fav_path, "%s/../user/favorites.txt", data_dir ? data_dir : ".");
+        FILE *f = fopen(g_fav_path, "r");
+        char line[160];
+        while (f && fgets(line, sizeof line, f)) {
+            line[strcspn(line, "\r\n")] = 0;
+            for (int i = 0; i < NPRESET; i++) if (!strcasecmp(line, PRESET_NAME[i])) g_fav[i] = 1;
+        }
+        g_fav_migrate = f == NULL;
+        if (f) fclose(f);
+        g_fav_gen++;
+    }
+    pthread_mutex_unlock(&g_fav_mx);
+}
+static void fav_mirror(oxz_t *s) {   /* the shared list -> this instance's fav_N */
+    for (int w = 0; w < NFAV; w++) {
+        if (I_fav[w] < 0) continue;
+        int v = 0;
+        for (int b = 0; b < FAV_BITS && w * FAV_BITS + b < NPRESET; b++) if (g_fav[w * FAV_BITS + b]) v |= 1 << b;
+        s->val[I_fav[w]] = (float)v;
+    }
+    s->fav_gen = g_fav_gen;
+}
+static void fav_project(oxz_t *s) {   /* a project's fav_N arrived: its stars join the list only before there is a file */
+    pthread_mutex_lock(&g_fav_mx);
+    int changed = 0;
+    for (int p = 0; g_fav_migrate && p < NPRESET; p++)
+        if (starred(s, p) && !g_fav[p]) { g_fav[p] = 1; changed = 1; }
+    if (changed) { fav_save_locked(); g_fav_gen++; }
+    pthread_mutex_unlock(&g_fav_mx);
+    fav_mirror(s);
+}
 static void set_starred(oxz_t *s, int p, int on) {
-    int w = p / FAV_BITS, b = p % FAV_BITS;
-    if (w < 0 || w >= NFAV || I_fav[w] < 0) return;
-    int v = (int)(s->val[I_fav[w]] + 0.5f);
-    v = on ? (v | (1 << b)) : (v & ~(1 << b));
-    s->val[I_fav[w]] = (float)v;
+    if (p < 0 || p >= NPRESET) return;
+    pthread_mutex_lock(&g_fav_mx);
+    g_fav_migrate = 0;                             /* the list is the user's own from here on */
+    if (g_fav[p] != (on != 0)) { g_fav[p] = on != 0; fav_save_locked(); g_fav_gen++; }
+    pthread_mutex_unlock(&g_fav_mx);
+    fav_mirror(s);
 }
 /* the presets the list holds, in order: every one (ALL) or one category's; with the filter on, only the starred ones */
 static int members(const oxz_t *s, int *out) {
@@ -807,6 +869,8 @@ static void *create(const char *data_dir) {
     s->sub_target = -1;
     s->quiet_until = wall_s() + QUIET_S;      /* MPC puts a project's values back right after it opens the plugin */
     s->view = -1;
+    fav_load(data_dir);
+    fav_mirror(s);
     follow(s);
     read_slots(s);
     pthread_mutex_lock(&g_lock);
@@ -1156,6 +1220,7 @@ static void set_param(void *inst, const char *key, const char *val) {
             p = e + 1;
         }
         if (!has_preset) s->val[I_preset] = (float)match_preset(s);   /* a project saved before the browser */
+        fav_project(s);
         s->quiet_until = wall_s() + QUIET_S;
         s->view = -1;
         follow(s);
@@ -1166,6 +1231,7 @@ static void set_param(void *inst, const char *key, const char *val) {
     if (i < 0) return;
     float x = (float)atof(val);
     if (x != x) return;
+    for (int w = 0; w < NFAV; w++) if (i == I_fav[w]) { s->val[i] = x; fav_project(s); sync_browse(s); s->rev++; return; }
     if (i == I_orb) { s->energy = fminf(1.0f, s->energy + 0.6f); s->rev++; return; }   /* a tap on the orb */
     if (i == I_preset) { int pr = (int)(x + 0.5f); if (pr != cur_preset(s)) apply_preset(s, pr); return; }
     if (is_pad(i)) { pad(s, i, x); return; }
@@ -1866,6 +1932,7 @@ static void render(void *inst, int16_t *out, int frames) {
             s->stop_req = 0;
         }
     }
+    if (s->fav_gen != g_fav_gen) { fav_mirror(s); sync_browse(s); s->rev++; }   /* another OxZygen changed the stars */
     read_slots(s);
     sequencer(s, frames);
     float rel_secs = 0.12f + 5.5f * powf(P(release), 1.6f);  /* Release: 0.12 s .. 5.6 s */
