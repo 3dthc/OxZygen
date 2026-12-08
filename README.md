@@ -25,7 +25,7 @@ atmospheric strings, bells, Juno-style synths, soundscapes and textures, inside 
   (tempo-synced patterns) and SOUNDSCAPES (textures, soundscapes, FX); gothic horror and classical colours throughout
 - Sequencer, on its own SEQ page: PATTERN (Up, Down, Up-Down, Random, Chord, Pulse, Broken), RATE, GATE, OCTAVES, HOLD, SWING and ACCENT,
   locked to MPC's tempo
-- FX 2 (on the FX tab): Decay, Sustain, vibrato depth/rate, filter resonance and sweep, and the synth's wave, detune, sub and
+- FX 2 (tap FX again): Decay, Sustain, vibrato depth/rate, filter resonance and sweep, and the synth's wave, detune, sub and
   filter envelope
 - Favourites: the ★ beside BROWSE stars the loaded preset; the filter beside it lists only starred presets; stars are shared by every OxZygen on the device (`user/favorites.txt`, kept on upgrade)
 - Browse page Q-Links: Q-Link 1 steps through the categories, Q-Link 2 through that category's presets (one click per step)
