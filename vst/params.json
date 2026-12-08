@@ -111,7 +111,11 @@
     "Ocarina",
     "Sax",
     "Clarinet",
-    "Oboe"
+    "Oboe",
+    "Bassoon",
+    "Piccolo",
+    "Recorder",
+    "Tenor Sax"
    ],
    "default": "Flute",
    "refresh_display": true
@@ -122,7 +126,8 @@
    "options": [
     "Horn",
     "Mute Trumpet",
-    "Trombone"
+    "Trombone",
+    "Tuba"
    ],
    "default": "Horn",
    "refresh_display": true
@@ -133,7 +138,9 @@
    "options": [
     "Sustain",
     "Tremolo",
-    "Guitar"
+    "Guitar",
+    "Fiddle",
+    "Double Bass"
    ],
    "default": "Sustain",
    "refresh_display": true
@@ -146,7 +153,8 @@
     "Tubular",
     "Vibes",
     "Bowed Vibes",
-    "Glass"
+    "Glass",
+    "Hand Bells"
    ],
    "default": "Church",
    "refresh_display": true
@@ -222,7 +230,18 @@
     "Shehnai",
     "Balafon",
     "Frame Drum",
-    "Gong"
+    "Gong",
+    "Bassoon",
+    "Piccolo",
+    "Recorder",
+    "Tenor Sax",
+    "Tuba",
+    "Fiddle",
+    "Double Bass",
+    "Harpsichord",
+    "Organ",
+    "Hand Bells",
+    "Didgeridoo"
    ],
    "default": "Choir",
    "live": true
@@ -312,7 +331,11 @@
     "Ocarina",
     "Sax",
     "Clarinet",
-    "Oboe"
+    "Oboe",
+    "Bassoon",
+    "Piccolo",
+    "Recorder",
+    "Tenor Sax"
    ],
    "default": "Flute",
    "refresh_display": true
@@ -323,7 +346,8 @@
    "options": [
     "Horn",
     "Mute Trumpet",
-    "Trombone"
+    "Trombone",
+    "Tuba"
    ],
    "default": "Horn",
    "refresh_display": true
@@ -334,7 +358,9 @@
    "options": [
     "Sustain",
     "Tremolo",
-    "Guitar"
+    "Guitar",
+    "Fiddle",
+    "Double Bass"
    ],
    "default": "Sustain",
    "refresh_display": true
@@ -347,7 +373,8 @@
     "Tubular",
     "Vibes",
     "Bowed Vibes",
-    "Glass"
+    "Glass",
+    "Hand Bells"
    ],
    "default": "Church",
    "refresh_display": true
@@ -423,7 +450,18 @@
     "Shehnai",
     "Balafon",
     "Frame Drum",
-    "Gong"
+    "Gong",
+    "Bassoon",
+    "Piccolo",
+    "Recorder",
+    "Tenor Sax",
+    "Tuba",
+    "Fiddle",
+    "Double Bass",
+    "Harpsichord",
+    "Organ",
+    "Hand Bells",
+    "Didgeridoo"
    ],
    "default": "Off",
    "live": true
@@ -2048,7 +2086,106 @@
     "K401",
     "K402",
     "K403",
-    "K404"
+    "K404",
+    "K405",
+    "K406",
+    "K407",
+    "K408",
+    "K409",
+    "K410",
+    "K411",
+    "K412",
+    "K413",
+    "K414",
+    "K415",
+    "K416",
+    "K417",
+    "K418",
+    "K419",
+    "K420",
+    "K421",
+    "K422",
+    "K423",
+    "K424",
+    "K425",
+    "K426",
+    "K427",
+    "K428",
+    "K429",
+    "K430",
+    "K431",
+    "K432",
+    "K433",
+    "K434",
+    "K435",
+    "K436",
+    "K437",
+    "K438",
+    "K439",
+    "K440",
+    "K441",
+    "K442",
+    "K443",
+    "K444",
+    "K445",
+    "K446",
+    "K447",
+    "K448",
+    "K449",
+    "K450",
+    "K451",
+    "K452",
+    "K453",
+    "K454",
+    "K455",
+    "K456",
+    "K457",
+    "K458",
+    "K459",
+    "K460",
+    "K461",
+    "K462",
+    "K463",
+    "K464",
+    "K465",
+    "K466",
+    "K467",
+    "K468",
+    "K469",
+    "K470",
+    "K471",
+    "K472",
+    "K473",
+    "K474",
+    "K475",
+    "K476",
+    "K477",
+    "K478",
+    "K479",
+    "K480",
+    "K481",
+    "K482",
+    "K483",
+    "K484",
+    "K485",
+    "K486",
+    "K487",
+    "K488",
+    "K489",
+    "K490",
+    "K491",
+    "K492",
+    "K493",
+    "K494",
+    "K495",
+    "K496",
+    "K497",
+    "K498",
+    "K499",
+    "K500",
+    "K501",
+    "K502",
+    "K503"
    ],
    "default": "K0",
    "live": true
@@ -2461,7 +2598,106 @@
     "K401",
     "K402",
     "K403",
-    "K404"
+    "K404",
+    "K405",
+    "K406",
+    "K407",
+    "K408",
+    "K409",
+    "K410",
+    "K411",
+    "K412",
+    "K413",
+    "K414",
+    "K415",
+    "K416",
+    "K417",
+    "K418",
+    "K419",
+    "K420",
+    "K421",
+    "K422",
+    "K423",
+    "K424",
+    "K425",
+    "K426",
+    "K427",
+    "K428",
+    "K429",
+    "K430",
+    "K431",
+    "K432",
+    "K433",
+    "K434",
+    "K435",
+    "K436",
+    "K437",
+    "K438",
+    "K439",
+    "K440",
+    "K441",
+    "K442",
+    "K443",
+    "K444",
+    "K445",
+    "K446",
+    "K447",
+    "K448",
+    "K449",
+    "K450",
+    "K451",
+    "K452",
+    "K453",
+    "K454",
+    "K455",
+    "K456",
+    "K457",
+    "K458",
+    "K459",
+    "K460",
+    "K461",
+    "K462",
+    "K463",
+    "K464",
+    "K465",
+    "K466",
+    "K467",
+    "K468",
+    "K469",
+    "K470",
+    "K471",
+    "K472",
+    "K473",
+    "K474",
+    "K475",
+    "K476",
+    "K477",
+    "K478",
+    "K479",
+    "K480",
+    "K481",
+    "K482",
+    "K483",
+    "K484",
+    "K485",
+    "K486",
+    "K487",
+    "K488",
+    "K489",
+    "K490",
+    "K491",
+    "K492",
+    "K493",
+    "K494",
+    "K495",
+    "K496",
+    "K497",
+    "K498",
+    "K499",
+    "K500",
+    "K501",
+    "K502",
+    "K503"
    ],
    "default": "K0",
    "live": true
@@ -2582,7 +2818,9 @@
    "options": [
     "Piano",
     "E-Piano",
-    "Harp"
+    "Harp",
+    "Harpsichord",
+    "Organ"
    ],
    "default": "Piano",
    "refresh_display": true
@@ -2607,7 +2845,9 @@
    "options": [
     "Piano",
     "E-Piano",
-    "Harp"
+    "Harp",
+    "Harpsichord",
+    "Organ"
    ],
    "default": "Piano",
    "refresh_display": true
@@ -2645,7 +2885,7 @@
    "key": "br_cat",
    "name": "BANK",
    "min": 0,
-   "max": 13,
+   "max": 15,
    "display": "int",
    "qlink_ticks": 5,
    "dynamic_display": true
@@ -2821,7 +3061,8 @@
     "Shehnai",
     "Balafon",
     "Frame Drum",
-    "Gong"
+    "Gong",
+    "Didgeridoo"
    ],
    "default": "Sitar",
    "refresh_display": true
@@ -2834,7 +3075,8 @@
     "Shehnai",
     "Balafon",
     "Frame Drum",
-    "Gong"
+    "Gong",
+    "Didgeridoo"
    ],
    "default": "Sitar",
    "refresh_display": true
@@ -2859,6 +3101,172 @@
    "min": 0.0,
    "max": 524287.0,
    "default": 0.0
+  },
+  {
+   "key": "cat_15",
+   "name": "Category 15",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "cpick_15",
+   "name": "Category Pad 15",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5
+  },
+  {
+   "key": "cat_16",
+   "name": "Category 16",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "cpick_16",
+   "name": "Category Pad 16",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5
+  },
+  {
+   "key": "fav_14",
+   "name": "Starred 14",
+   "min": 0.0,
+   "max": 524287.0,
+   "default": 0.0
+  },
+  {
+   "key": "fav_15",
+   "name": "Starred 15",
+   "min": 0.0,
+   "max": 524287.0,
+   "default": 0.0
+  },
+  {
+   "key": "fav_16",
+   "name": "Starred 16",
+   "min": 0.0,
+   "max": 524287.0,
+   "default": 0.0
+  },
+  {
+   "key": "fav_17",
+   "name": "Starred 17",
+   "min": 0.0,
+   "max": 524287.0,
+   "default": 0.0
+  },
+  {
+   "key": "fav_18",
+   "name": "Starred 18",
+   "min": 0.0,
+   "max": 524287.0,
+   "default": 0.0
+  },
+  {
+   "key": "fav_19",
+   "name": "Starred 19",
+   "min": 0.0,
+   "max": 524287.0,
+   "default": 0.0
+  },
+  {
+   "key": "fav_20",
+   "name": "Starred 20",
+   "min": 0.0,
+   "max": 524287.0,
+   "default": 0.0
+  },
+  {
+   "key": "fav_21",
+   "name": "Starred 21",
+   "min": 0.0,
+   "max": 524287.0,
+   "default": 0.0
+  },
+  {
+   "key": "seq",
+   "name": "Sequence",
+   "options": [
+    "Off",
+    "Up",
+    "Down",
+    "Up-Down",
+    "Random",
+    "Chord",
+    "Pulse",
+    "Broken"
+   ],
+   "default": "Off"
+  },
+  {
+   "key": "seq_rate",
+   "name": "Sequence Rate",
+   "options": [
+    "1/4",
+    "1/8",
+    "1/8T",
+    "1/16",
+    "1/16T",
+    "1/32"
+   ],
+   "default": "1/16"
+  },
+  {
+   "key": "seq_gate",
+   "name": "Sequence Gate",
+   "min": 5,
+   "max": 100,
+   "default": 60,
+   "display": "int"
+  },
+  {
+   "key": "seq_oct",
+   "name": "Sequence Octaves",
+   "min": 1,
+   "max": 3,
+   "default": 1,
+   "display": "int"
+  },
+  {
+   "key": "sq_prev",
+   "name": "Sequence Prev",
+   "momentary": true
+  },
+  {
+   "key": "sq_next",
+   "name": "Sequence Next",
+   "momentary": true
+  },
+  {
+   "key": "sq_name",
+   "name": "Sequence Name",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "sr_prev",
+   "name": "Sequence Rate Prev",
+   "momentary": true
+  },
+  {
+   "key": "sr_next",
+   "name": "Sequence Rate Next",
+   "momentary": true
+  },
+  {
+   "key": "sr_name",
+   "name": "Sequence Rate Name",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "display": "string"
   }
  ],
  "sections": [
