@@ -25,7 +25,7 @@ atmospheric strings, bells, Juno-style synths, soundscapes and textures, inside 
   (tempo-synced patterns) and SOUNDSCAPES (textures, soundscapes, FX); gothic horror and classical colours throughout
 - Sequencer, on its own SEQ page: PATTERN (Up, Down, Up-Down, Random, Chord, Pulse, Broken), RATE, GATE, OCTAVES, HOLD, SWING and ACCENT,
   locked to MPC's tempo
-- FX 2 (tap FX again): Decay, Sustain, vibrato depth/rate, filter resonance and sweep, and the synth's wave, detune, sub and
+- FX 2 (tap FX again): Decay, Sustain, vibrato depth/rate, pad pressure (aftertouch), filter resonance and sweep, and the synth's wave, detune, sub and
   filter envelope
 - Favourites: the ★ beside BROWSE stars the loaded preset; the filter beside it lists only starred presets; stars are shared by every OxZygen on the device (`user/favorites.txt`, kept on upgrade)
 - Browse page Q-Links: Q-Link 1 steps through the categories, Q-Link 2 through that category's presets (one click per step)
@@ -45,7 +45,7 @@ atmospheric strings, bells, Juno-style synths, soundscapes and textures, inside 
 2. Install it with your MPC plugin manager, or unzip it and follow `INSTALL.md` inside.
 3. On the MPC, add a plugin track and pick **OxZygen**. Presets are in the PRESET menu, grouped by tag.
 
-Needs about 125 MB free on the internal drive; OxZygen uses about 275 MB of RAM once loaded (the samples are stored
+Needs about 130 MB free on the internal drive; OxZygen uses about 275 MB of RAM once loaded (the samples are stored
 as lossless FLAC and decoded when it loads). Tested on an MPC Live II
 (MPC OS 3.10). The OS 2.x and Gen2 builds haven't been tried on those units yet, so reports are welcome in Issues.
 
@@ -112,7 +112,7 @@ The skin artwork is pre-rendered and committed. To change the design, edit `vst/
 ## Layout
 - `vst/`: the plugin: `engine.c` (two sound slots and the effects), `make_presets.py` (writes `presets.json`), `params.json` (parameter order is fixed; saved
   projects depend on it; new parameters go at the end), `skin/make_skin.py` (all skin artwork and `layout.conf`)
-- `vst/data/`: the prepared samples the plugin ships with (125 MB of lossless FLAC, CC0; made by `samples/prepare.py`)
+- `vst/data/`: the prepared samples the plugin ships with (128 MB of lossless FLAC, CC0; made by `samples/prepare.py`)
 - `tests/sdtest/`: SD card access test plugin
 - `samples/`: fetch the CC0 sources, trim them (`trim.sh`) and prepare them for the engine (`prepare.py`: pitch,
   seamless loops, levels)
