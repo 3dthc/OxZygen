@@ -41,17 +41,21 @@ SRC2 = sys.argv[3] if len(sys.argv) > 3 else os.path.join(HERE, "sources")
 SR = 44100
 MAX_LEN = {"harmonica": 4.0, "flute": 3.2, "ocarina": 3.2, "sax": 3.2, "choir": 3.0,   # seconds kept up to the loop end
            "horn": 3.0, "mtrumpet": 3.0, "trombone": 3.0, "clarinet": 3.0, "oboe": 3.0,
-           "strings": 3.4, "trem": 3.0, "bowedvibes": 4.0, "glass": 4.0, "shanai": 3.0}
+           "strings": 3.4, "trem": 3.0, "bowedvibes": 4.0, "glass": 4.0, "shanai": 3.0,
+           "bassoon": 3.0, "piccolo": 3.0, "recorder": 3.0, "tenorsax": 3.0, "tuba": 3.0, "fiddle": 3.4, "dbass": 3.4,
+           "organ": 3.0, "didgeridoo": 4.0}
 ONESHOT = {"mbira": 4.0, "dantranh": 4.0, "tubular": 6.0, "vibes": 4.5,                             # struck: seconds kept, no loop
            "glock": 3.0, "chimes": 4.0, "kalimba": 3.0, "marimba": 2.5, "harp": 4.5, "epiano": 3.5, "piano": 4.5,
-           "guitar": 5.0, "sitar": 5.0, "balafon": 2.5, "framedrum": 3.0, "gong": 8.0}
-NEW_076 = {"glock", "chimes", "kalimba", "marimba", "harp", "epiano", "piano", "guitar", "sitar", "balafon", "framedrum", "gong"}   # added in 0.7.6 (keys and mallets)
+           "guitar": 5.0, "sitar": 5.0, "balafon": 2.5, "framedrum": 3.0, "gong": 8.0, "harpsichord": 4.0, "handbells": 6.0}
+NEW_076 = {"glock", "chimes", "kalimba", "marimba", "harp", "epiano", "piano", "guitar", "sitar", "balafon", "framedrum", "gong", "harpsichord", "handbells"}   # added in 0.7.6 (keys and mallets)
 THIN = {"piano": 2, "chimes": 2}   # keep every nth note (the source is sampled closer than the plugin needs)
 TARGET_RMS = {"harmonica": 0.16, "mbira": 0.15, "dantranh": 0.15, "flute": 0.16, "ocarina": 0.14, "sax": 0.16, "choir": 0.15,
               "horn": 0.16, "mtrumpet": 0.15, "trombone": 0.16, "clarinet": 0.16, "oboe": 0.15,
               "strings": 0.15, "trem": 0.15, "bowedvibes": 0.14, "glass": 0.13, "tubular": 0.14, "vibes": 0.15,
               "glock": 0.15, "chimes": 0.15, "kalimba": 0.15, "marimba": 0.15, "harp": 0.15, "epiano": 0.15, "piano": 0.15,
-              "guitar": 0.15, "sitar": 0.15, "shanai": 0.15, "balafon": 0.15, "framedrum": 0.15, "gong": 0.15}
+              "guitar": 0.15, "sitar": 0.15, "shanai": 0.15, "balafon": 0.15, "framedrum": 0.15, "gong": 0.15,
+              "bassoon": 0.16, "piccolo": 0.15, "recorder": 0.15, "tenorsax": 0.16, "tuba": 0.16, "fiddle": 0.15, "dbass": 0.16,
+              "harpsichord": 0.15, "organ": 0.14, "handbells": 0.14, "didgeridoo": 0.16}
 NO_DETECT = {"tubular", "framedrum", "gong"}       # inharmonic: the heard pitch is not the fundamental, so trust the file names
 FORCED_OFFSET = {"tubular": 12}   # ...but VCSL names every instrument an octave low (vibes, bowed vibes and glasses measure +12)
 
@@ -104,6 +108,27 @@ EXTRA = [
     ("balafon", "f", "vcsl/Idiophones/Struck Idiophones/Balafon/Soft Mallet", r"EthnicXylo_softM_([A-G]#?\d)_vl3_rr1_Mid"),
     ("framedrum", "std", "named/framedrum", r"framedrum_([A-G]#?\d)\."),
     ("gong", "std", "named/gong", r"gong_([A-G]#?\d)\."),
+    # 0.8.3, the classical and world round (all CC0): bassoon, piccolo, solo violin (Fiddle), solo double bass, tuba (VSCO 2 CE);
+    # baroque recorders (alto, then tenor below and soprano above), tenor sax, English harpsichord, pipe organ, Nepalese hand
+    # bells and didgeridoo (VCSL; the bells and the didgeridoo drone staged under their measured notes)
+    ("bassoon", "p", "vsco2ce/Woodwinds/Bassoon/sus", r"PSBassoon_([A-G]#?\d)_v1_1"),
+    ("bassoon", "f", "vsco2ce/Woodwinds/Bassoon/sus", r"PSBassoon_([A-G]#?\d)_v2_1"),
+    ("piccolo", "std", "vsco2ce/Woodwinds/Piccolo/Sus", r"piccolo_([A-G]#?\d)_sustain1"),
+    ("recorder", "std", "vcsl/Aerophones/Edge-blown Aerophones/Baroque Alto Recorder/Sustain", r"AltRecorder_Sus_([A-G]#?\d)_rr1_Main"),
+    ("recorder", "std", "vcsl/Aerophones/Edge-blown Aerophones/Baroque Tenor Recorder/Sustain", r"TenRecorder_Sus_([A-G]#?\d)_rr1_Main"),
+    ("recorder", "std", "vcsl/Aerophones/Edge-blown Aerophones/Baroque Soprano Recorder/Sustain", r"SopRecorder_Sus_([A-G]#?\d)_rr1_Main"),
+    ("tenorsax", "p", "vcsl/Aerophones/Reed Aerophones/Tenor Saxophone/Non-Vibrato", r"BrettTenor_NV_Main_([A-G]#?\d)_vl2_rr1"),
+    ("tenorsax", "f", "vcsl/Aerophones/Reed Aerophones/Tenor Saxophone/Non-Vibrato", r"BrettTenor_NV_Main_([A-G]#?\d)_vl3_rr1"),
+    ("tuba", "p", "vsco2ce/Brass/Tuba/sus", r"Tuba3_sus_([A-G]#?\d)_v1_rr1_Mid"),
+    ("tuba", "f", "vsco2ce/Brass/Tuba/sus", r"Tuba3_sus_([A-G]#?\d)_v3_rr1_Mid"),
+    ("fiddle", "p", "vsco2ce/Strings/Solo Violin/Arco Vib", r"LLVln_ArcoVib_([A-G]#?\d)_p"),
+    ("fiddle", "f", "vsco2ce/Strings/Solo Violin/Arco Vib", r"LLVln_ArcoVib_([A-G]#?\d)_f"),
+    ("dbass", "p", "vsco2ce/Strings/Solo Contrabass/SusVib", r"BKCtbss_SusVib_([A-G]#?\d)_v1_rr1"),
+    ("dbass", "f", "vsco2ce/Strings/Solo Contrabass/SusVib", r"BKCtbss_SusVib_([A-G]#?\d)_v3_rr1"),
+    ("harpsichord", "std", "vcsl/Chordophones/Zithers/Harpsichord, English/Sustains/Normal", r"ZuckermannKitHarpsi_Normal_Sus_([A-G]#?\d)_rr1"),
+    ("organ", "std", "vcsl/Aerophones/Edge-blown Aerophones/Pipe Organ/Quiet", r"NT5_Man3Quiet_([A-G]#?\d)_rr1"),
+    ("handbells", "std", "named/handbells", r"handbells_([A-G]#?\d)\."),
+    ("didgeridoo", "std", "named/didgeridoo", r"didgeridoo_([A-G]#?\d)\."),
 ]
 NOTE = {"c": 0, "d": 2, "e": 4, "f": 5, "g": 7, "a": 9, "b": 11}
 
