@@ -42,6 +42,7 @@
     "param": "preset"
   },
   "tile": "tile.png",
+  "tile_preset": false,
   "xpl_category": "engine",
   "xpl_name": "^[A-Z]{2,5} (?P<name>.+)$"
 }
