@@ -254,6 +254,7 @@ typedef struct {
 static inline float rd_frac(const float *buf, int n, int wp, float delay) {
     float p = (float)wp - delay;
     if (p < 0) p += n;
+    if (p >= n) p = 0;            /* a hair below 0 rounds up to n itself */
     int i = (int)p, j = i + 1 < n ? i + 1 : 0;
     float fr = p - i;
     return buf[i] + (buf[j] - buf[i]) * fr;
@@ -1913,6 +1914,7 @@ static void lofi_block(oxz_t *s, float *L, float *R, int frames) {
         s->lf_buf[0][s->lf_w] = L[f]; s->lf_buf[1][s->lf_w] = R[f];
         float d = wow * (1.6f + sinf(s->lf_ph) + 0.25f * sinf(s->lf_ph2));
         float rp = (float)s->lf_w - d; if (rp < 0) rp += LF_MAX;
+        if (rp >= LF_MAX) rp = 0;                                  /* a hair below 0 rounds up to LF_MAX itself */
         int i = (int)rp, j = i + 1 < LF_MAX ? i + 1 : 0; float fr = rp - i;
         float l = s->lf_buf[0][i] + (s->lf_buf[0][j] - s->lf_buf[0][i]) * fr;
         float r = s->lf_buf[1][i] + (s->lf_buf[1][j] - s->lf_buf[1][i]) * fr;
@@ -1957,6 +1959,7 @@ static void delay_block(oxz_t *s, float *L, float *R, int frames) {
         s->dly_time += (target - s->dly_time) * 0.0004f;           /* glide, no zipper on time changes */
         float rp = (float)s->dly_w - s->dly_time;
         if (rp < 0) rp += DLY_MAX;
+        if (rp >= DLY_MAX) rp = 0;                                 /* a hair below 0 rounds up to DLY_MAX itself */
         int i = (int)rp, j = i + 1 < DLY_MAX ? i + 1 : 0;
         float fr = rp - i;
         float dl = s->dly_l[i] + (s->dly_l[j] - s->dly_l[i]) * fr;
